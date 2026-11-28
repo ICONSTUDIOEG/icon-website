@@ -5,6 +5,7 @@
 #  at a pinned commit on every start and serves its public folders. Routing follows
 #  plates/grad: shared Traefik network n8n_default, websecure entrypoint,
 #  mytlschallenge certificate resolver. The bare domain redirects to www.
+#  icon.eg and www.icon.eg redirect to www.iconstudio.tech, keeping the path.
 #  To publish a new version: push to the repo, set REV below, redeploy.
 # =====================================================================
 services:
@@ -31,6 +32,14 @@ services:
       - "traefik.http.middlewares.iconweb-apex2www.redirectregex.regex=^https://iconstudio\\.tech/(.*)"
       - "traefik.http.middlewares.iconweb-apex2www.redirectregex.replacement=https://www.iconstudio.tech/$${1}"
       - "traefik.http.middlewares.iconweb-apex2www.redirectregex.permanent=true"
+      - "traefik.http.routers.iconweb-eg.rule=Host(`icon.eg`) || Host(`www.icon.eg`)"
+      - "traefik.http.routers.iconweb-eg.entrypoints=websecure"
+      - "traefik.http.routers.iconweb-eg.tls.certresolver=mytlschallenge"
+      - "traefik.http.routers.iconweb-eg.middlewares=iconweb-eg2www"
+      - "traefik.http.routers.iconweb-eg.service=iconweb"
+      - "traefik.http.middlewares.iconweb-eg2www.redirectregex.regex=^https://(www\\.)?icon\\.eg/(.*)"
+      - "traefik.http.middlewares.iconweb-eg2www.redirectregex.replacement=https://www.iconstudio.tech/$${2}"
+      - "traefik.http.middlewares.iconweb-eg2www.redirectregex.permanent=true"
       - "traefik.http.services.iconweb.loadbalancer.server.port=80"
     command:
       - sh
