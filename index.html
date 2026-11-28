@@ -261,10 +261,6 @@ section{position:relative;padding:clamp(96px,14vh,160px) var(--pad)}
 .client{position:relative;display:grid;place-items:center;min-height:170px;padding:28px 20px 40px;border-left:1px solid var(--line);isolation:isolate;--gx:50%;--gy:50%}
 .client:nth-child(3n+1){border-left:0}
 .client:nth-child(n+4){border-top:1px solid var(--line)}
-.client-word{display:grid;justify-items:center;gap:4px;text-align:center;opacity:.62;transition:opacity .45s,transform .6s var(--ease)}
-.client-word [lang=ar]{font-family:var(--f-ar);font-weight:500;font-size:30px;line-height:1.1;color:#fff}
-.client-word small{font-family:var(--f-display);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#fff}
-.client:hover .client-word,.client:focus-visible .client-word{opacity:1;transform:scale(1.06)}
 .client.has-film{cursor:pointer}
 .client.has-film figcaption{color:var(--ion)}
 .client figure{margin:0;display:grid;place-items:center}
@@ -279,7 +275,6 @@ section{position:relative;padding:clamp(96px,14vh,160px) var(--pad)}
   .client{border-left:0;border-top:1px solid var(--line);min-height:140px}
   .client:nth-child(-n+2){border-top:0}
   .client:nth-child(2n){border-left:1px solid var(--line)}
-  .client-word [lang=ar]{font-size:24px}
   .client img{height:calc(var(--lh,44px) * .88);opacity:.8}
   .client figcaption{opacity:1;transform:none}
 }
@@ -294,6 +289,8 @@ section{position:relative;padding:clamp(96px,14vh,160px) var(--pad)}
 .quote blockquote{margin:0;position:relative;padding-top:54px;max-width:62ch}
 .quote blockquote::before{content:"\201C";position:absolute;top:-22px;left:-6px;font-family:var(--f-display);font-weight:700;font-size:120px;line-height:1;background:linear-gradient(160deg,var(--gold),var(--copper));-webkit-background-clip:text;background-clip:text;color:transparent}
 .quote blockquote p{margin:0;font-family:var(--f-display);font-weight:400;font-size:clamp(19px,2vw,27px);line-height:1.45;letter-spacing:-.01em;color:#E4E8EF;text-wrap:pretty}
+.quote.is-long blockquote{max-width:78ch}
+.quote.is-long blockquote p{font-size:clamp(15px,1.15vw,17px);line-height:1.6;letter-spacing:0}
 .quote figcaption{display:flex;align-items:center;gap:14px}
 .q-mono{width:46px;height:46px;flex:none;border-radius:50%;display:grid;place-items:center;font-family:var(--f-display);font-weight:600;font-size:15px;letter-spacing:.04em;color:#00161a;background:linear-gradient(135deg,var(--ion),var(--brand-blue))}
 .q-name{display:block;font-family:var(--f-display);font-weight:600;font-size:17px}
@@ -308,6 +305,7 @@ section{position:relative;padding:clamp(96px,14vh,160px) var(--pad)}
 @media (min-width:1000px){
   .quote{grid-template-columns:minmax(0,1fr) 300px;column-gap:72px;align-items:end}
   .quote blockquote p{font-size:clamp(18px,1.6vw,24px)}
+  .quote.is-long blockquote p{font-size:clamp(15px,1.1vw,17px)}
   .quote figcaption{padding:0 0 6px 24px;border-left:1px solid var(--line-2)}
 }
 
@@ -677,7 +675,7 @@ footer{position:relative;z-index:var(--z-content);padding:48px var(--pad) 40px;b
         <li class="client has-film" tabindex="0" role="button" data-client data-vimeo="863500600" data-title="The Prophets &middot; Expo 2020 Dubai" data-sub="3D animated film for the Expo 2020 Dubai exhibition" aria-label="Expo 2020 Dubai: watch the film we made" style="--lh:56px"><figure><img src="assets/clients/expo-2020-dubai.png" alt="Expo 2020 Dubai" width="226" height="120" loading="lazy"><figcaption>Expo 2020 &middot; Watch &#9654;</figcaption></figure></li>
         <li class="client has-film" tabindex="0" role="button" data-client data-vimeo="203602991" data-title="JEEM TV &middot; Season 3" data-sub="Travel and culture episode for JEEM TV &middot; Italy" aria-label="JEEM TV: watch an episode we made" style="--lh:62px"><figure><img src="assets/clients/jeem.png" alt="JEEM TV" width="83" height="120" loading="lazy"><figcaption>JEEM TV &middot; Watch &#9654;</figcaption></figure></li>
         <li class="client" tabindex="0" data-client style="--lh:50px"><figure><img src="assets/clients/audio-technology.png" alt="Audio Technology" width="180" height="120" loading="lazy"><figcaption>Audio Technology</figcaption></figure></li>
-        <li class="client has-film" tabindex="0" role="button" data-client data-vimeo="1165768366" data-title="أحلام التسلل &middot; Offside Dreams" data-sub="Documentary for Al Jazeera Documentary &middot; Directed by Amir Ahmed &middot; 51 min" aria-label="Al Jazeera Documentary: watch Offside Dreams, the documentary we made"><figure><span class="client-word"><span lang="ar" dir="rtl">الجزيرة الوثائقية</span><small>Al Jazeera Documentary</small></span><figcaption>Al Jazeera &middot; Watch &#9654;</figcaption></figure></li>
+        <li class="client has-film" tabindex="0" role="button" data-client data-vimeo="1165768366" data-title="أحلام التسلل &middot; Offside Dreams" data-sub="Documentary for Al Jazeera Documentary &middot; Directed by Amir Ahmed &middot; 51 min" aria-label="Al Jazeera Documentary: watch Offside Dreams, the documentary we made" style="--lh:76px"><figure><img src="assets/clients/aljazeera-documentary.png" alt="Al Jazeera Documentary" width="65" height="120" loading="lazy"><figcaption>Al Jazeera &middot; Watch &#9654;</figcaption></figure></li>
       </ul>
     </div>
   </section>
@@ -706,10 +704,14 @@ footer{position:relative;z-index:var(--z-content);padding:48px var(--pad) 40px;b
             <blockquote><p>One of the leaders of Graphics design in Egypt, He is a teacher for my generation, His studio is an icon as its name for the graphics design and media production....Looking to enjoy your next work, Good Luck.</p></blockquote>
             <figcaption><span class="q-mono" aria-hidden="true">AH</span><span><span class="q-name">Ahmed Hammam</span><span class="q-role">Art Director &middot; H line studio</span></span></figcaption>
           </figure>
+          <figure class="quote is-long" data-quote aria-hidden="true">
+            <blockquote><p>Working with Dr. Ashraf Ahmed at iConStudio remains one of the most formative experiences of my professional journey. He was not only a remarkable CEO and film production expert but also a true mentor who cultivated creativity, discipline, and excellence in everyone around him. Under his direction, I had the privilege of contributing to projects such as the 2D animated series &ldquo;Maged wa Gedo Abed&rdquo; and several interactive CD-ROMs for clients like Al Sharqea Eastern Company and Blastic Bambo. Through these projects, I learned the real meaning of visual storytelling&mdash;how art, motion, and concept can align to deliver emotion and purpose. Dr. Ashraf&rsquo;s leadership inspired me to think beyond design&mdash;to see creativity as a form of problem solving, and innovation as a responsibility, not just a skill. His ability to balance artistic vision with technical mastery left a lasting mark on my approach to design and content creation. What makes Dr. Ashraf truly exceptional is his passion for nurturing talent. He gives his team both freedom and direction, empowering them to explore ideas while maintaining the highest professional standards. His work on projects like The Prophets at Expo 2020 and the October War Panorama film reflects his lifelong dedication to excellence and storytelling innovation. I owe much of my growth as a multidisciplinary artist, designer, and developer to the foundation I built under his guidance. I will always be grateful for his trust, mentorship, and the creative spirit he continues to inspire in everyone who has had the honor to work with him.</p></blockquote>
+            <figcaption><span class="q-mono" aria-hidden="true">MK</span><span><span class="q-name">Muataz Khataan</span><span class="q-role">Creative &amp; Art Director &middot; E-Learning &amp; AI Innovation, KSA</span></span></figcaption>
+          </figure>
         </div>
         <div class="quotes-nav">
           <button class="q-btn" type="button" data-q="prev" aria-label="Previous testimonial">&larr;</button>
-          <span class="q-count" aria-hidden="true">01 / 03</span>
+          <span class="q-count" aria-hidden="true">01 / 04</span>
           <button class="q-btn" type="button" data-q="next" aria-label="Next testimonial">&rarr;</button>
           <a class="q-src" href="https://www.linkedin.com/in/ashrafahmed1998/" target="_blank" rel="noopener">Source: LinkedIn recommendations &nearr;</a>
         </div>
