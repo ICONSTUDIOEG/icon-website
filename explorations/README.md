@@ -42,3 +42,6 @@ Add an entry (newest posts appear first, sorted by `date`):
 Commit and merge into `main`. The deploy workflow publishes the whole `explorations/` folder, so there is no file list to update.
 
 The post's address is `https://www.iconstudio.tech/explorations/post.html?p=<slug>`.
+
+## Images and downloads inside a post
+Put files in `files/` and link them from the Markdown relative to the explorations folder, for example `![Slide 3](files/my-talk/03.jpg)` or `[Download the PDF](files/my-book.pdf)`. The asset check fails if a linked file is missing.

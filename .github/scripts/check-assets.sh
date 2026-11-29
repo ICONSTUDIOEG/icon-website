@@ -58,10 +58,11 @@ for i, p in enumerate(posts):
     md_path = os.path.join('explorations', 'posts', f'{slug}.md')
     if os.path.isfile(md_path):
         md = open(md_path, encoding='utf-8').read()
-        for m in re.finditer(r'!\[[^\]]*\]\(([^)\s]+)', md):
+        # Images and links in a post resolve against post.html, which lives in explorations/.
+        for m in re.finditer(r'\]\(([^)\s]+)', md):
             u = m.group(1)
-            if not re.match(r'^(https?:|//|data:)', u):
-                add(os.path.join('explorations', 'posts', u), md_path)
+            if not re.match(r'^(https?:|//|data:|mailto:|#)', u):
+                add(os.path.join('explorations', u), md_path)
 
 if errors:
     for e in errors:

@@ -1,5 +1,38 @@
 [
   {
+    "slug": "fundamentals-of-film-sound",
+    "title": "Fundamentals of Film Sound: an illustrated textbook",
+    "category": "Books",
+    "date": "2026-11-29",
+    "author": "Prof. Dr. Ashraf Ahmed",
+    "lang": "en",
+    "excerpt": "An illustrated textbook for cinema and media students, from listening and acoustics to recording, Foley and a first mix. Free to download in English and Arabic.",
+    "cover": "covers/fundamentals-of-film-sound.jpg",
+    "minutes": 3
+  },
+  {
+    "slug": "fundamentals-of-film-sound-ar",
+    "title": "أساسيات الصوت السينمائي: كتاب تعليمي مصوّر",
+    "category": "Books",
+    "date": "2026-11-29",
+    "author": "أ.د. أشرف أحمد",
+    "lang": "ar",
+    "excerpt": "كتاب تعليمي مصوّر لطلبة السينما والإعلام، من الاستماع والصوتيات إلى التسجيل والفولي والمكساج. متاح للتحميل بالعربية والإنجليزية.",
+    "cover": "covers/fundamentals-of-film-sound-ar.jpg",
+    "minutes": 3
+  },
+  {
+    "slug": "when-the-word-becomes-the-camera",
+    "title": "عندما تصبح الكلمة هي الكاميرا",
+    "category": "AI & Authorship",
+    "date": "2026-11-28",
+    "author": "أ.د. أشرف أحمد",
+    "lang": "ar",
+    "excerpt": "عصر المخرج الهجين والسينما التوليدية: كيف يعيد الذكاء الاصطناعي صياغة العلاقة بين السرد والهوية والصورة في عام 2026.",
+    "cover": "covers/when-the-word-becomes-the-camera.jpg",
+    "minutes": 6
+  },
+  {
     "slug": "the-algorithm-has-never-cried",
     "title": "The algorithm has never cried",
     "category": "AI & Authorship",
