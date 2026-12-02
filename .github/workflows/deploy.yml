@@ -38,6 +38,9 @@ jobs:
       - name: Check that every asset will be served
         run: bash .github/scripts/check-assets.sh
 
+      - name: Check that the search engine pages are up to date
+        run: python3 .github/scripts/build-seo.py --check
+
       - name: Check deploy secrets
         env:
           VPS_HOST: ${{ secrets.VPS_HOST }}

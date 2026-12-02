@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Fails if a page or post points at a local file the server will not publish.
 # The server copies these paths from the repository at the pinned commit:
-#   index.html  robots.txt  assets/  explorations/
+#   index.html  robots.txt  sitemap.xml  assets/  explorations/
 # so every local file referenced must exist and live under one of them.
 set -euo pipefail
 cd "$(dirname "$0")/../.."
@@ -9,7 +9,7 @@ cd "$(dirname "$0")/../.."
 python3 - <<'PY'
 import json, os, re, sys
 
-published = ('index.html', 'robots.txt', 'assets/', 'explorations/')
+published = ('index.html', 'robots.txt', 'sitemap.xml', 'assets/', 'explorations/')
 errors = []
 refs = set()
 
