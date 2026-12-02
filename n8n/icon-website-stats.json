@@ -1,0 +1,212 @@
+{
+  "name": "ICON website stats",
+  "nodes": [
+    {
+      "id": "a1",
+      "name": "Track (site sends views and downloads)",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "icon-track",
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "icon-track",
+        "responseMode": "onReceived",
+        "options": {
+          "responseCode": 204,
+          "responseData": "noData"
+        }
+      }
+    },
+    {
+      "id": "a2",
+      "name": "Validate",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        0
+      ],
+      "parameters": {
+        "jsCode": "// Keeps only well-formed events; anything else is dropped without a row.\nconst b = $json.body || {};\nconst event = String(b.event || '');\nconst item = String(b.item || '');\nif (!['view', 'download'].includes(event) || !/^[a-z0-9._-]{1,120}$/i.test(item)) return [];\nreturn [{ json: {\n  time: new Date().toISOString(),\n  event,\n  item,\n  page: String(b.page || '').slice(0, 200),\n  referrer: String(b.ref || '').slice(0, 100),\n} }];"
+      }
+    },
+    {
+      "id": "a3",
+      "name": "Add row to Events",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        480,
+        0
+      ],
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "mode": "url",
+          "value": "PASTE_YOUR_GOOGLE_SHEET_LINK_HERE"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Events"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {}
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "b1",
+      "name": "Stats (site asks for public totals)",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        260
+      ],
+      "webhookId": "icon-stats",
+      "parameters": {
+        "httpMethod": "GET",
+        "path": "icon-stats",
+        "responseMode": "responseNode",
+        "options": {
+          "allowedOrigins": "https://www.iconstudio.tech"
+        }
+      }
+    },
+    {
+      "id": "b2",
+      "name": "Read Events",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        240,
+        260
+      ],
+      "alwaysOutputData": true,
+      "parameters": {
+        "operation": "read",
+        "documentId": {
+          "__rl": true,
+          "mode": "url",
+          "value": "PASTE_YOUR_GOOGLE_SHEET_LINK_HERE"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Events"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "b3",
+      "name": "Totals of 100 or more",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        480,
+        260
+      ],
+      "parameters": {
+        "jsCode": "// Counts rows per item and event, then publishes only totals of 100 or more.\nconst PUBLIC_FROM = 100;\nconst t = {};\nfor (const { json: r } of $input.all()) {\n  if (!r.item || !r.event) continue;\n  t[r.item] = t[r.item] || {};\n  t[r.item][r.event] = (t[r.item][r.event] || 0) + 1;\n}\nconst items = {};\nfor (const [item, counts] of Object.entries(t)) {\n  const shown = {};\n  for (const [event, n] of Object.entries(counts)) if (n >= PUBLIC_FROM) shown[event] = n;\n  if (Object.keys(shown).length) items[item] = shown;\n}\nreturn [{ json: { items } }];"
+      }
+    },
+    {
+      "id": "b4",
+      "name": "Reply",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        720,
+        260
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify($json) }}",
+        "options": {
+          "responseHeaders": {
+            "entries": [
+              {
+                "name": "Access-Control-Allow-Origin",
+                "value": "https://www.iconstudio.tech"
+              },
+              {
+                "name": "Cache-Control",
+                "value": "public, max-age=300"
+              }
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Track (site sends views and downloads)": {
+      "main": [
+        [
+          {
+            "node": "Validate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate": {
+      "main": [
+        [
+          {
+            "node": "Add row to Events",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Stats (site asks for public totals)": {
+      "main": [
+        [
+          {
+            "node": "Read Events",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Events": {
+      "main": [
+        [
+          {
+            "node": "Totals of 100 or more",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Totals of 100 or more": {
+      "main": [
+        [
+          {
+            "node": "Reply",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none"
+  }
+}

@@ -107,3 +107,5 @@ footer.site{border-top:1px solid var(--line);padding:30px 0 40px;color:var(--mut
 footer.site .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
 footer.site a:hover{color:var(--ion)}
 @media (prefers-reduced-motion:reduce){*{transition-duration:.01ms !important}}
+.meta .stat{color:var(--gold, #E3B66B)}
+.stat-inline{font-family:var(--f-mono);font-size:.75em;letter-spacing:.06em;color:var(--dim);white-space:nowrap}
