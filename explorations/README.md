@@ -45,3 +45,13 @@ The post's address is `https://www.iconstudio.tech/explorations/post.html?p=<slu
 
 ## Images and downloads inside a post
 Put files in `files/` and link them from the Markdown relative to the explorations folder, for example `![Slide 3](files/my-talk/03.jpg)` or `[Download the PDF](files/my-book.pdf)`. The asset check fails if a linked file is missing.
+
+## Search engine pages
+
+Every post also has its own page, `explorations/<slug>.html`, with the post's title, description, share card and text already inside it, so Google and LinkedIn can read it without running JavaScript. These pages and `sitemap.xml` are generated. After adding or editing a post, run:
+
+```
+python3 .github/scripts/build-seo.py
+```
+
+and commit what it writes. The deploy fails if you forget. Old `post.html?p=<slug>` links still work: they move to the new page.

@@ -13,7 +13,7 @@
     .then(list => list.filter(p => !p.draft).sort((a, b) => String(b.date).localeCompare(String(a.date))));
 
   const card = (p, feature) => `
-    <a class="card${feature ? ' feature' : ''}" href="post.html?p=${encodeURIComponent(p.slug)}"${p.lang === 'ar' ? ' lang="ar" dir="rtl"' : ''}>
+    <a class="card${feature ? ' feature' : ''}" href="${encodeURIComponent(p.slug)}.html"${p.lang === 'ar' ? ' lang="ar" dir="rtl"' : ''}>
       <div class="media"><img src="${esc(p.cover)}" alt="" loading="${feature ? 'eager' : 'lazy'}" width="1280" height="720"><span class="play">Read &middot; ${esc(p.minutes || 3)} min</span></div>
       <div style="display:grid;gap:10px;min-width:0">
         <div class="meta"><span class="cat">${esc(p.category)}</span><span>${fmtDate(p.date, p.lang)}</span></div>
@@ -50,7 +50,9 @@
     return `<div class="embed"><iframe src="https://www.youtube-nocookie.com/embed/${id}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy" title="Film"></iframe></div>`;
   }
   function renderPost() {
-    const slug = new URLSearchParams(location.search).get('p') || '';
+    const slug = document.body.dataset.slug || new URLSearchParams(location.search).get('p') || '';
+    // Old links (post.html?p=slug) move to the post's own page, which search engines index.
+    if (!document.body.dataset.slug && /^[a-z0-9-]+$/.test(slug)) { location.replace(`${slug}.html${location.hash}`); return; }
     const root = $('#post');
     const notFound = () => { root.innerHTML = '<div class="article-head"><a class="back" href="./">&larr; All explorations</a><h1>This exploration was not found.</h1><p class="byline">It may have moved. Browse all explorations instead.</p></div>'; document.title = 'Not found | ICON Studio Explorations'; };
     loadPosts().then(posts => {
@@ -64,7 +66,7 @@
                    .replace(/<p>\[youtube:([A-Za-z0-9_-]{6,20})\]<\/p>/g, (_, id) => youtubeEmbed(id));
         document.title = `${post.title} | ICON Studio Explorations`;
         const desc = document.querySelector('meta[name=description]'); if (desc) desc.setAttribute('content', post.excerpt || '');
-        const url = location.href.split('#')[0];
+        const url = `${location.origin}${location.pathname.replace(/[^/]*$/, '')}${slug}.html`;
         root.innerHTML = `
           <header class="article-head"${ar ? ' lang="ar" dir="rtl"' : ''}>
             <a class="back" href="./">&larr; All explorations</a>

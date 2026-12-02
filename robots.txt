@@ -1,2 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /explorations/post.html
+
+Sitemap: https://www.iconstudio.tech/sitemap.xml
