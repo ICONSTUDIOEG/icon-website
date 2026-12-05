@@ -13,16 +13,19 @@
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
- "@type": "Organization",
+ "@type": [
+  "Organization",
+  "ProfessionalService"
+ ],
  "name": "ICON Studio",
  "alternateName": "آيكون ستوديو",
  "url": "https://www.iconstudio.tech/",
- "logo": "https://www.iconstudio.tech/assets/icon-logo.png",
+ "logo": "https://www.iconstudio.tech/assets/favicon-512.png",
  "foundingDate": "1998",
- "description": "Cairo studio for cinematic direction, 3D animation, sound engineering and creative AI.",
+ "description": "Studio in Giza, Egypt, since 1998: 3D animation, animated series, commercials, VFX, film sound and AI production pipelines.",
  "address": {
   "@type": "PostalAddress",
-  "addressLocality": "Cairo",
+  "addressRegion": "Giza",
   "addressCountry": "EG"
  },
  "email": "info@icon-studios.com",
@@ -34,10 +37,81 @@
  "sameAs": [
   "https://vimeo.com/iconstudio98",
   "https://www.icon-studios.com"
+ ],
+ "image": "https://www.iconstudio.tech/assets/showreel-hero-poster.jpg",
+ "geo": {
+  "@type": "GeoCoordinates",
+  "latitude": 30.00564276367114,
+  "longitude": 30.981557942329772
+ },
+ "hasMap": "https://www.google.com/maps?q=30.00564276367114,30.981557942329772",
+ "telephone": "+201019931866",
+ "areaServed": [
+  "EG",
+  "SA",
+  "AE",
+  "Middle East and North Africa"
+ ],
+ "knowsLanguage": [
+  "ar",
+  "en"
+ ],
+ "makesOffer": [
+  {
+   "@type": "Offer",
+   "itemOffered": {
+    "@type": "Service",
+    "name": "3D animation"
+   }
+  },
+  {
+   "@type": "Offer",
+   "itemOffered": {
+    "@type": "Service",
+    "name": "Animated series production"
+   }
+  },
+  {
+   "@type": "Offer",
+   "itemOffered": {
+    "@type": "Service",
+    "name": "TV commercials"
+   }
+  },
+  {
+   "@type": "Offer",
+   "itemOffered": {
+    "@type": "Service",
+    "name": "Visual effects (VFX)"
+   }
+  },
+  {
+   "@type": "Offer",
+   "itemOffered": {
+    "@type": "Service",
+    "name": "Film sound design and mixing"
+   }
+  },
+  {
+   "@type": "Offer",
+   "itemOffered": {
+    "@type": "Service",
+    "name": "Documentary production"
+   }
+  },
+  {
+   "@type": "Offer",
+   "itemOffered": {
+    "@type": "Service",
+    "name": "AI production pipelines for studios"
+   }
+  }
  ]
 }
 </script>
-<link rel="icon" type="image/png" href="assets/icon-logo.png">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preload" as="image" href="assets/icon-logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -186,6 +260,8 @@ section{position:relative;padding:clamp(96px,14vh,160px) var(--pad)}
 .hero-title .line > span{display:inline-block;will-change:transform}
 .work-meta [lang="ar"]{font-family:var(--f-ar);letter-spacing:0}
 .work-meta h3[lang="ar"]{font-weight:500;text-align:left}
+.contact .map{margin-top:22px;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);aspect-ratio:16/9;max-width:520px}
+.contact .map iframe{width:100%;height:100%;border:0;filter:invert(.9) hue-rotate(180deg) saturate(.6)}
 .hero-ar{font-family:var(--f-ar);font-weight:300;font-size:clamp(20px,2.2vw,30px);color:var(--gold);margin:0 0 26px;letter-spacing:0;opacity:.92;text-align:left}
 .hero-sub{font-size:clamp(16px,1.45vw,20px);color:#C9CED8;max-width:54ch;margin:0 0 36px;text-shadow:0 1px 24px rgba(5,5,7,.9)}
 .hero-cta{display:flex;flex-wrap:wrap;gap:12px}
@@ -772,7 +848,7 @@ footer{position:relative;z-index:var(--z-content);padding:48px var(--pad) 40px;b
         <ul class="contact-list" data-reveal>
           <li><span>Web</span><a href="https://www.icon-studios.com">www.icon-studios.com</a></li>
           <li><span>Email</span><a href="mailto:info@icon-studios.com" class="js-mail">info@icon-studios.com</a></li>
-          <li><span>Studio</span><b style="font-weight:400">Cairo, Egypt</b></li>
+          <li><span>Studio</span><a href="https://www.google.com/maps?q=30.00564276367114,30.981557942329772" target="_blank" rel="noopener">Giza, Egypt &middot; Open in Maps</a></li>
           <li><span>Since</span><b style="font-weight:400">1998</b></li>
           <li class="follow"><span>Follow</span>
             <nav class="socials" aria-label="ICON Studio on social media">
@@ -785,6 +861,7 @@ footer{position:relative;z-index:var(--z-content);padding:48px var(--pad) 40px;b
             </nav>
           </li>
         </ul>
+        <div class="map" data-reveal><iframe src="https://www.google.com/maps?q=30.00564276367114,30.981557942329772&z=15&output=embed" title="ICON Studio on the map" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
       </div>
       <form class="form glass" id="contact-form" data-endpoint="https://icon98.app.n8n.cloud/webhook/icon-brief" data-mailto="info@icon-studios.com" novalidate data-reveal>
         <div class="row2">

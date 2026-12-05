@@ -9,7 +9,7 @@ cd "$(dirname "$0")/../.."
 python3 - <<'PY'
 import json, os, re, sys
 
-published = ('index.html', 'robots.txt', 'sitemap.xml', 'assets/', 'explorations/')
+published = ('index.html', 'robots.txt', 'sitemap.xml', 'favicon.ico', 'assets/', 'explorations/')
 errors = []
 refs = set()
 
@@ -30,7 +30,9 @@ def scan(html_path):
         u = m.group(1)
         if re.match(r'^(https?:|//|data:|mailto:|#)', u) or '${' in u:
             continue
-        add(os.path.join(base, u.split('?')[0].split('#')[0]), html_path)
+        u = u.split('?')[0].split('#')[0]
+        # A leading slash means the site root, which is the repository root.
+        add(u.lstrip('/') if u.startswith('/') else os.path.join(base, u), html_path)
 
 scan('index.html')
 for name in sorted(os.listdir('explorations')):
