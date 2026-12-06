@@ -750,6 +750,14 @@ footer{position:relative;z-index:var(--z-content);padding:48px var(--pad) 40px;b
           <button class="work-media" aria-label="Play the Huawei ICB short film"><div class="work-poster" style="--h:355;background:url(assets/vimeo/889186798.jpg) center/cover"></div><div class="work-ui"><div class="row"><span class="rec">REC</span><span class="tc">00:00:00:00</span></div><span class="play">Play film</span></div></button>
           <div class="work-meta"><div><h3>Huawei ICB</h3><p>Client film &middot; 3D and live action &middot; 3:36</p></div><span class="tag">Huawei</span></div>
         </article>
+        <article class="work" id="work-nubee" data-work data-hue="40" data-title="Nubee &middot; Raw Honey" data-sub="Product commercial for Fridal Egypt &middot; CG bees, wildflower meadow and illustrated label &middot; 23 s" data-video="assets/nubee-honey-720.mp4">
+          <button class="work-media" aria-label="Play the Nubee honey commercial for Fridal Egypt"><div class="work-poster" style="--h:40;background:url(assets/nubee-poster.jpg) center/cover"></div><div class="work-ui"><div class="row"><span class="rec">REC</span><span class="tc">00:00:00:00</span></div><span class="play">Play film</span></div></button>
+          <div class="work-meta"><div><h3>Nubee</h3><p>Fridal Egypt &middot; product commercial &middot; 23 s</p></div><span class="tag">Fridal</span></div>
+        </article>
+        <article class="work" id="work-worldcup" data-work data-hue="215" data-title="World Cup Final &middot; The Match" data-sub="AI-hybrid test &middot; stadium, ball and panther in one shot &middot; 37 s" data-vimeo="1212634438">
+          <button class="work-media" aria-label="Play the World Cup Final AI-hybrid test"><div class="work-poster" style="--h:215;background:url(assets/vimeo/1212634438.jpg) center/cover"></div><div class="work-ui"><div class="row"><span class="rec">REC</span><span class="tc">00:00:00:00</span></div><span class="play">Play film</span></div></button>
+          <div class="work-meta"><div><h3>World Cup Final</h3><p>AI-hybrid test &middot; 37 s</p></div><span class="tag">Concept</span></div>
+        </article>
         <article class="work" id="work-expo" data-work data-hue="40" data-title="The Prophets &middot; Expo 2020 Dubai" data-sub="3D animated film for the Expo 2020 Dubai exhibition" data-vimeo="863500600">
           <button class="work-media" aria-label="Play The Prophets, made for Expo 2020 Dubai"><div class="work-poster" style="--h:40;background:url(assets/vimeo/863500600.jpg) center/cover"></div><div class="work-ui"><div class="row"><span class="rec">REC</span><span class="tc">00:00:00:00</span></div><span class="play">Play film</span></div></button>
           <div class="work-meta"><div><h3>The Prophets</h3><p>Expo 2020 Dubai &middot; 3D animation &middot; 4:33</p></div><span class="tag">Expo 2020</span></div>
@@ -795,6 +803,9 @@ footer{position:relative;z-index:var(--z-content);padding:48px var(--pad) 40px;b
         <li class="client has-film" tabindex="0" role="button" data-client data-vimeo="203602991" data-title="JEEM TV &middot; Season 3" data-sub="Travel and culture episode for JEEM TV &middot; Italy" aria-label="JEEM TV: watch an episode we made" style="--lh:62px"><figure><img src="assets/clients/jeem.png" alt="JEEM TV" width="83" height="120" loading="lazy"><figcaption>JEEM TV &middot; Watch &#9654;</figcaption></figure></li>
         <li class="client" tabindex="0" data-client style="--lh:50px"><figure><img src="assets/clients/audio-technology.png" alt="Audio Technology" width="180" height="120" loading="lazy"><figcaption>Audio Technology</figcaption></figure></li>
         <li class="client has-film" tabindex="0" role="button" data-client data-vimeo="1165768366" data-title="أحلام التسلل &middot; Offside Dreams" data-sub="Documentary for Al Jazeera Documentary &middot; Directed by Amir Ahmed &middot; 51 min" aria-label="Al Jazeera Documentary: watch Offside Dreams, the documentary we made" style="--lh:76px"><figure><img src="assets/clients/aljazeera-documentary.png" alt="Al Jazeera Documentary" width="65" height="120" loading="lazy"><figcaption>Al Jazeera &middot; Watch &#9654;</figcaption></figure></li>
+        <li class="client has-film" tabindex="0" role="button" data-client data-video="assets/nubee-honey-720.mp4" data-title="Nubee &middot; Raw Honey" data-sub="Product commercial for Fridal Egypt &middot; CG bees, wildflower meadow and illustrated label &middot; 23 s" aria-label="Fridal Egypt: watch the Nubee commercial we made" style="--lh:30px"><figure><img src="assets/clients/fridal.png" alt="Fridal Egypt" width="531" height="120" loading="lazy"><figcaption>Fridal &middot; Watch &#9654;</figcaption></figure></li>
+        <li class="client" tabindex="0" data-client style="--lh:40px"><figure><img src="assets/clients/euronews.png" alt="Euronews" width="235" height="120" loading="lazy"><figcaption>Euronews</figcaption></figure></li>
+        <li class="client" tabindex="0" data-client style="--lh:34px"><figure><img src="assets/clients/growmind.png" alt="GrowMind" width="641" height="120" loading="lazy"><figcaption>GrowMind</figcaption></figure></li>
       </ul>
     </div>
   </section>
@@ -1196,7 +1207,7 @@ $$('[data-client]').forEach(cell => {
   const off = () => { if (hasGSAP) gsap.to(S.attractor, { strength: 0, duration: 0.9, ease: 'power2.out', overwrite: true }); };
   cell.addEventListener('pointerenter', on); cell.addEventListener('focus', on);
   cell.addEventListener('pointerleave', off); cell.addEventListener('blur', off);
-  if (cell.dataset.vimeo) {
+  if (cell.dataset.vimeo || cell.dataset.video) {
     cell.addEventListener('click', () => openReel(cell));
     cell.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openReel(cell); } });
   }
