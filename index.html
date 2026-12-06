@@ -803,6 +803,7 @@ footer{position:relative;z-index:var(--z-content);padding:48px var(--pad) 40px;b
         <li class="client has-film" tabindex="0" role="button" data-client data-vimeo="203602991" data-title="JEEM TV &middot; Season 3" data-sub="Travel and culture episode for JEEM TV &middot; Italy" aria-label="JEEM TV: watch an episode we made" style="--lh:62px"><figure><img src="assets/clients/jeem.png" alt="JEEM TV" width="83" height="120" loading="lazy"><figcaption>JEEM TV &middot; Watch &#9654;</figcaption></figure></li>
         <li class="client" tabindex="0" data-client style="--lh:50px"><figure><img src="assets/clients/audio-technology.png" alt="Audio Technology" width="180" height="120" loading="lazy"><figcaption>Audio Technology</figcaption></figure></li>
         <li class="client has-film" tabindex="0" role="button" data-client data-vimeo="1165768366" data-title="أحلام التسلل &middot; Offside Dreams" data-sub="Documentary for Al Jazeera Documentary &middot; Directed by Amir Ahmed &middot; 51 min" aria-label="Al Jazeera Documentary: watch Offside Dreams, the documentary we made" style="--lh:76px"><figure><img src="assets/clients/aljazeera-documentary.png" alt="Al Jazeera Documentary" width="65" height="120" loading="lazy"><figcaption>Al Jazeera &middot; Watch &#9654;</figcaption></figure></li>
+        <li class="client has-film" tabindex="0" role="button" data-client data-video="assets/nubee-honey-720.mp4" data-title="Nubee &middot; Raw Honey" data-sub="Product commercial for Fridal Egypt &middot; CG bees, wildflower meadow and illustrated label &middot; 23 s" aria-label="Fridal Egypt: watch the Nubee commercial we made" style="--lh:30px"><figure><img src="assets/clients/fridal.png" alt="Fridal Egypt" width="531" height="120" loading="lazy"><figcaption>Fridal &middot; Watch &#9654;</figcaption></figure></li>
       </ul>
     </div>
   </section>
@@ -1204,7 +1205,7 @@ $$('[data-client]').forEach(cell => {
   const off = () => { if (hasGSAP) gsap.to(S.attractor, { strength: 0, duration: 0.9, ease: 'power2.out', overwrite: true }); };
   cell.addEventListener('pointerenter', on); cell.addEventListener('focus', on);
   cell.addEventListener('pointerleave', off); cell.addEventListener('blur', off);
-  if (cell.dataset.vimeo) {
+  if (cell.dataset.vimeo || cell.dataset.video) {
     cell.addEventListener('click', () => openReel(cell));
     cell.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openReel(cell); } });
   }
