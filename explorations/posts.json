@@ -1,5 +1,38 @@
 [
   {
+    "slug": "cinematic-sound-engineering",
+    "title": "The Physics and Art of Cinematic Audio",
+    "category": "Lectures",
+    "date": "2026-12-10",
+    "author": "Prof. Dr. Ashraf Ahmed",
+    "lang": "en",
+    "excerpt": "A visual lecture on transducer mechanics, polar patterns, field dialogue and Foley: how a microphone choice becomes a story choice.",
+    "cover": "covers/cinematic-sound-engineering.jpg",
+    "minutes": 4
+  },
+  {
+    "slug": "the-craft-of-film-sound",
+    "title": "The Invisible Art: Fundamentals of Film Sound and the Craft of Foley",
+    "category": "Lectures",
+    "date": "2026-12-10",
+    "author": "Prof. Dr. Ashraf Ahmed",
+    "lang": "en",
+    "excerpt": "A visual guide from acoustic waves to cinematic storytelling: hearing, synchronization, diegetic space, the soundtrack layers, Foley and the final mix.",
+    "cover": "covers/the-craft-of-film-sound.jpg",
+    "minutes": 4
+  },
+  {
+    "slug": "the-evolution-of-cinematic-sound",
+    "title": "رحلة عبر تاريخ الصوت السينمائي",
+    "category": "Lectures",
+    "date": "2026-12-10",
+    "author": "أ.د. أشرف أحمد",
+    "lang": "ar",
+    "excerpt": "كيف شكّلت التكنولوجيا فن السرد: من وهم السينما الصامتة إلى Fantasound والصوت الرقمي وعصر Dolby Atmos.",
+    "cover": "covers/the-evolution-of-cinematic-sound.jpg",
+    "minutes": 4
+  },
+  {
     "slug": "fundamentals-of-film-sound",
     "title": "Fundamentals of Film Sound: an illustrated textbook",
     "category": "Books",
