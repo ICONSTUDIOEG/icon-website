@@ -1,5 +1,27 @@
 [
   {
+    "slug": "ai-and-cinematic-sound",
+    "title": "الذكاء الاصطناعي وهندسة الصوت السينمائي",
+    "category": "Lectures",
+    "date": "2026-12-11",
+    "author": "أ.د. أشرف أحمد",
+    "lang": "ar",
+    "excerpt": "من معالجة التشوهات التقنية إلى تمكين الإبداع البشري: عزل الحوار، والفحص الآلي، والصوت المكاني، وحدود الآلة أمام التفسير الفني.",
+    "cover": "covers/ai-and-cinematic-sound.jpg",
+    "minutes": 4
+  },
+  {
+    "slug": "engineering-cinematic-immersion",
+    "title": "هندسة الانغماس السينمائي",
+    "category": "Lectures",
+    "date": "2026-12-11",
+    "author": "أ.د. أشرف أحمد",
+    "lang": "ar",
+    "excerpt": "كيف يعيد الذكاء الاصطناعي تشكيل التجربة الصوتية في صالة العرض، وأين تتعثر الآلة، ولماذا تبقى اللمسة البشرية هي ما يصنع السحر.",
+    "cover": "covers/engineering-cinematic-immersion.jpg",
+    "minutes": 4
+  },
+  {
     "slug": "the-cyborg-soundstage",
     "title": "The Cyborg Soundstage: AI and Human Artistry in Cinematic Audio",
     "category": "Lectures",
