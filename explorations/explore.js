@@ -28,8 +28,19 @@
       if (!(navigator.sendBeacon && navigator.sendBeacon(N8N + 'icon-track', body))) fetch(N8N + 'icon-track', { method: 'POST', body, keepalive: true, mode: 'no-cors' });
     } catch (e) { /* counting must never break the page */ }
   };
+  /* Totals under 100 stay private: they read as weak, not as proof. */
+  const MIN_SHOWN = 100;
+  const hideSmall = items => {
+    const out = {};
+    for (const [k, v] of Object.entries(items)) {
+      const kept = {};
+      for (const [e, n] of Object.entries(v || {})) if (n >= MIN_SHOWN) kept[e] = n;
+      if (Object.keys(kept).length) out[k] = kept;
+    }
+    return out;
+  };
   let statsP;
-  const loadStats = () => statsP || (statsP = fetch(N8N + 'icon-stats').then(r => r.ok ? r.json() : {}).then(j => j.items || {}).catch(() => ({})));
+  const loadStats = () => statsP || (statsP = fetch(N8N + 'icon-stats').then(r => r.ok ? r.json() : {}).then(j => j.items || {}).then(hideSmall).catch(() => ({})));
   const fmtN = n => n.toLocaleString('en-US');
   const statLabel = (s, ar) => s && s.view ? `${fmtN(s.view)} ${ar ? 'مشاهدة' : 'views'}` : '';
 
