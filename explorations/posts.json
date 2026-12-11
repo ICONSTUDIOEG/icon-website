@@ -1,5 +1,27 @@
 [
   {
+    "slug": "the-cyborg-soundstage",
+    "title": "The Cyborg Soundstage: AI and Human Artistry in Cinematic Audio",
+    "category": "Lectures",
+    "date": "2026-12-11",
+    "author": "Prof. Dr. Ashraf Ahmed",
+    "lang": "en",
+    "excerpt": "How AI diagnoses and repairs cinema sound, where algorithms fail at artistic nuance, and why the human sound editor keeps final authority.",
+    "cover": "covers/the-cyborg-soundstage.jpg",
+    "minutes": 4
+  },
+  {
+    "slug": "cinema-in-the-prompt-era",
+    "title": "السينما في عصر البرومبت",
+    "category": "Lectures",
+    "date": "2026-12-11",
+    "author": "أ.د. أشرف أحمد",
+    "lang": "ar",
+    "excerpt": "تحولات مذهلة ستعيد تشكيل شاشاتنا بحلول 2027: لغة البرومبت السينمائي، والمخرج الهجين، واقتصاديات البكسل، وخطر الاستشراق الرقمي.",
+    "cover": "covers/cinema-in-the-prompt-era.jpg",
+    "minutes": 5
+  },
+  {
     "slug": "cinematic-sound-engineering",
     "title": "The Physics and Art of Cinematic Audio",
     "category": "Lectures",
