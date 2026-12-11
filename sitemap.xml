@@ -1,7 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://www.iconstudio.tech/</loc><lastmod>2026-11-29</lastmod><priority>1.0</priority></url>
-  <url><loc>https://www.iconstudio.tech/explorations/</loc><lastmod>2026-11-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://www.iconstudio.tech/</loc><lastmod>2026-12-11</lastmod><priority>1.0</priority></url>
+  <url><loc>https://www.iconstudio.tech/explorations/</loc><lastmod>2026-12-11</lastmod><priority>0.8</priority></url>
+  <url><loc>https://www.iconstudio.tech/explorations/the-cyborg-soundstage.html</loc><lastmod>2026-12-11</lastmod><priority>0.7</priority></url>
+  <url><loc>https://www.iconstudio.tech/explorations/cinema-in-the-prompt-era.html</loc><lastmod>2026-12-11</lastmod><priority>0.7</priority></url>
+  <url><loc>https://www.iconstudio.tech/explorations/cinematic-sound-engineering.html</loc><lastmod>2026-12-10</lastmod><priority>0.7</priority></url>
+  <url><loc>https://www.iconstudio.tech/explorations/the-craft-of-film-sound.html</loc><lastmod>2026-12-10</lastmod><priority>0.7</priority></url>
+  <url><loc>https://www.iconstudio.tech/explorations/the-evolution-of-cinematic-sound.html</loc><lastmod>2026-12-10</lastmod><priority>0.7</priority></url>
   <url><loc>https://www.iconstudio.tech/explorations/fundamentals-of-film-sound.html</loc><lastmod>2026-11-29</lastmod><priority>0.7</priority></url>
   <url><loc>https://www.iconstudio.tech/explorations/fundamentals-of-film-sound-ar.html</loc><lastmod>2026-11-29</lastmod><priority>0.7</priority></url>
   <url><loc>https://www.iconstudio.tech/explorations/when-the-word-becomes-the-camera.html</loc><lastmod>2026-11-28</lastmod><priority>0.7</priority></url>

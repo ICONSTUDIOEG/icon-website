@@ -1,5 +1,60 @@
 [
   {
+    "slug": "the-cyborg-soundstage",
+    "title": "The Cyborg Soundstage: AI and Human Artistry in Cinematic Audio",
+    "category": "Lectures",
+    "date": "2026-12-11",
+    "author": "Prof. Dr. Ashraf Ahmed",
+    "lang": "en",
+    "excerpt": "How AI diagnoses and repairs cinema sound, where algorithms fail at artistic nuance, and why the human sound editor keeps final authority.",
+    "cover": "covers/the-cyborg-soundstage.jpg",
+    "minutes": 4
+  },
+  {
+    "slug": "cinema-in-the-prompt-era",
+    "title": "السينما في عصر البرومبت",
+    "category": "Lectures",
+    "date": "2026-12-11",
+    "author": "أ.د. أشرف أحمد",
+    "lang": "ar",
+    "excerpt": "تحولات مذهلة ستعيد تشكيل شاشاتنا بحلول 2027: لغة البرومبت السينمائي، والمخرج الهجين، واقتصاديات البكسل، وخطر الاستشراق الرقمي.",
+    "cover": "covers/cinema-in-the-prompt-era.jpg",
+    "minutes": 5
+  },
+  {
+    "slug": "cinematic-sound-engineering",
+    "title": "The Physics and Art of Cinematic Audio",
+    "category": "Lectures",
+    "date": "2026-12-10",
+    "author": "Prof. Dr. Ashraf Ahmed",
+    "lang": "en",
+    "excerpt": "A visual lecture on transducer mechanics, polar patterns, field dialogue and Foley: how a microphone choice becomes a story choice.",
+    "cover": "covers/cinematic-sound-engineering.jpg",
+    "minutes": 4
+  },
+  {
+    "slug": "the-craft-of-film-sound",
+    "title": "The Invisible Art: Fundamentals of Film Sound and the Craft of Foley",
+    "category": "Lectures",
+    "date": "2026-12-10",
+    "author": "Prof. Dr. Ashraf Ahmed",
+    "lang": "en",
+    "excerpt": "A visual guide from acoustic waves to cinematic storytelling: hearing, synchronization, diegetic space, the soundtrack layers, Foley and the final mix.",
+    "cover": "covers/the-craft-of-film-sound.jpg",
+    "minutes": 4
+  },
+  {
+    "slug": "the-evolution-of-cinematic-sound",
+    "title": "رحلة عبر تاريخ الصوت السينمائي",
+    "category": "Lectures",
+    "date": "2026-12-10",
+    "author": "أ.د. أشرف أحمد",
+    "lang": "ar",
+    "excerpt": "كيف شكّلت التكنولوجيا فن السرد: من وهم السينما الصامتة إلى Fantasound والصوت الرقمي وعصر Dolby Atmos.",
+    "cover": "covers/the-evolution-of-cinematic-sound.jpg",
+    "minutes": 4
+  },
+  {
     "slug": "fundamentals-of-film-sound",
     "title": "Fundamentals of Film Sound: an illustrated textbook",
     "category": "Books",
