@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>جدول المحاضرات التفاعلي - المعهد العالي للسينما (2026–2027)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Cairo', 'sans-serif'],
+          },
+          colors: {
+            cinema: {
+              dark: '#090D16',
+              card: '#111827',
+              border: '#1E293B',
+              gold: '#D97706',
+              goldLight: '#F59E0B',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Cairo', sans-serif;
+    }
+    /* شريط تمرير مخصص */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #475569;
+      border-radius: 9999px;
+    }
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-only {
+        display: block !important;
+      }
+      .print-card {
+        border: 1px solid #cbd5e1 !important;
+        background: #ffffff !important;
+        color: #0f172a !important;
+        box-shadow: none !important;
+        break-inside: avoid;
+      }
+      table {
+        width: 100% !important;
+        border-collapse: collapse !important;
+      }
+      th, td {
+        border: 1px solid #94a3b8 !important;
+        color: #0f172a !important;
+        padding: 6px 8px !important;
+        font-size: 11px !important;
+      }
+      th {
+        background-color: #f1f5f9 !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-cinema-dark dark:text-slate-100 min-h-screen transition-colors duration-200 selection:bg-amber-500 selection:text-white">
+
+  <!-- ترويسة الطباعة -->
+  <div class="hidden print-only text-center border-b-2 border-slate-800 pb-4 mb-6">
+    <h1 class="text-xl font-bold">أكاديمية الفنون — المعهد العالي للسينما</h1>
+    <h2 class="text-lg font-semibold mt-1">جدول المحاضرات الدراسية — الفصل الدراسي الثاني (2026–2027)</h2>
+    <p id="printSubtitle" class="text-sm text-slate-600 mt-1"></p>
+  </div>
+
+  <!-- الشريط العلوي -->
+  <header class="no-print sticky top-0 z-30 backdrop-blur-md bg-white/85 dark:bg-cinema-dark/85 border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div class="flex items-center gap-3.5">
+          <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-amber-500 to-amber-700 flex items-center justify-center text-white shadow-lg shadow-amber-500/20 shrink-0">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M7 4v16M17 4v16M3 8h4m10 0h4M3 12h18M3 16h4m10 0h4M4 20h16a1 1 0 001-1V5a1 1 0 00-1-1H4a1 1 0 00-1 1v14a1 1 0 001 1z" />
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/30">
+                أكاديمية الفنون
+              </span>
+              <span class="text-xs font-medium text-slate-500 dark:text-slate-400">
+                الفصل الدراسي الثاني 2026–2027
+              </span>
+            </div>
+            <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-slate-900 dark:text-white mt-0.5">
+              المعهد العالي للسينما — الجدول الدراسي التفاعلي
+            </h1>
+          </div>
+        </div>
+
+        <!-- أزرار التحكم والمشاركة -->
+        <div class="flex items-center gap-2 flex-wrap">
+          <button onclick="copyWhatsAppSchedule(true)" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-600 hover:bg-emerald-500 text-white shadow-sm transition cursor-pointer">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+            </svg>
+            <span>مشاركة عبر واتساب</span>
+          </button>
+
+          <button onclick="copyShareLink()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-200 hover:bg-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 transition cursor-pointer">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
+            </svg>
+            <span>مشاركة الرابط</span>
+          </button>
+
+          <button onclick="window.print()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-200 hover:bg-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 transition cursor-pointer">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+            </svg>
+            <span>طباعة</span>
+          </button>
+
+          <button onclick="toggleTheme()" id="themeBtn" aria-label="تبديل المظهر" class="p-2 rounded-xl bg-slate-200 hover:bg-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-amber-400 transition cursor-pointer">
+            <svg id="sunIcon" xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 hidden dark:block" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+            </svg>
+            <svg id="moonIcon" xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 block dark:hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- المحتوى الرئيسي -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+    <!-- لوحة الفلاتر -->
+    <section class="no-print bg-white dark:bg-cinema-card rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm space-y-5">
+      
+      <!-- الصف الأول: نظام الدراسة والمستوى الدراسي -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+        
+        <!-- مبدل نظام الدراسة -->
+        <div class="lg:col-span-4">
+          <label class="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-2">نظام الدراسة</label>
+          <div class="grid grid-cols-2 p-1 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <button onclick="setProgram('معتمد')" id="prog-معتمد" class="py-2 px-3 rounded-lg text-sm font-bold transition cursor-pointer bg-amber-600 text-white shadow">
+              التعليم المعتمد
+            </button>
+            <button onclick="setProgram('موازي')" id="prog-موازي" class="py-2 px-3 rounded-lg text-sm font-bold transition cursor-pointer text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">
+              التعليم الموازي
+            </button>
+          </div>
+        </div>
+
+        <!-- تبويبات الفرق والمستويات -->
+        <div class="lg:col-span-8">
+          <label class="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-2">الفرقة / المستوى الدراسي</label>
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
+            <button onclick="setYear('all')" id="year-all" class="year-btn py-2 px-3 rounded-xl text-xs sm:text-sm font-bold border transition cursor-pointer">
+              جميع المستويات
+            </button>
+            <button onclick="setYear('1')" id="year-1" class="year-btn py-2 px-3 rounded-xl text-xs sm:text-sm font-bold border transition cursor-pointer">
+              المستوى الأول
+            </button>
+            <button onclick="setYear('2')" id="year-2" class="year-btn py-2 px-3 rounded-xl text-xs sm:text-sm font-bold border transition cursor-pointer">
+              المستوى الثاني
+            </button>
+            <button onclick="setYear('3')" id="year-3" class="year-btn py-2 px-3 rounded-xl text-xs sm:text-sm font-bold border transition cursor-pointer">
+              المستوى الثالث
+            </button>
+            <button onclick="setYear('4')" id="year-4" class="year-btn py-2 px-3 rounded-xl text-xs sm:text-sm font-bold border transition cursor-pointer">
+              المستوى الرابع
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- الصف الثاني: الأقسام العلمية الثمانية -->
+      <div>
+        <div class="flex items-center justify-between mb-2">
+          <label class="text-xs font-bold text-slate-500 dark:text-slate-400">
+            تصفية حسب القسم العلمي (الأقسام الثمانية بالمعهد)
+          </label>
+          <span class="text-[11px] text-amber-600 dark:text-amber-400 font-semibold">
+            * اختيار القسم يُظهر مقرراته التخصصية والمشتركة تلقائياً
+          </span>
+        </div>
+        <div id="deptContainer" class="flex flex-wrap gap-2">
+          <!-- يُملأ برمجياً -->
+        </div>
+      </div>
+
+      <!-- الصف الثالث: اليوم، البحث، وتبديل طريقة العرض -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-3 pt-2 border-t border-slate-100 dark:border-slate-800/80 items-center">
+        
+        <!-- اختيار اليوم -->
+        <div class="md:col-span-5 flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0">
+          <span class="text-xs font-bold text-slate-500 dark:text-slate-400 ml-1 shrink-0">اليوم:</span>
+          <div id="dayContainer" class="flex items-center gap-1">
+            <!-- يُملأ برمجياً -->
+          </div>
+        </div>
+
+        <!-- مربع البحث -->
+        <div class="md:col-span-4 relative">
+          <input type="text" id="searchInput" oninput="handleSearch(this.value)" placeholder="ابحث باسم المقرر، الأستاذ، أو المدرج..." class="w-full pl-9 pr-3.5 py-2 rounded-xl text-sm bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-amber-500 text-slate-900 dark:text-white placeholder-slate-400" />
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+        </div>
+
+        <!-- مبدل طريقة العرض -->
+        <div class="md:col-span-3 flex items-center justify-end gap-2">
+          <div class="inline-flex p-1 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 w-full sm:w-auto">
+            <button onclick="setView('cards')" id="view-cards" class="flex-1 sm:flex-initial py-1.5 px-3 rounded-lg text-xs font-bold transition cursor-pointer">
+              بطاقات الأيام
+            </button>
+            <button onclick="setView('table')" id="view-table" class="flex-1 sm:flex-initial py-1.5 px-3 rounded-lg text-xs font-bold transition cursor-pointer">
+              جدول شامل
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- شريط الملخص والإحصائيات -->
+    <section class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-gradient-to-l from-amber-500/10 via-amber-500/5 to-transparent border border-amber-500/20 rounded-2xl px-5 py-3.5">
+      <div class="flex items-center gap-3 flex-wrap">
+        <span id="activeSummaryTitle" class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white"></span>
+        <span id="activeSummaryBadges" class="flex items-center gap-2 flex-wrap"></span>
+      </div>
+      <div class="flex items-center gap-4 text-xs font-bold text-slate-600 dark:text-slate-300 shrink-0">
+        <div class="flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+          <span>عدد المقررات المعروضة: <strong id="courseCount" class="text-amber-600 dark:text-amber-400 text-sm">0</strong></span>
+        </div>
+        <button onclick="resetFilters()" id="resetBtn" class="no-print hidden text-xs text-rose-500 hover:text-rose-400 underline cursor-pointer">
+          إعادة ضبط الفلاتر
+        </button>
+      </div>
+    </section>
+
+    <!-- تنويه أكاديمي ديناميكي للمستويات العليا -->
+    <div id="academicNotice" class="hidden rounded-2xl p-4 bg-blue-500/10 border border-blue-500/30 text-blue-900 dark:text-blue-200 text-xs sm:text-sm flex items-start gap-3">
+      <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-blue-500 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+      </svg>
+      <div id="academicNoticeText" class="leading-relaxed"></div>
+    </div>
+
+    <!-- حاوية عرض الجدول -->
+    <section id="scheduleContainer" class="space-y-6">
+      <!-- يتم الرندر برمجياً -->
+    </section>
+
+    <!-- دليل الرموز والتذييل -->
+    <footer class="pt-4 pb-10 border-t border-slate-200 dark:border-slate-800 text-xs text-slate-500 dark:text-slate-400 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <div class="flex flex-wrap items-center gap-3">
+        <span class="font-bold text-slate-700 dark:text-slate-300">دليل رموز صفة المقرر:</span>
+        <span class="px-2 py-0.5 rounded bg-slate-200/70 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-semibold">ج ق = إجباري قسم</span>
+        <span class="px-2 py-0.5 rounded bg-slate-200/70 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-semibold">ج م = إجباري معهد</span>
+        <span class="px-2 py-0.5 rounded bg-slate-200/70 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-semibold">ج ك = إجباري كلية / أكاديمية</span>
+        <span class="px-2 py-0.5 rounded bg-slate-200/70 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-semibold">خ م = اختياري معهد</span>
+      </div>
+      <div class="text-left sm:text-right font-semibold text-slate-600 dark:text-slate-400">
+        عميد المعهد: أ.د/ هشام عنين — العام الجامعي 2026–2027
+      </div>
+    </footer>
+
+  </main>
+
+  <!-- إشعار منبثق -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="bg-slate-900 dark:bg-white text-white dark:text-slate-900 px-5 py-3 rounded-full shadow-2xl text-xs sm:text-sm font-bold flex items-center gap-2">
+      <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-emerald-400 dark:text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+      </svg>
+      <span id="toastMsg">تم النسخ بنجاح</span>
+    </div>
+  </div>
+
+  <script>
+    // ==========================================
+    // 1. البيانات الأساسية (الأقسام الثمانية والمستويات الأربعة)
+    // ==========================================
+    const DEPARTMENTS = [
+      { id: 'all', name: 'جميع الأقسام (8)', short: 'الكل' },
+      { id: 'هندسة الصوت', name: 'هندسة الصوت', short: 'الصوت' },
+      { id: 'هندسة المناظر', name: 'هندسة المناظر', short: 'المناظر' },
+      { id: 'الرسوم المتحركة', name: 'الرسوم المتحركة', short: 'الرسوم المتحركة' },
+      { id: 'السيناريو', name: 'السيناريو', short: 'السيناريو' },
+      { id: 'الإخراج', name: 'الإخراج', short: 'الإخراج' },
+      { id: 'المونتاج', name: 'المونتاج', short: 'المونتاج' },
+      { id: 'الإنتاج', name: 'الإنتاج', short: 'الإنتاج' },
+      { id: 'التصوير', name: 'التصوير', short: 'التصوير' }
+    ];
+
+    const DAYS_ORDER = ['السبت', 'الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس'];
+
+    // قاعدة بيانات المقررات للفصل الدراسي الثاني 2026-2027
+    const SCHEDULE_DATA = [
+      // ================= المستوى الأول - التعليم المعتمد (20 ساعة) =================
+      {
+        year: '1', yearLabel: 'المستوى الأول (20 ساعة معتمدة)', program: 'معتمد', day: 'الأحد',
+        deptLabel: 'هندسة المناظر فقط', depts: ['هندسة المناظر'], isAllDepts: false,
+        course: 'هندسة مناظر (1)', prof: 'م/ محمود محسن', type: 'ج ق', credits: '3', time: '9 - 1', room: 'المكان غير محدد'
+      },
+      {
+        year: '1', yearLabel: 'المستوى الأول (20 ساعة معتمدة)', program: 'معتمد', day: 'الأحد',
+        deptLabel: 'الرسوم المتحركة فقط', depts: ['الرسوم المتحركة'], isAllDepts: false,
+        course: 'طبيعة صامتة (1)', prof: 'أ.د/ آمنة الحضري', type: 'ج ق', credits: '3', time: '9 - 1', room: 'المكان غير محدد'
+      },
+      {
+        year: '1', yearLabel: 'المستوى الأول (20 ساعة معتمدة)', program: 'معتمد', day: 'الأحد',
+        deptLabel: 'السيناريو - الإخراج - الإنتاج', depts: ['السيناريو', 'الإخراج', 'الإنتاج'], isAllDepts: false,
+        course: 'مبادئ هندسة مناظر', prof: 'أ.د/ سمر بهاء', type: 'ج ق', credits: '3', time: '9 - 12', room: 'مدرج 7'
+      },
+      {
+        year: '1', yearLabel: 'المستوى الأول (20 ساعة معتمدة)', program: 'معتمد', day: 'الأحد',
+        deptLabel: 'الإخراج - المونتاج - الإنتاج', depts: ['الإخراج', 'المونتاج', 'الإنتاج'], isAllDepts: false,
+        course: 'مبادئ صوت', prof: 'أ.د/ أشرف أحمد', type: 'ج ق', credits: '3', time: '12 - 3', room: 'مدرج 8'
+      },
+      {
+        year: '1', yearLabel: 'المستوى الأول (20 ساعة معتمدة)', program: 'معتمد', day: 'الاثنين',
+        deptLabel: 'جميع الأقسام', depts: ['all'], isAllDepts: true,
+        course: 'تاريخ سينما عربية', prof: 'أ.د/ ثناء هاشم', type: 'ج م', credits: '2', time: '10 - 12', room: 'مدرج 5'
+      },
+      {
+        year: '1', yearLabel: 'المستوى الأول (20 ساعة معتمدة)', program: 'معتمد', day: 'الاثنين',
+        deptLabel: 'جميع الأقسام', depts: ['all'], isAllDepts: true,
+        course: 'أخلاقيات المهنة', prof: 'أ.د/ محمد كمال', type: 'ج ك', credits: '2', time: '12 - 2', room: 'مدرج 6'
+      },
+      {
+        year: '1', yearLabel: 'المستوى الأول (20 ساعة معتمدة)', program: 'معتمد', day: 'الثلاثاء',
+        deptLabel: 'جميع الأقسام', depts: ['all'], isAllDepts: true,
+        course: 'الملكية الفكرية', prof: 'أ.م.د/ إسلام فهمي', type: 'ج ك', credits: '2', time: '10 - 12', room: 'مدرج 3'
+      },
+      {
+        year: '1', yearLabel: 'المستوى الأول (20 ساعة معتمدة)', program: 'معتمد', day: 'الثلاثاء',
+        deptLabel: 'جميع الأقسام', depts: ['all'], isAllDepts: true,
+        course: 'تذوق سينمائي (1)', prof: 'أ.د/ دينا فؤاد', type: 'ج م', credits: '2', time: '12 - 2', room: 'مدرج 2'
+      },
+      {
+        year: '1', yearLabel: 'المستوى الأول (20 ساعة معتمدة)', program: 'معتمد', day: 'الأربعاء',
+        deptLabel: 'هندسة الصوت فقط', depts: ['هندسة الصوت'], isAllDepts: false,
+        course: 'فيزياء صوت (مقرر تخصص)', prof: 'هيئة تدريس قسم الصوت', type: 'ج ق', credits: '3', time: '9 - 12', room: 'المكان غير محدد'
+      },
+      {
+        year: '1', yearLabel: 'المستوى الأول (20 ساعة معتمدة)', program: 'معتمد', day: 'الأربعاء',
+        deptLabel: 'السيناريو - المونتاج - التصوير', depts: ['السيناريو', 'المونتاج', 'التصوير'], isAllDepts: false,
+        course: 'مبادئ إنتاج', prof: 'أ.د/ ضياء جابر — م.د/ مصطفى العجمي', type: 'ج ق', credits: '3', time: '9 - 12', room: 'مدرج 3'
+      },
+      {
+        year: '1', yearLabel: 'المستوى الأول (20 ساعة معتمدة)', program: 'معتمد', day: 'الأربعاء',
+        deptLabel: 'الصوت - المناظر - الرسوم المتحركة - التصوير', depts: ['هندسة الصوت', 'هندسة المناظر', 'الرسوم المتحركة', 'التصوير'], isAllDepts: false,
+        course: 'مبادئ مونتاج', prof: 'م.د/ رباب عبد اللطيف — م.د/ سهى عرابي', type: 'ج ق', credits: '3', time: '12 - 3', room: 'مدرج 4'
+      },
+      {
+        year: '1', yearLabel: 'المستوى الأول (20 ساعة معتمدة)', program: 'معتمد', day: 'الأربعاء',
+        deptLabel: 'السيناريو - الإخراج - المونتاج - الإنتاج', depts: ['السيناريو', 'الإخراج', 'المونتاج', 'الإنتاج'], isAllDepts: false,
+        course: 'مبادئ تصوير', prof: 'أ.د/ عمرو صلاح', type: 'ج ق', credits: '3', time: '12 - 3', room: 'مدرج 6'
+      },
+      {
+        year: '1', yearLabel: 'المستوى الأول (20 ساعة معتمدة)', program: 'معتمد', day: 'الخميس',
+        deptLabel: 'هندسة الصوت - هندسة المناظر - الرسوم المتحركة', depts: ['هندسة الصوت', 'هندسة المناظر', 'الرسوم المتحركة'], isAllDepts: false,
+        course: 'مبادئ سيناريو', prof: 'أ.م.د/ أشرف محمد', type: 'ج ق', credits: '3', time: '9 - 12', room: 'مدرج 3'
+      },
+      {
+        year: '1', yearLabel: 'المستوى الأول (20 ساعة معتمدة)', program: 'معتمد', day: 'الخميس',
+        deptLabel: 'السيناريو - الإخراج - المونتاج - الإنتاج - التصوير', depts: ['السيناريو', 'الإخراج', 'المونتاج', 'الإنتاج', 'التصوير'], isAllDepts: false,
+        course: 'مقرر تخصص (حسب القسم)', prof: 'أساتذة الأقسام التخصصية', type: 'ج ق', credits: '3', time: '9 - 12', room: 'المكان غير محدد'
+      },
+      {
+        year: '1', yearLabel: 'المستوى الأول (20 ساعة معتمدة)', program: 'معتمد', day: 'الخميس',
+        deptLabel: 'الصوت - المناظر - الرسوم المتحركة - التصوير', depts: ['هندسة الصوت', 'هندسة المناظر', 'الرسوم المتحركة', 'التصوير'], isAllDepts: false,
+        course: 'مبادئ إخراج', prof: 'أ.د/ مها المشري', type: 'ج ق', credits: '3', time: '12 - 3', room: 'مدرج 4'
+      },
+
+      // ================= المستوى الأول - التعليم الموازي (20 ساعة) =================
+      {
+        year: '1', yearLabel: 'المستوى الأول (20 ساعة معتمدة)', program: 'موازي', day: 'الأحد',
+        deptLabel: 'الإخراج - المونتاج - الإنتاج', depts: ['الإخراج', 'المونتاج', 'الإنتاج'], isAllDepts: false,
+        course: 'مبادئ صوت', prof: 'أ.د/ أشرف أحمد', type: 'ج ق', credits: '3', time: '9 - 12', room: 'مدرج 8'
+      },
+      {
+        year: '1', yearLabel: 'المستوى الأول (20 ساعة معتمدة)', program: 'موازي', day: 'الأحد',
+        deptLabel: 'السيناريو - الإخراج - الإنتاج', depts: ['السيناريو', 'الإخراج', 'الإنتاج'], isAllDepts: false,
+        course: 'مبادئ هندسة مناظر', prof: 'أ.د/ سمر بهاء', type: 'ج ق', credits: '3', time: '12 - 3', room: 'مدرج 7'
+      },
+      {
+        year: '1', yearLabel: 'المستوى الأول (20 ساعة معتمدة)', program: 'موازي', day: 'الأحد',
+        deptLabel: 'هندسة المناظر فقط', depts: ['هندسة المناظر'], isAllDepts: false,
+        course: 'هندسة مناظر (1)', prof: 'م/ محمود محسن', type: 'ج ق', credits: '3', time: '1 - 5', room: 'المكان غير محدد'
+      },
+      {
+        year: '1', yearLabel: 'المستوى الأول (20 ساعة معتمدة)', program: 'موازي', day: 'الأحد',
+        deptLabel: 'الرسوم المتحركة فقط', depts: ['الرسوم المتحركة'], isAllDepts: false,
+        course: 'طبيعة صامتة (1)', prof: 'أ.د/ آمنة الحضري', type: 'ج ق', credits: '3', time: '1 - 5', room: 'المكان غير محدد'
+      },
+      {
+        year: '1', yearLabel: 'المستوى الأول (20 ساعة معتمدة)', program: 'موازي', day: 'الاثنين',
+        deptLabel: 'جميع الأقسام', depts: ['all'], isAllDepts: true,
+        course: 'أخلاقيات المهنة', prof: 'أ.د/ محمد كمال', type: 'ج ك', credits: '2', time: '10 - 12', room: 'مدرج 4'
+      },
+      {
+        year: '1', yearLabel: 'المستوى الأول (20 ساعة معتمدة)', program: 'موازي', day: 'الاثنين',
+        deptLabel: 'جميع الأقسام', depts: ['all'], isAllDepts: true,
+        course: 'تاريخ سينما عربية', prof: 'أ.د/ ثناء هاشم', type: 'ج م', credits: '2', time: '12 - 2', room: 'مدرج 3'
+      },
+      {
+        year: '1', yearLabel: 'المستوى الأول (20 ساعة معتمدة)', program: 'موازي', day: 'الثلاثاء',
+        deptLabel: 'جميع الأقسام', depts: ['all'], isAllDepts: true,
+        course: 'تذوق سينمائي (1)', prof: 'أ.د/ دينا فؤاد', type: 'ج م', credits: '2', time: '10 - 12', room: 'مدرج 2'
+      },
+      {
+        year: '1', yearLabel: 'المستوى الأول (20 ساعة معتمدة)', program: 'موازي', day: 'الثلاثاء',
+        deptLabel: 'جميع الأقسام', depts: ['all'], isAllDepts: true,
+        course: 'الملكية الفكرية', prof: 'أ.م.د/ إسلام فهمي', type: 'ج ك', credits: '2', time: '12 - 2', room: 'مدرج 3'
+      },
+      {
+        year: '1', yearLabel: 'المستوى الأول (20 ساعة معتمدة)', program: 'موازي', day: 'الأربعاء',
+        deptLabel: 'الصوت - المناظر - الرسوم المتحركة - التصوير', depts: ['هندسة الصوت', 'هندسة المناظر', 'الرسوم المتحركة', 'التصوير'], isAllDepts: false,
+        course: 'مبادئ مونتاج', prof: 'م.د/ سهى عرابي — م.د/ رباب عبد اللطيف', type: 'ج ق', credits: '3', time: '9 - 12', room: 'مدرج 4'
+      },
+      {
+        year: '1', yearLabel: 'المستوى الأول (20 ساعة معتمدة)', program: 'موازي', day: 'الأربعاء',
+        deptLabel: 'السيناريو - الإخراج - المونتاج - الإنتاج', depts: ['السيناريو', 'الإخراج', 'المونتاج', 'الإنتاج'], isAllDepts: false,
+        course: 'مبادئ تصوير', prof: 'أ.د/ عمرو صلاح', type: 'ج ق', credits: '3', time: '9 - 12', room: 'مدرج 6'
+      },
+      {
+        year: '1', yearLabel: 'المستوى الأول (20 ساعة معتمدة)', program: 'موازي', day: 'الأربعاء',
+        deptLabel: 'السيناريو - المونتاج - التصوير', depts: ['السيناريو', 'المونتاج', 'التصوير'], isAllDepts: false,
+        course: 'مبادئ إنتاج', prof: 'أ.د/ ضياء جابر — م.د/ مصطفى العجمي', type: 'ج ق', credits: '3', time: '12 - 3', room: 'مدرج 3'
+      },
+      {
+        year: '1', yearLabel: 'المستوى الأول (20 ساعة معتمدة)', program: 'موازي', day: 'الأربعاء',
+        deptLabel: 'هندسة الصوت فقط', depts: ['هندسة الصوت'], isAllDepts: false,
+        course: 'فيزياء صوت (مقرر تخصص)', prof: 'هيئة تدريس قسم الصوت', type: 'ج ق', credits: '3', time: '12 - 3', room: 'المكان غير محدد'
+      },
+      {
+        year: '1', yearLabel: 'المستوى الأول (20 ساعة معتمدة)', program: 'موازي', day: 'الخميس',
+        deptLabel: 'الصوت - المناظر - الرسوم المتحركة - التصوير', depts: ['هندسة الصوت', 'هندسة المناظر', 'الرسوم المتحركة', 'التصوير'], isAllDepts: false,
+        course: 'مبادئ إخراج', prof: 'أ.د/ مها المشري', type: 'ج ق', credits: '3', time: '9 - 12', room: 'مدرج 4'
+      },
+      {
+        year: '1', yearLabel: 'المستوى الأول (20 ساعة معتمدة)', program: 'موازي', day: 'الخميس',
+        deptLabel: 'هندسة الصوت - هندسة المناظر - الرسوم المتحركة', depts: ['هندسة الصوت', 'هندسة المناظر', 'الرسوم المتحركة'], isAllDepts: false,
+        course: 'مبادئ سيناريو', prof: 'أ.م.د/ أشرف محمد', type: 'ج ق', credits: '3', time: '12 - 3', room: 'مدرج 3'
+      },
+      {
+        year: '1', yearLabel: 'المستوى الأول (20 ساعة معتمدة)', program: 'موازي', day: 'الخميس',
+        deptLabel: 'السيناريو - الإخراج - المونتاج - الإنتاج - التصوير', depts: ['السيناريو', 'الإخراج', 'المونتاج', 'الإنتاج', 'التصوير'], isAllDepts: false,
+        course: 'مقرر تخصص (حسب القسم)', prof: 'أساتذة الأقسام التخصصية', type: 'ج ق', credits: '3', time: '12 - 3', room: 'المكان غير محدد'
+      },
+
+      // ================= المستوى الثاني - التعليم المعتمد (20 ساعة) =================
+      {
+        year: '2', yearLabel: 'المستوى الثاني (20 ساعة معتمدة)', program: 'معتمد', day: 'الاثنين',
+        deptLabel: 'جميع الأقسام', depts: ['all'], isAllDepts: true,
+        course: 'علم نفس', prof: 'أ.م.د/ شيماء السنهوري', type: 'ج م', credits: '2', time: '10 - 12', room: 'مدرج 3'
+      },
+      {
+        year: '2', yearLabel: 'المستوى الثاني (20 ساعة معتمدة)', program: 'معتمد', day: 'الاثنين',
+        deptLabel: 'جميع الأقسام', depts: ['all'], isAllDepts: true,
+        course: 'تحليل أفلام (2)', prof: 'أ.م.د/ سعاد شوقي', type: 'خ م', credits: '3', time: '12 - 3', room: 'مدرج 4'
+      },
+      {
+        year: '2', yearLabel: 'المستوى الثاني (20 ساعة معتمدة)', program: 'معتمد', day: 'الخميس',
+        deptLabel: 'جميع الأقسام', depts: ['all'], isAllDepts: true,
+        course: 'دراسات في السينما المصرية', prof: 'أ.د/ عادل يحيى', type: 'خ م', credits: '3', time: '9 - 12', room: 'مدرج 5'
+      },
+      {
+        year: '2', yearLabel: 'المستوى الثاني (20 ساعة معتمدة)', program: 'معتمد', day: 'الخميس',
+        deptLabel: 'جميع الأقسام', depts: ['all'], isAllDepts: true,
+        course: 'حرفية ممثل', prof: 'أ.د/ علاء قوقا', type: 'خ م', credits: '3', time: '12 - 3', room: 'مدرج 6'
+      },
+
+      // ================= المستوى الثاني - التعليم الموازي (20 ساعة) =================
+      {
+        year: '2', yearLabel: 'المستوى الثاني (20 ساعة معتمدة)', program: 'موازي', day: 'الاثنين',
+        deptLabel: 'جميع الأقسام', depts: ['all'], isAllDepts: true,
+        course: 'تحليل أفلام (2)', prof: 'أ.م.د/ سعاد شوقي', type: 'خ م', credits: '3', time: '9 - 12', room: 'مدرج 4'
+      },
+      {
+        year: '2', yearLabel: 'المستوى الثاني (20 ساعة معتمدة)', program: 'موازي', day: 'الاثنين',
+        deptLabel: 'جميع الأقسام', depts: ['all'], isAllDepts: true,
+        course: 'علم نفس', prof: 'أ.م.د/ شيماء السنهوري', type: 'ج م', credits: '2', time: '12 - 2', room: 'مدرج 3'
+      },
+      {
+        year: '2', yearLabel: 'المستوى الثاني (20 ساعة معتمدة)', program: 'موازي', day: 'الخميس',
+        deptLabel: 'جميع الأقسام', depts: ['all'], isAllDepts: true,
+        course: 'حرفية ممثل', prof: 'أ.د/ علاء قوقا', type: 'خ م', credits: '3', time: '9 - 12', room: 'مدرج 6'
+      },
+      {
+        year: '2', yearLabel: 'المستوى الثاني (20 ساعة معتمدة)', program: 'موازي', day: 'الخميس',
+        deptLabel: 'جميع الأقسام', depts: ['all'], isAllDepts: true,
+        course: 'دراسات في السينما المصرية', prof: 'أ.د/ عادل يحيى', type: 'خ م', credits: '3', time: '12 - 3', room: 'مدرج 5'
+      },
+
+      // ================= المستوى الثالث - التعليم المعتمد (21 ساعة) =================
+      {
+        year: '3', yearLabel: 'المستوى الثالث (21 ساعة معتمدة)', program: 'معتمد', day: 'الأربعاء',
+        deptLabel: 'جميع الأقسام', depts: ['all'], isAllDepts: true,
+        course: 'نظرية الفيلم', prof: 'أ.د/ عادل يحيى', type: 'ج م', credits: '2', time: '10 - 12', room: 'مدرج 2'
+      },
+
+      // ================= المستوى الثالث - التعليم الموازي (21 ساعة) =================
+      {
+        year: '3', yearLabel: 'المستوى الثالث (21 ساعة معتمدة)', program: 'موازي', day: 'الأربعاء',
+        deptLabel: 'جميع الأقسام', depts: ['all'], isAllDepts: true,
+        course: 'نظرية الفيلم', prof: 'أ.د/ عادل يحيى', type: 'ج م', credits: '2', time: '12 - 2', room: 'مدرج 2'
+      },
+
+      // ================= المستوى الرابع - التعليم المعتمد (21 ساعة) =================
+      {
+        year: '4', yearLabel: 'المستوى الرابع (21 ساعة معتمدة)', program: 'معتمد', day: 'الثلاثاء',
+        deptLabel: 'جميع الأقسام', depts: ['all'], isAllDepts: true,
+        course: 'مقرر عام (دواعي تخرج)', prof: 'إشراف الأقسام العلمية', type: 'ج م', credits: '—', time: 'الموعد غير محدد', room: 'مدرج 6'
+      },
+
+      // ================= المستوى الرابع - التعليم الموازي (21 ساعة) =================
+      {
+        year: '4', yearLabel: 'المستوى الرابع (21 ساعة معتمدة)', program: 'موازي', day: 'الثلاثاء',
+        deptLabel: 'جميع الأقسام', depts: ['all'], isAllDepts: true,
+        course: 'مقرر عام (دواعي تخرج)', prof: 'إشراف الأقسام العلمية', type: 'ج م', credits: '—', time: 'الموعد غير محدد', room: 'مدرج 6'
+      }
+    ];
+
+    // ==========================================
+    // 2. حالة التطبيق ومزامنة الرابط
+    // ==========================================
+    let state = {
+      program: 'معتمد', // 'معتمد' | 'موازي'
+      year: '1',          // 'all' | '1' | '2' | '3' | '4'
+      dept: 'all',        // 'all' أو اسم القسم
+      day: 'all',         // 'all' أو اسم اليوم
+      search: '',
+      view: 'cards'       // 'cards' | 'table'
+    };
+
+    function initFromURL() {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('prog') && ['معتمد', 'موازي'].includes(params.get('prog'))) {
+        state.program = params.get('prog');
+      }
+      if (params.get('year') && ['all', '1', '2', '3', '4'].includes(params.get('year'))) {
+        state.year = params.get('year');
+      }
+      if (params.get('dept')) {
+        const found = DEPARTMENTS.find(d => d.id === params.get('dept'));
+        if (found) state.dept = found.id;
+      }
+      if (params.get('day') && ['all', ...DAYS_ORDER].includes(params.get('day'))) {
+        state.day = params.get('day');
+      }
+      if (params.get('view') && ['cards', 'table'].includes(params.get('view'))) {
+        state.view = params.get('view');
+      }
+    }
+
+    function syncURL() {
+      try {
+        const url = new URL(window.location);
+        url.searchParams.set('prog', state.program);
+        url.searchParams.set('year', state.year);
+        url.searchParams.set('dept', state.dept);
+        url.searchParams.set('day', state.day);
+        url.searchParams.set('view', state.view);
+        window.history.replaceState({}, '', url);
+      } catch (e) {
+        // تجاهل في حال العرض داخل إطار مقيد
+      }
+    }
+
+    // ==========================================
+    // 3. منطق التصفية والعرض
+    // ==========================================
+    function getFilteredCourses() {
+      return SCHEDULE_DATA.filter(item => {
+        if (item.program !== state.program) return false;
+        if (state.year !== 'all' && item.year !== state.year) return false;
+        if (state.dept !== 'all') {
+          const matchesDept = item.isAllDepts || item.depts.includes(state.dept);
+          if (!matchesDept) return false;
+        }
+        if (state.day !== 'all' && item.day !== state.day) return false;
+        if (state.search.trim() !== '') {
+          const q = state.search.trim().toLowerCase();
+          const searchable = `${item.course} ${item.prof} ${item.room} ${item.deptLabel} ${item.day}`.toLowerCase();
+          if (!searchable.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderFilterControls() {
+      // أزرار نظام الدراسة
+      ['معتمد', 'موازي'].forEach(p => {
+        const btn = document.getElementById(`prog-${p}`);
+        if (state.program === p) {
+          btn.className = 'py-2 px-3 rounded-lg text-sm font-bold transition cursor-pointer bg-amber-600 text-white shadow';
+        } else {
+          btn.className = 'py-2 px-3 rounded-lg text-sm font-bold transition cursor-pointer text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white';
+        }
+      });
+
+      // أزرار المستويات
+      ['all', '1', '2', '3', '4'].forEach(y => {
+        const btn = document.getElementById(`year-${y}`);
+        if (state.year === y) {
+          btn.className = 'year-btn py-2 px-3 rounded-xl text-xs sm:text-sm font-bold border transition cursor-pointer bg-amber-500/15 border-amber-500 text-amber-700 dark:text-amber-300 shadow-sm';
+        } else {
+          btn.className = 'year-btn py-2 px-3 rounded-xl text-xs sm:text-sm font-bold border transition cursor-pointer bg-slate-50 dark:bg-slate-900/60 border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:border-slate-300 dark:hover:border-slate-700';
+        }
+      });
+
+      // شرائح الأقسام
+      const deptContainer = document.getElementById('deptContainer');
+      deptContainer.innerHTML = DEPARTMENTS.map(d => {
+        const active = state.dept === d.id;
+        const cls = active
+          ? 'bg-amber-600 text-white border-amber-600 shadow-md shadow-amber-600/20'
+          : 'bg-slate-100 dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-amber-500/50';
+        return `<button onclick="setDept('${d.id}')" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border transition cursor-pointer ${cls}">${d.name}</button>`;
+      }).join('');
+
+      // شرائح الأيام
+      const dayContainer = document.getElementById('dayContainer');
+      const days = [{ id: 'all', label: 'الكل' }, ...DAYS_ORDER.map(d => ({ id: d, label: d }))];
+      dayContainer.innerHTML = days.map(d => {
+        const active = state.day === d.id;
+        const cls = active
+          ? 'bg-slate-800 dark:bg-amber-500 text-white dark:text-slate-950 font-extrabold'
+          : 'bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800';
+        return `<button onclick="setDay('${d.id}')" class="px-2.5 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer shrink-0 ${cls}">${d.label}</button>`;
+      }).join('');
+
+      // أزرار طريقة العرض
+      ['cards', 'table'].forEach(v => {
+        const btn = document.getElementById(`view-${v}`);
+        if (state.view === v) {
+          btn.className = 'flex-1 sm:flex-initial py-1.5 px-3 rounded-lg text-xs font-bold transition cursor-pointer bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-sm';
+        } else {
+          btn.className = 'flex-1 sm:flex-initial py-1.5 px-3 rounded-lg text-xs font-bold transition cursor-pointer text-slate-500 dark:text-slate-400';
+        }
+      });
+
+      // زر إعادة الضبط
+      const isFiltered = state.dept !== 'all' || state.day !== 'all' || state.search.trim() !== '';
+      document.getElementById('resetBtn').classList.toggle('hidden', !isFiltered);
+    }
+
+    function getTypeBadge(type) {
+      if (type === 'ج ق') return '<span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/30">إجباري قسم (ج ق)</span>';
+      if (type === 'ج م') return '<span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-sky-500/15 text-sky-700 dark:text-sky-300 border border-sky-500/30">إجباري معهد (ج م)</span>';
+      if (type === 'ج ك') return '<span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-purple-500/15 text-purple-700 dark:text-purple-300 border border-purple-500/30">إجباري أكاديمية (ج ك)</span>';
+      if (type === 'خ م') return '<span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30">اختياري معهد (خ م)</span>';
+      return `<span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-slate-500/15 text-slate-600 dark:text-slate-300">${type}</span>`;
+    }
+
+    function renderAcademicNotices() {
+      const noticeBox = document.getElementById('academicNotice');
+      const noticeText = document.getElementById('academicNoticeText');
+      
+      if (state.year === '3') {
+        noticeBox.classList.remove('hidden');
+        noticeText.innerHTML = `<strong>تنويه المستوى الثالث (21 ساعة معتمدة):</strong> يتضمن الجدول العام للمعهد مقرر <strong>«نظرية الفيلم» (ج م)</strong> يوم الأربعاء، بينما تُستكمل باقي الساعات المعتمدة للمقررات التخصصية والعملية داخل كل قسم من الأقسام الثمانية وفق الجداول الداخلية لكل قسم.`;
+      } else if (state.year === '4') {
+        noticeBox.classList.remove('hidden');
+        noticeText.innerHTML = `<strong>تنويه المستوى الرابع — دفعة التخرج (21 ساعة معتمدة):</strong> يُعقد لقاء المقرر العام <strong>(دواعي تخرج)</strong> يوم الثلاثاء بمدرج 6، وتُخصص باقي أيام الأسبوع لإشراف مشاريع التخرج والتدريبات العملية داخل البلاتوهات والأقسام العلمية الثمانية.`;
+      } else if (state.year === '2') {
+        noticeBox.classList.remove('hidden');
+        noticeText.innerHTML = `<strong>تنويه المستوى الثاني (20 ساعة معتمدة):</strong> المحاضرات المعروضة أدناه تمثل المقررات المشتركة والاختيارية العامة لجميع الأقسام الثمانية (يومي الاثنين والخميس)، وتُضاف إليها المقررات التخصصية لكل قسم وفق جدوله الداخلي.`;
+      } else {
+        noticeBox.classList.add('hidden');
+      }
+    }
+
+    function renderSchedule() {
+      const filtered = getFilteredCourses();
+      document.getElementById('courseCount').textContent = filtered.length;
+
+      // تحديث عنوان الملخص
+      const yearMap = { 'all': 'جميع المستويات (1 - 4)', '1': 'المستوى الأول', '2': 'المستوى الثاني', '3': 'المستوى الثالث', '4': 'المستوى الرابع' };
+      const deptObj = DEPARTMENTS.find(d => d.id === state.dept);
+      document.getElementById('activeSummaryTitle').textContent = `${yearMap[state.year]} — التعليم ال${state.program}`;
+      
+      const badges = [];
+      badges.push(`<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-600 text-white">${deptObj ? deptObj.name : 'جميع الأقسام'}</span>`);
+      if (state.day !== 'all') {
+        badges.push(`<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-800 dark:bg-slate-700 text-white">يوم ${state.day}</span>`);
+      }
+      document.getElementById('activeSummaryBadges').innerHTML = badges.join('');
+      document.getElementById('printSubtitle').textContent = `${yearMap[state.year]} | التعليم ال${state.program} | القسم: ${deptObj ? deptObj.name : 'جميع الأقسام'}`;
+
+      renderAcademicNotices();
+
+      const container = document.getElementById('scheduleContainer');
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white dark:bg-cinema-card rounded-2xl p-12 text-center border border-slate-200 dark:border-slate-800">
+            <div class="w-14 h-14 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center mx-auto mb-3 text-slate-400">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </div>
+            <h3 class="text-base font-bold text-slate-800 dark:text-white">لا توجد محاضرات مطابقة لخيارات البحث الحالية</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">جرّب اختيار «جميع الأيام» أو مسح نص البحث.</p>
+            <button onclick="resetFilters()" class="mt-4 px-4 py-2 rounded-xl bg-amber-600 text-white text-xs font-bold hover:bg-amber-500 transition cursor-pointer">
+              عرض كل المقررات
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      if (state.view === 'table') {
+        // عرض الجدول الشامل
+        container.innerHTML = `
+          <div class="print-card bg-white dark:bg-cinema-card rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm">
+            <div class="overflow-x-auto">
+              <table class="w-full text-right border-collapse">
+                <thead>
+                  <tr class="bg-slate-100 dark:bg-slate-900/90 border-b border-slate-200 dark:border-slate-800 text-xs font-extrabold text-slate-700 dark:text-slate-300">
+                    <th class="py-3.5 px-4">اليوم</th>
+                    ${state.year === 'all' ? '<th class="py-3.5 px-4">المستوى</th>' : ''}
+                    <th class="py-3.5 px-4">الميعاد</th>
+                    <th class="py-3.5 px-4">المقرر الدراسي</th>
+                    <th class="py-3.5 px-4">القسم / الأقسام المشاركة</th>
+                    <th class="py-3.5 px-4">أستاذ المقرر</th>
+                    <th class="py-3.5 px-4">الصفة</th>
+                    <th class="py-3.5 px-4 text-center">الساعات</th>
+                    <th class="py-3.5 px-4">المكان</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 dark:divide-slate-800/80 text-xs sm:text-sm">
+                  ${filtered.map(item => `
+                    <tr class="hover:bg-amber-500/5 transition">
+                      <td class="py-3 px-4 font-extrabold text-amber-600 dark:text-amber-400 whitespace-nowrap">${item.day}</td>
+                      ${state.year === 'all' ? `<td class="py-3 px-4 font-bold text-slate-600 dark:text-slate-300 whitespace-nowrap">المستوى ${item.year}</td>` : ''}
+                      <td class="py-3 px-4 font-bold whitespace-nowrap" dir="ltr">${item.time}</td>
+                      <td class="py-3 px-4 font-extrabold text-slate-900 dark:text-white">${item.course}</td>
+                      <td class="py-3 px-4">
+                        <span class="inline-block px-2.5 py-1 rounded-lg text-xs font-semibold ${item.isAllDepts ? 'bg-sky-500/10 text-sky-700 dark:text-sky-300' : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300'}">
+                          ${item.deptLabel}
+                        </span>
+                      </td>
+                      <td class="py-3 px-4 font-semibold text-slate-700 dark:text-slate-300">${item.prof}</td>
+                      <td class="py-3 px-4 whitespace-nowrap">${getTypeBadge(item.type)}</td>
+                      <td class="py-3 px-4 text-center font-bold">${item.credits}</td>
+                      <td class="py-3 px-4 font-bold text-slate-700 dark:text-slate-200 whitespace-nowrap">${item.room}</td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      // عرض بطاقات الأيام
+      const groupedByDay = {};
+      DAYS_ORDER.forEach(d => { groupedByDay[d] = []; });
+      filtered.forEach(item => {
+        if (!groupedByDay[item.day]) groupedByDay[item.day] = [];
+        groupedByDay[item.day].push(item);
+      });
+
+      const activeDays = DAYS_ORDER.filter(d => groupedByDay[d].length > 0);
+
+      container.innerHTML = activeDays.map(day => {
+        const items = groupedByDay[day];
+        return `
+          <div class="print-card bg-white dark:bg-cinema-card rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm">
+            <!-- رأس اليوم -->
+            <div class="px-5 py-3.5 bg-slate-100/80 dark:bg-slate-900/90 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+              <div class="flex items-center gap-2.5">
+                <span class="w-2.5 h-6 rounded-full bg-amber-500"></span>
+                <h3 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">يوم ${day}</h3>
+              </div>
+              <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
+                ${items.length} ${items.length === 1 ? 'محاضرة' : items.length === 2 ? 'محاضرتان' : 'محاضرات'}
+              </span>
+            </div>
+
+            <!-- شبكة محاضرات اليوم -->
+            <div class="p-4 sm:p-5 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              ${items.map(item => `
+                <div class="group relative rounded-xl p-4 bg-slate-50 dark:bg-slate-900/70 border border-slate-200/90 dark:border-slate-800 hover:border-amber-500/60 transition flex flex-col justify-between gap-3">
+                  <div>
+                    <!-- الميعاد والمكان -->
+                    <div class="flex items-center justify-between gap-2 mb-2.5">
+                      <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-extrabold bg-amber-500/15 text-amber-700 dark:text-amber-300">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                        <span dir="ltr">${item.time}</span>
+                      </span>
+
+                      <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-200">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 text-amber-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                        </svg>
+                        <span>${item.room}</span>
+                      </span>
+                    </div>
+
+                    <!-- وسم المستوى عند عرض الكل -->
+                    ${state.year === 'all' ? `<div class="text-[11px] font-bold text-amber-600 dark:text-amber-400 mb-1">• المستوى ${item.year}</div>` : ''}
+
+                    <!-- اسم المقرر -->
+                    <h4 class="text-base font-extrabold text-slate-900 dark:text-white leading-snug">
+                      ${item.course}
+                    </h4>
+
+                    <!-- أستاذ المقرر -->
+                    <div class="flex items-center gap-1.5 mt-2 text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300">
+                      <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-slate-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                      </svg>
+                      <span>${item.prof}</span>
+                    </div>
+                  </div>
+
+                  <!-- الأقسام والصفة -->
+                  <div class="pt-3 border-t border-slate-200/70 dark:border-slate-800 space-y-2">
+                    <div class="text-xs font-semibold ${item.isAllDepts ? 'text-sky-600 dark:text-sky-400' : 'text-slate-500 dark:text-slate-400'}">
+                      <span class="font-bold">الأقسام:</span> ${item.deptLabel}
+                    </div>
+                    <div class="flex items-center justify-between gap-2">
+                      ${getTypeBadge(item.type)}
+                      <span class="text-[11px] font-bold text-slate-500 dark:text-slate-400">
+                        ${item.credits !== '—' ? `${item.credits} ساعات معتمدة` : ''}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ==========================================
+    // 4. معالجات التفاعل
+    // ==========================================
+    function updateAll() {
+      syncURL();
+      renderFilterControls();
+      renderSchedule();
+    }
+
+    function setProgram(prog) {
+      state.program = prog;
+      updateAll();
+    }
+
+    function setYear(year) {
+      state.year = year;
+      updateAll();
+    }
+
+    function setDept(dept) {
+      state.dept = dept;
+      updateAll();
+    }
+
+    function setDay(day) {
+      state.day = day;
+      updateAll();
+    }
+
+    function setView(view) {
+      state.view = view;
+      updateAll();
+    }
+
+    function handleSearch(val) {
+      state.search = val;
+      renderFilterControls();
+      renderSchedule();
+    }
+
+    function resetFilters() {
+      state.dept = 'all';
+      state.day = 'all';
+      state.search = '';
+      document.getElementById('searchInput').value = '';
+      updateAll();
+    }
+
+    function toggleTheme() {
+      document.documentElement.classList.toggle('dark');
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMsg').textContent = msg;
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      setTimeout(() => {
+        toast.classList.add('translate-y-20', 'opacity-0');
+      }, 2800);
+    }
+
+    function fallbackCopy(text, successMsg) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg);
+      } catch (e) {
+        showToast('تعذر النسخ التلقائي');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    function copyShareLink() {
+if(location.protocol==='file:')return showToast('النسخة المحلية بلا رابط عام. استخدم مشاركة عبر واتساب');
+      const urlText = window.location.href;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(urlText)
+          .then(() => showToast('تم نسخ رابط الجدول المخصص للمشاركة'))
+          .catch(() => fallbackCopy(urlText, 'تم نسخ رابط الجدول المخصص للمشاركة'));
+      } else {
+        fallbackCopy(urlText, 'تم نسخ رابط الجدول المخصص للمشاركة');
+      }
+    }
+
+    function copyWhatsAppSchedule(preview=false) {
+      const filtered = getFilteredCourses();
+      const yearMap = { 'all': 'جميع المستويات', '1': 'المستوى الأول', '2': 'المستوى الثاني', '3': 'المستوى الثالث', '4': 'المستوى الرابع' };
+      const deptObj = DEPARTMENTS.find(d => d.id === state.dept);
+      
+      let text = `🎬 *المعهد العالي للسينما - أكاديمية الفنون*\n`;
+      text += `📅 *جدول الفصل الدراسي الثاني (2026–2027)*\n`;
+      text += `🎓 *${yearMap[state.year]} — التعليم ال${state.program}*\n`;
+      text += `🏛️ *القسم:* ${deptObj ? deptObj.name : 'جميع الأقسام'}\n`;
+      text += `────────────────────\n`;
+
+      if (filtered.length === 0) {
+        text += `لا توجد مقررات مطابقة للفلتر الحالي.`;
+      } else {
+        DAYS_ORDER.forEach(day => {
+          const dayItems = filtered.filter(i => i.day === day);
+          if (dayItems.length > 0) {
+            text += `\n📌 *يوم ${day}:*\n`;
+            dayItems.forEach(c => {
+              const yrPrefix = state.year === 'all' ? `[م${c.year}] ` : '';
+              text += `• ${yrPrefix}*${c.course}*${state.dept==="all"&&!c.isAllDepts?" — "+c.deptLabel:""} (${c.time}) — ${c.prof} | 📍 ${c.room}\n`;
+            });
+          }
+        });
+      }
+
+      if(!filtered.length)return showToast('لا توجد محاضرات لمشاركتها ضمن هذه الاختيارات');
+text+='\nنسخة للمراجعة'+(state.year==='1'?'':' • بيانات المستويات من الثاني للرابع جزئية');
+if(state.search.trim()) text+='\nالنتائج مفلترة بالبحث';
+if(location.protocol==='https:'&&!state.search.trim())text+='\n'+location.href;
+if(preview){
+document.getElementById('msg').value=text;
+document.getElementById('sendWA').href='https://wa.me/?text='+encodeURIComponent(text);
+document.getElementById('shareBox').showModal();return;
+}
+if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text)
+          .then(() => showToast('تم نسخ الجدول بصيغة جاهزة للإرسال على واتساب'))
+          .catch(() => fallbackCopy(text, 'تم نسخ الجدول بصيغة جاهزة للإرسال على واتساب'));
+      } else {
+        fallbackCopy(text, 'تم نسخ الجدول بصيغة جاهزة للإرسال على واتساب');
+      }
+    }
+
+    // تشغيل التطبيق عند التحميل
+    initFromURL();
+    updateAll();
+  </script>
+<dialog id="shareBox" style="margin:auto;border-radius:20px;padding:20px;background:#122038;color:white;width:min(94vw,520px)">
+<h2 style="font-weight:bold">مشاركة جدول المحاضرات</h2>
+<p style="font-size:14px;margin:10px 0">اختر محادثتك الشخصية في واتساب لإرسال الجدول لنفسك، أو اختر شخصًا أو مجموعة ثم اضغط إرسال.</p>
+<textarea id="msg" readonly aria-label="معاينة الجدول" style="width:100%;height:44vh;background:#081427;color:white;padding:12px;border-radius:12px;font:15px/1.8 Cairo,Arial"></textarea>
+<div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:12px"><a id="sendWA" target="_blank" rel="noopener noreferrer" style="background:#047857;padding:10px 15px;border-radius:12px;color:white">فتح واتساب</a><button onclick="copyWhatsAppSchedule();this.closest('dialog').close()">نسخ الرسالة</button><button onclick="this.closest('dialog').close()">إغلاق</button></div></dialog></body>
+</html>
