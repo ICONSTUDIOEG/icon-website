@@ -1,5 +1,27 @@
 [
   {
+    "slug": "lights-prompts-action",
+    "title": "Lights, Prompts, Action",
+    "category": "Lectures",
+    "date": "2026-12-13",
+    "author": "Prof. Dr. Ashraf Ahmed",
+    "lang": "en",
+    "excerpt": "A graphic-novel lecture: a cinematographer and a hybrid director rebuild a 1980s Cairo alley with words instead of lenses.",
+    "cover": "covers/lights-prompts-action.jpg",
+    "minutes": 5
+  },
+  {
+    "slug": "when-words-become-a-camera",
+    "title": "لما الكلام يبقى كاميرا",
+    "category": "Lectures",
+    "date": "2026-12-13",
+    "author": "أ.د. أشرف أحمد",
+    "lang": "ar",
+    "excerpt": "قصة مصوّرة عن الإخراج بالكلمات: كيف تتحول العدسة والإضاءة والصوت إلى أكواد داخل الفضاء الكامن، ولماذا يبقى المخرج حارس المعنى.",
+    "cover": "covers/when-words-become-a-camera.jpg",
+    "minutes": 5
+  },
+  {
     "slug": "ai-and-cinematic-sound",
     "title": "الذكاء الاصطناعي وهندسة الصوت السينمائي",
     "category": "Lectures",

@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://www.iconstudio.tech/</loc><lastmod>2026-12-11</lastmod><priority>1.0</priority></url>
-  <url><loc>https://www.iconstudio.tech/explorations/</loc><lastmod>2026-12-11</lastmod><priority>0.8</priority></url>
+  <url><loc>https://www.iconstudio.tech/</loc><lastmod>2026-12-13</lastmod><priority>1.0</priority></url>
+  <url><loc>https://www.iconstudio.tech/explorations/</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
+  <url><loc>https://www.iconstudio.tech/explorations/lights-prompts-action.html</loc><lastmod>2026-12-13</lastmod><priority>0.7</priority></url>
+  <url><loc>https://www.iconstudio.tech/explorations/when-words-become-a-camera.html</loc><lastmod>2026-12-13</lastmod><priority>0.7</priority></url>
   <url><loc>https://www.iconstudio.tech/explorations/ai-and-cinematic-sound.html</loc><lastmod>2026-12-11</lastmod><priority>0.7</priority></url>
   <url><loc>https://www.iconstudio.tech/explorations/engineering-cinematic-immersion.html</loc><lastmod>2026-12-11</lastmod><priority>0.7</priority></url>
   <url><loc>https://www.iconstudio.tech/explorations/the-cyborg-soundstage.html</loc><lastmod>2026-12-11</lastmod><priority>0.7</priority></url>
