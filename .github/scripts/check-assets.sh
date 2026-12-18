@@ -9,7 +9,7 @@ cd "$(dirname "$0")/../.."
 python3 - <<'PY'
 import json, os, re, sys
 
-published = ('index.html', 'robots.txt', 'sitemap.xml', 'favicon.ico', 'assets/', 'explorations/', 'hic/')
+published = ('index.html', 'robots.txt', 'sitemap.xml', 'favicon.ico', 'assets/', 'explorations/', 'hic/', 'sound/')
 errors = []
 refs = set()
 
