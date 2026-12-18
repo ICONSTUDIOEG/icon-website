@@ -5,151 +5,358 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>جدول محاضرات قسم هندسة الصوت - الفصل الدراسي الثاني 2026/2027</title>
   <meta name="description" content="جدول محاضرات قسم هندسة الصوت، المعهد العالي للسينما، أكاديمية الفنون، الفصل الدراسي الثاني 2026/2027، مع الساعات المكتبية وجدول الإشراف على الرسائل." />
+  <meta name="theme-color" content="#faf7f1" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121110" media="(prefers-color-scheme: dark)" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #f5f3ee;
+      --bg: #faf7f1;
       --panel: #ffffff;
-      --ink: #1d1b18;
-      --muted: #6b655c;
-      --line: #dcd6c9;
-      --accent: #9a3412;
-      --accent-soft: #fbe9dc;
-      --parallel: #2a5d7a;
-      --parallel-soft: #e3eef5;
+      --panel-2: #f3efe6;
+      --ink: #1c1a17;
+      --muted: #6d665b;
+      --line: #e5dfd2;
+      --gold: #c98f0b;
+      --gold-ink: #8a6100;
+      --gold-soft: #fbf1d9;
+      --red: #c8161d;
+      --red-soft: #fbe6e5;
+      --today: #c8161d;
+      --shadow: 0 1px 2px rgb(40 30 10 / 0.05), 0 6px 18px rgb(40 30 10 / 0.06);
+      --logo-plate: transparent;
     }
     @media (prefers-color-scheme: dark) {
       :root:not([data-theme="light"]) {
-        --bg: #161412;
-        --panel: #221f1b;
-        --ink: #f1ece2;
-        --muted: #a79f92;
-        --line: #3a352e;
-        --accent: #f0a06b;
-        --accent-soft: #3a2a1f;
-        --parallel: #8fc3e0;
-        --parallel-soft: #1d2d37;
+        --bg: #121110;
+        --panel: #1c1a18;
+        --panel-2: #252220;
+        --ink: #f2ede4;
+        --muted: #aaa194;
+        --line: #35312c;
+        --gold: #f0b938;
+        --gold-ink: #f0b938;
+        --gold-soft: #2e2615;
+        --red: #ff5a5f;
+        --red-soft: #33191a;
+        --today: #ff5a5f;
+        --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 22px rgb(0 0 0 / 0.25);
+        --logo-plate: #f7f4ee;
       }
     }
     :root[data-theme="dark"] {
-      --bg: #161412;
-      --panel: #221f1b;
-      --ink: #f1ece2;
-      --muted: #a79f92;
-      --line: #3a352e;
-      --accent: #f0a06b;
-      --accent-soft: #3a2a1f;
-      --parallel: #8fc3e0;
-      --parallel-soft: #1d2d37;
+      --bg: #121110;
+      --panel: #1c1a18;
+      --panel-2: #252220;
+      --ink: #f2ede4;
+      --muted: #aaa194;
+      --line: #35312c;
+      --gold: #f0b938;
+      --gold-ink: #f0b938;
+      --gold-soft: #2e2615;
+      --red: #ff5a5f;
+      --red-soft: #33191a;
+      --today: #ff5a5f;
+      --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 22px rgb(0 0 0 / 0.25);
+      --logo-plate: #f7f4ee;
     }
+
     * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
     body {
       margin: 0;
       background: var(--bg);
       color: var(--ink);
-      font-family: "Segoe UI", Tahoma, "Arial", sans-serif;
-      line-height: 1.6;
+      font-family: "Cairo", "Segoe UI", Tahoma, Arial, sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
     }
-    .wrap { max-width: 1000px; margin: 0 auto; padding: 24px 16px 48px; }
-    header h1 { font-size: 1.5rem; margin: 0 0 4px; }
-    header p { margin: 0; color: var(--muted); font-size: 0.95rem; }
-    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 8px; }
-    .tabs button {
-      font: inherit; cursor: pointer;
-      padding: 8px 14px; border-radius: 999px;
-      border: 1px solid var(--line); background: var(--panel); color: var(--ink);
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+    a { color: inherit; }
+    :focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; border-radius: 6px; }
+
+    /* ---------- Header ---------- */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      border-bottom: 1px solid var(--line);
+      background:
+        radial-gradient(900px 280px at 85% -40%, var(--gold-soft), transparent 70%),
+        var(--panel);
     }
-    .tabs button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
-    .legend { display: flex; gap: 16px; margin: 12px 0 18px; font-size: 0.9rem; color: var(--muted); flex-wrap: wrap; }
-    .legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-inline-end: 6px; vertical-align: middle; }
-    .legend .main::before { background: var(--accent); }
-    .legend .par::before { background: var(--parallel); }
-    .day { margin-bottom: 22px; }
-    .day h2 { font-size: 1.15rem; margin: 0 0 10px; padding-bottom: 6px; border-bottom: 2px solid var(--line); }
-    .slots { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    @media (max-width: 640px) { .slots { grid-template-columns: 1fr; } }
-    .slot { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px; }
-    .slot h3 { font-size: 0.95rem; margin: 0 0 8px; color: var(--muted); }
-    .card {
-      border-inline-start: 4px solid var(--accent);
-      background: var(--accent-soft);
-      border-radius: 8px; padding: 8px 10px; margin-bottom: 8px;
+    .hero .wrap { padding-top: 28px; padding-bottom: 26px; position: relative; z-index: 1; }
+    .logo-plate {
+      display: inline-block;
+      background: var(--logo-plate);
+      border-radius: 14px;
+      padding: 6px 10px;
     }
-    .card.par { border-inline-start-color: var(--parallel); background: var(--parallel-soft); }
-    .card .name { font-weight: 700; }
-    .card .meta { font-size: 0.85rem; color: var(--muted); }
-    .card .tag { display: inline-block; font-size: 0.75rem; padding: 0 6px; border-radius: 4px; background: var(--panel); margin-inline-start: 6px; }
-    .empty { color: var(--muted); font-size: 0.9rem; font-style: italic; }
-    section.info { margin-top: 36px; }
-    section.info h2 { font-size: 1.2rem; margin-bottom: 10px; }
-    .table-wrap { overflow-x: auto; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
-    th, td { padding: 9px 12px; text-align: right; border-bottom: 1px solid var(--line); vertical-align: top; }
-    th { background: var(--accent-soft); font-weight: 700; }
-    tr:last-child td { border-bottom: none; }
-    footer { margin-top: 36px; font-size: 0.85rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: 14px; }
+    .logo-plate img { display: block; width: min(440px, 78vw); height: auto; }
+    .hero h1 {
+      font-size: clamp(1.6rem, 1.1rem + 2vw, 2.4rem);
+      font-weight: 800;
+      margin: 18px 0 2px;
+      letter-spacing: -0.01em;
+    }
+    .hero .sub { margin: 0; color: var(--muted); font-size: 1rem; }
+    .pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 0.85rem; font-weight: 600;
+      padding: 4px 12px; border-radius: 999px;
+      background: var(--panel-2); border: 1px solid var(--line); color: var(--ink);
+      text-decoration: none;
+    }
+    a.pill:hover { border-color: var(--gold); }
+    .eq {
+      position: absolute; inset-inline-end: 0; bottom: 0;
+      display: flex; align-items: flex-end; gap: 5px;
+      height: 70%; padding-inline-end: 24px; opacity: 0.28; pointer-events: none;
+    }
+    .eq i {
+      display: block; width: 4px; border-radius: 2px; background: var(--gold);
+      height: var(--h); transform-origin: bottom;
+      animation: eq 2.4s ease-in-out infinite; animation-delay: var(--d);
+    }
+    @keyframes eq { 0%, 100% { transform: scaleY(0.45); } 50% { transform: scaleY(1); } }
+    @media (prefers-reduced-motion: reduce) { .eq i { animation: none; } }
+    @media (max-width: 720px) { .eq { display: none; } }
+
+    /* ---------- Controls ---------- */
+    .controls {
+      position: sticky; top: 0; z-index: 10;
+      background: color-mix(in srgb, var(--bg) 90%, transparent);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    .controls .wrap { padding-top: 12px; padding-bottom: 12px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+    .row > * { min-width: 0; }
+    .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .seg {
+      display: inline-flex; padding: 3px; gap: 2px;
+      background: var(--panel-2); border: 1px solid var(--line); border-radius: 12px;
+    }
+    .seg button, .chips button {
+      font: inherit; font-size: 0.9rem; font-weight: 600; cursor: pointer;
+      border: 0; background: transparent; color: var(--muted);
+      padding: 6px 12px; border-radius: 9px; white-space: nowrap;
+      min-height: 36px;
+    }
+    .seg button[aria-pressed="true"] { background: var(--panel); color: var(--ink); box-shadow: var(--shadow); }
+    .chips { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+    .chips::-webkit-scrollbar { display: none; }
+    .chips button { border: 1px solid var(--line); background: var(--panel); border-radius: 999px; position: relative; }
+    .chips button[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+    .chips button.is-today::after {
+      content: ""; position: absolute; top: 5px; inset-inline-end: 6px;
+      width: 6px; height: 6px; border-radius: 50%; background: var(--today);
+    }
+    .search {
+      flex: 1 1 220px; min-width: 0;
+      display: flex; align-items: center; gap: 8px;
+      background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+      padding: 0 12px; min-height: 40px;
+    }
+    .search svg { flex: none; color: var(--muted); }
+    .search input {
+      font: inherit; font-size: 0.95rem; border: 0; outline: 0; background: transparent; color: var(--ink);
+      width: 100%; min-width: 0; padding: 6px 0;
+    }
+    .search:focus-within { border-color: var(--gold); }
+    @media (max-width: 640px) {
+      .seg { display: flex; width: 100%; }
+      .seg button { flex: 1 1 0; min-width: 0; padding: 6px 4px; font-size: 0.85rem; }
+      .chips { width: 100%; }
+      .seg button .lv { display: none; }
+      .search { flex-basis: 100%; }
+    }
+
+    /* ---------- Schedule ---------- */
+    main { padding: 22px 0 8px; }
+    .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin: 6px 0 14px; }
+    .section-head h2 { font-size: 1.35rem; font-weight: 800; margin: 0; }
+    .legend { display: flex; gap: 14px; font-size: 0.85rem; color: var(--muted); flex-wrap: wrap; }
+    .legend span { display: inline-flex; align-items: center; gap: 6px; }
+    .legend span::before { content: ""; width: 10px; height: 10px; border-radius: 3px; background: var(--gold); }
+    .legend .par::before { background: var(--red); }
+
+    .week { display: grid; gap: 12px; }
+    .day {
+      display: grid; grid-template-columns: 110px 1fr 1fr; gap: 10px;
+      background: var(--panel); border: 1px solid var(--line); border-radius: 16px;
+      padding: 10px; box-shadow: var(--shadow);
+    }
+    .day.today { border-color: var(--today); box-shadow: 0 0 0 1px var(--today), var(--shadow); }
+    .day-name {
+      display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 2px;
+      background: var(--panel-2); border-radius: 11px; padding: 8px; text-align: center;
+    }
+    .day-name strong { font-size: 1.05rem; font-weight: 800; }
+    .day-name small { font-size: 0.72rem; font-weight: 700; color: var(--today); }
+    .slot { display: grid; gap: 8px; align-content: start; }
+    .slot-time { font-size: 0.78rem; font-weight: 700; color: var(--muted); letter-spacing: 0.02em; }
+    .slot-time bdi, .meta bdi { direction: ltr; unicode-bidi: isolate; }
+    .lecture {
+      border-radius: 11px; padding: 10px 12px;
+      background: var(--gold-soft);
+      border-inline-start: 4px solid var(--gold);
+    }
+    .lecture.par { background: var(--red-soft); border-inline-start-color: var(--red); }
+    .lecture .top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+    .lecture .name { font-weight: 800; font-size: 1rem; line-height: 1.4; }
+    .badge {
+      flex: none; font-size: 0.7rem; font-weight: 700; padding: 1px 8px; border-radius: 999px;
+      background: var(--panel); color: var(--gold-ink); border: 1px solid var(--line);
+    }
+    .lecture.par .badge { color: var(--red); }
+    .meta { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 6px; font-size: 0.83rem; color: var(--muted); }
+    .meta span { display: inline-flex; align-items: center; gap: 4px; }
+    .meta svg { flex: none; opacity: 0.8; }
+    .people { margin-top: 6px; display: flex; flex-wrap: wrap; gap: 4px; }
+    .people span {
+      font-size: 0.82rem; font-weight: 600; padding: 1px 8px; border-radius: 6px;
+      background: var(--panel); border: 1px solid var(--line);
+    }
+    .empty {
+      border: 1px dashed var(--line); border-radius: 11px; padding: 14px 12px;
+      color: var(--muted); font-size: 0.85rem; text-align: center;
+    }
+    mark { background: color-mix(in srgb, var(--gold) 35%, transparent); color: inherit; border-radius: 3px; padding: 0 1px; }
+    .no-results { text-align: center; color: var(--muted); padding: 32px 12px; border: 1px dashed var(--line); border-radius: 16px; }
+
+    @media (max-width: 760px) {
+      .day { grid-template-columns: 1fr; }
+      .day-name { flex-direction: row; justify-content: space-between; padding: 8px 12px; }
+    }
+
+    /* ---------- Info sections ---------- */
+    section.info { padding: 30px 0 0; scroll-margin-top: 150px; }
+    .people-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
+    .person-card {
+      background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px;
+      box-shadow: var(--shadow);
+    }
+    .person-card.today { border-color: var(--today); box-shadow: 0 0 0 1px var(--today), var(--shadow); }
+    .person-card h3 { margin: 0 0 6px; font-size: 1rem; font-weight: 800; display: flex; justify-content: space-between; align-items: center; }
+    .person-card h3 small { font-size: 0.72rem; color: var(--today); font-weight: 700; }
+    .person-card ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+    .person-card li { font-size: 0.92rem; font-weight: 600; }
+    .person-card li .note { display: block; font-size: 0.78rem; color: var(--muted); font-weight: 500; }
+    .place { margin-top: 8px; font-size: 0.78rem; color: var(--muted); }
+
+    footer { margin: 40px 0 0; padding: 18px 0 36px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.85rem; }
+
+    @media print {
+      .controls, .eq, .pills { display: none !important; }
+      body { background: #fff; color: #000; }
+      .day, .person-card { box-shadow: none; break-inside: avoid; }
+    }
   </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <h1>جدول محاضرات قسم هندسة الصوت</h1>
-    <p>المعهد العالي للسينما - أكاديمية الفنون · الفصل الدراسي الثاني 2026 / 2027</p>
-  </header>
 
-  <div class="tabs" id="levelTabs" role="group" aria-label="المستوى"></div>
-  <div class="tabs" id="dayTabs" role="group" aria-label="اليوم"></div>
-  <div class="legend">
-    <span class="main">معتمد (المجموعة الأساسية)</span>
-    <span class="par">موازى (المجموعة الموازية)</span>
+<header class="hero">
+  <div class="eq" aria-hidden="true" id="eq"></div>
+  <div class="wrap">
+    <span class="logo-plate"><img src="sound-dept-logo.webp" width="1200" height="203" alt="قسم هندسة الصوت - Sound Engineering Department" /></span>
+    <h1>جدول المحاضرات</h1>
+    <p class="sub">المعهد العالي للسينما · أكاديمية الفنون · الفصل الدراسي الثاني 2026 / 2027</p>
+    <nav class="pills" aria-label="أقسام الصفحة">
+      <a class="pill" href="#schedule-head">الجدول الأسبوعي</a>
+      <a class="pill" href="#office-hours">الساعات المكتبية</a>
+      <a class="pill" href="#supervision">الإشراف على الرسائل</a>
+    </nav>
   </div>
+</header>
 
-  <main id="schedule"></main>
-
-  <section class="info">
-    <h2>الساعات المكتبية - أعضاء هيئة التدريس</h2>
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th>اليوم</th><th>الأستاذ</th><th>المكان</th></tr></thead>
-        <tbody>
-          <tr><td>الأحد</td><td>أ.د/إبراهيم عبد الجيد - أ.د/هشام عنين</td><td>قسم هندسة الصوت</td></tr>
-          <tr><td>الإثنين</td><td>أ.م.د/أشرف أحمد</td><td>قسم هندسة الصوت</td></tr>
-          <tr><td>الثلاثاء</td><td>أ.د/يسرى إسماعيل - م.د/أيه فتحي</td><td>قسم هندسة الصوت</td></tr>
-          <tr><td>الأربعاء</td><td>أ.م.د/إسلام فهمي - أ.م.د/عاصم السيسي</td><td>قسم هندسة الصوت</td></tr>
-          <tr><td>الخميس</td><td>أ.د/حسين الجندي - أ.د/محمد كمال</td><td>قسم هندسة الصوت</td></tr>
-        </tbody>
-      </table>
+<div class="controls">
+  <div class="wrap">
+    <div class="row">
+      <div class="seg" id="levelSeg" role="group" aria-label="المستوى"></div>
+      <div class="seg" id="groupSeg" role="group" aria-label="المجموعة"></div>
     </div>
+    <div class="row">
+      <div class="chips" id="dayChips" role="group" aria-label="اليوم"></div>
+      <label class="search">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="q" type="search" placeholder="ابحث عن مقرر أو أستاذ أو قاعة" aria-label="بحث في الجدول" autocomplete="off" />
+      </label>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+  <div class="section-head" id="schedule-head">
+    <h2 id="scheduleTitle">المستوى الأول</h2>
+    <div class="legend">
+      <span class="main">معتمد (المجموعة الأساسية)</span>
+      <span class="par">موازى (المجموعة الموازية)</span>
+    </div>
+  </div>
+  <div class="week" id="schedule" aria-live="polite"></div>
+
+  <section class="info" id="office-hours">
+    <div class="section-head"><h2>الساعات المكتبية لأعضاء هيئة التدريس</h2></div>
+    <div class="people-grid" id="officeGrid"></div>
   </section>
 
-  <section class="info">
-    <h2>جدول الإشراف على رسائل الماجستير والدكتوراه</h2>
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th>اليوم</th><th>الأستاذ</th><th>المكان</th></tr></thead>
-        <tbody>
-          <tr><td>الأحد</td><td>أ.د/هشام عنين (إشراف دكتوراه)</td><td>قسم هندسة الصوت</td></tr>
-          <tr><td>الإثنين</td><td>أ.د/هشام عنين (إشراف ماجستير)</td><td>قسم هندسة الصوت</td></tr>
-          <tr><td>الثلاثاء</td><td>أ.د/إبراهيم عبد الجيد (إشراف ماجستير)</td><td>قسم هندسة الصوت</td></tr>
-          <tr><td>الأربعاء</td><td>أ.د/أشرف أحمد (إشراف دكتوراه)</td><td>قسم هندسة الصوت</td></tr>
-          <tr><td>الخميس</td><td>أ.د/إبراهيم عبد الجيد (إشراف دكتوراه)</td><td>قسم هندسة الصوت</td></tr>
-        </tbody>
-      </table>
-    </div>
+  <section class="info" id="supervision">
+    <div class="section-head"><h2>الإشراف على رسائل الماجستير والدكتوراه</h2></div>
+    <div class="people-grid" id="superGrid"></div>
   </section>
 
   <footer>
-    المصدر: جدول الفصل الدراسي الثاني 2026/2027 لقسم هندسة الصوت (ملف Excel). للتأكد من أي تغيير، يرجى مراجعة إدارة القسم.
+    المصدر: جدول الفصل الدراسي الثاني 2026/2027 لقسم هندسة الصوت. للتأكد من أي تغيير، يرجى مراجعة إدارة القسم.
   </footer>
-</div>
+</main>
 
 <script>
   const DATA = [{"level": "الأول", "kind": "معتمد", "day": "الأحد", "slot": "9-12", "lines": ["أنشطة طلابية"]}, {"level": "الأول", "kind": "معتمد", "day": "الاثنين", "slot": "9-12", "lines": ["تاريخ سينما عربية", "10-12", "أ.د/ثناء هاشم"]}, {"level": "الأول", "kind": "معتمد", "day": "الاثنين", "slot": "12-3", "lines": ["أخلاقيات المهنة", "12-2", "أ.د/محمد كمال"]}, {"level": "الأول", "kind": "معتمد", "day": "الثلاثاء", "slot": "9-12", "lines": ["الملكية الفكرية", "10-12", "م.د/اسلام فهمي"]}, {"level": "الأول", "kind": "معتمد", "day": "الثلاثاء", "slot": "12-3", "lines": ["تذوق سينمائي1", "12-2", "د/دينا فؤاد"]}, {"level": "الأول", "kind": "معتمد", "day": "الأربعاء", "slot": "9-12", "lines": ["فيزياء صوت", "ج.ق-3س", "أ.د/أشرف أحمد", "م.م/ايهاب أمين", "قاعة 506"]}, {"level": "الأول", "kind": "معتمد", "day": "الأربعاء", "slot": "12-3", "lines": ["مبادئ مونتاج", "ج.ق-3س", "أ.د/إيمان عاطف", "د/رباب عبد اللطيف"]}, {"level": "الأول", "kind": "معتمد", "day": "الخميس", "slot": "9-12", "lines": ["مبادئ سيناريو", "ج.ق-3س", "أ.م.د/أشرف محمد"]}, {"level": "الأول", "kind": "معتمد", "day": "الخميس", "slot": "12-3", "lines": ["مبادئ إخراج", "ج.ق-3س", "أ.د/مها المشرى"]}, {"level": "الأول", "kind": "موازى", "day": "الأحد", "slot": "12-3", "lines": ["أنشطة طلابية"]}, {"level": "الأول", "kind": "موازى", "day": "الاثنين", "slot": "9-12", "lines": ["أخلاقيات المهنة", "12-2", "أ.د/محمد كمال"]}, {"level": "الأول", "kind": "موازى", "day": "الاثنين", "slot": "12-3", "lines": ["تاريخ سينما عربية", "10-12", "أ.د/ثناء هاشم"]}, {"level": "الأول", "kind": "موازى", "day": "الثلاثاء", "slot": "9-12", "lines": ["تذوق سينمائي1", "12-2", "د/دينا فؤاد"]}, {"level": "الأول", "kind": "موازى", "day": "الثلاثاء", "slot": "12-3", "lines": ["الملكية الفكرية", "10-12", "م.د/اسلام فهمي"]}, {"level": "الأول", "kind": "موازى", "day": "الأربعاء", "slot": "9-12", "lines": ["مبادئ مونتاج", "ج.ق-3س", "أ.د/إيمان عاطف", "د/رباب عبد اللطيف"]}, {"level": "الأول", "kind": "موازى", "day": "الأربعاء", "slot": "12-3", "lines": ["فيزياء صوت", "ج.ق-3س", "أ.د/أشرف أحمد", "م.م/ايهاب أمين", "قاعة 506"]}, {"level": "الأول", "kind": "موازى", "day": "الخميس", "slot": "9-12", "lines": ["مبادئ إخراج", "ج.ق-3س", "أ.د/مها المشرى"]}, {"level": "الأول", "kind": "موازى", "day": "الخميس", "slot": "12-3", "lines": ["مبادئ سيناريو", "ج.ق-3س", "أ.م.د/أشرف محمد"]}, {"level": "الثاني", "kind": "معتمد", "day": "السبت", "slot": "9-12", "lines": ["هندسة فيديو", "ج.ق-3س", "أ.د/هشام عنين"]}, {"level": "الثاني", "kind": "معتمد", "day": "الأحد", "slot": "9-12", "lines": ["تسجيل مغناطيسى2", "خ.ق-3س", "أ.د/هشام عنين", "قاعة 507", "م.م/سلمى البارونى"]}, {"level": "الثاني", "kind": "معتمد", "day": "الأحد", "slot": "12-3", "lines": ["هندسة كهربية1", "ج.ق-3س", "أ.د/حسين الجندى", "قاعة 504"]}, {"level": "الثاني", "kind": "معتمد", "day": "الاثنين", "slot": "9-12", "lines": ["علم نفس", "أ.م.د/شيماء السنهورى", "ج.م – 2س", "مدرج 3"]}, {"level": "الثاني", "kind": "معتمد", "day": "الاثنين", "slot": "12-3", "lines": ["تحليل أفلام2", "أ.م.د/سعاد شوقى", "خ.م – 2س", "مدرج 4"]}, {"level": "الثاني", "kind": "معتمد", "day": "الثلاثاء", "slot": "9-12", "lines": ["إلقاء لفظى", "ج.ق-3س", "د/محمود زكى", "م/فيروز طارق", "قاعة 504"]}, {"level": "الثاني", "kind": "معتمد", "day": "الأربعاء", "slot": "9-12", "lines": ["مؤثرات صوتيه", "ج.ق-3س", "أ.د/هشام عنين", "م/سلمى البارونى", "قاعة 507/استديو"]}, {"level": "الثاني", "kind": "معتمد", "day": "الخميس", "slot": "9-12", "lines": ["دراسات في السينما المصرية", "أ.د/عادل يحيى", "خ.م – 3س", "مدرج 5"]}, {"level": "الثاني", "kind": "معتمد", "day": "الخميس", "slot": "12-3", "lines": ["حرفية ممثل", "أ.د/علاء قوقا", "خ.م – 3س", "مدرج 6"]}, {"level": "الثاني", "kind": "موازى", "day": "السبت", "slot": "12-3", "lines": ["هندسة فيديو", "ج.ق-3س", "أ.د/هشام عنين"]}, {"level": "الثاني", "kind": "موازى", "day": "الأحد", "slot": "9-12", "lines": ["هندسة كهربية1", "ج.ق-3س", "أ.د/حسين الجندى", "قاعة 504"]}, {"level": "الثاني", "kind": "موازى", "day": "الأحد", "slot": "12-3", "lines": ["تسجيل مغناطيسى2", "خ.ق-3س", "أ.د/هشام عنين", "قاعة 507", "م.م/سلمى البارونى"]}, {"level": "الثاني", "kind": "موازى", "day": "الاثنين", "slot": "9-12", "lines": ["تحليل أفلام2", "أ.م.د/سعاد شوقى", "خ.م – 2س", "مدرج 4"]}, {"level": "الثاني", "kind": "موازى", "day": "الاثنين", "slot": "12-3", "lines": ["علم نفس", "أ.م.د/شيماء السنهورى", "ج.م – 2س", "مدرج 3"]}, {"level": "الثاني", "kind": "موازى", "day": "الثلاثاء", "slot": "12-3", "lines": ["إلقاء لفظى", "ج.ق-3س", "د/محمود زكى", "م/فيروز طارق", "قاعة 504"]}, {"level": "الثاني", "kind": "موازى", "day": "الأربعاء", "slot": "12-3", "lines": ["مؤثرات صوتيه", "ج.ق-3س", "أ.د/هشام عنين", "م/سلمى البارونى", "قاعة 507/استديو"]}, {"level": "الثاني", "kind": "موازى", "day": "الخميس", "slot": "9-12", "lines": ["حرفية ممثل", "أ.د/علاء قوقا", "خ.م – 3س", "مدرج 6"]}, {"level": "الثاني", "kind": "موازى", "day": "الخميس", "slot": "12-3", "lines": ["دراسات في السينما المصرية", "أ.د/عادل يحيى", "خ.م – 3س", "مدرج 5"]}, {"level": "الثالث", "kind": "معتمد", "day": "الأحد", "slot": "9-12", "lines": ["فنيات استديو2", "ج.ق-3س", "أ.د/يسرى المناديلى", "م.م/إيهاب أمين", "قاعة 505/استديو"]}, {"level": "الثالث", "kind": "معتمد", "day": "الأحد", "slot": "12-3", "lines": ["تاريخ وتذوق موسيقى2", "خ.ق-3س", "م.د/ايه فتحى", "م.م/دارين حسام", "قاعة 505"]}, {"level": "الثالث", "kind": "معتمد", "day": "الاثنين", "slot": "9-12", "lines": ["موسيقى أفلام", "خ.ق-3س", "أ.د/يسرى المناديلى", "م.م/دارين حسام", "قاعة 505"]}, {"level": "الثالث", "kind": "معتمد", "day": "الاثنين", "slot": "12-3", "lines": ["تقنيات ومهارات موسيقية2", "ج.ق-3س", "أ.د/محمد عبد العزيز", "م/فيروز طارق", "قاعة 506"]}, {"level": "الثالث", "kind": "معتمد", "day": "الثلاثاء", "slot": "9-12", "lines": ["أنشطة طلابية"]}, {"level": "الثالث", "kind": "معتمد", "day": "الأربعاء", "slot": "9-12", "lines": ["نظرية الفيلم", "أ.د/عادل يحيى", "ج.م – 2س", "مدرج 2"]}, {"level": "الثالث", "kind": "معتمد", "day": "الأربعاء", "slot": "12-3", "lines": ["تسجيل حفلات", "ج.ق-3س", "م.د/عاصم السيسى", "م.م/دارين حسام", "قاعة 504/استديو"]}, {"level": "الثالث", "kind": "معتمد", "day": "الخميس", "slot": "12-3", "lines": ["تحليل نصوص أدبيه", "خ.ق-3س", "أ.د/ثناء هاشم", "م.م/ايهاب أمين", "قاعة 506"]}, {"level": "الثالث", "kind": "موازى", "day": "الأحد", "slot": "9-12", "lines": ["تاريخ وتذوق موسيقى2", "خ.ق-3س", "م.د/ايه فتحى", "م.م/دارين حسام", "قاعة 505"]}, {"level": "الثالث", "kind": "موازى", "day": "الأحد", "slot": "12-3", "lines": ["فنيات استديو2", "ج.ق-3س", "أ.د/يسرى المناديلى", "م.م/إيهاب أمين", "قاعة 505/استديو"]}, {"level": "الثالث", "kind": "موازى", "day": "الاثنين", "slot": "9-12", "lines": ["تقنيات ومهارات موسيقية2", "ج.ق-3س", "أ.د/محمد عبد العزيز", "م/فيروز طارق", "قاعة 506"]}, {"level": "الثالث", "kind": "موازى", "day": "الاثنين", "slot": "12-3", "lines": ["موسيقى أفلام", "خ.ق-3س", "أ.د/يسرى المناديلى", "م.م/دارين حسام", "قاعة 505"]}, {"level": "الثالث", "kind": "موازى", "day": "الثلاثاء", "slot": "12-3", "lines": ["أنشطة طلابية"]}, {"level": "الثالث", "kind": "موازى", "day": "الأربعاء", "slot": "9-12", "lines": ["تسجيل حفلات", "ج.ق-3س", "م.د/عاصم السيسى", "م.م/دارين حسام", "قاعة 504/استديو"]}, {"level": "الثالث", "kind": "موازى", "day": "الأربعاء", "slot": "12-3", "lines": ["نظرية الفيلم", "أ.د/عادل يحيى", "ج.م – 2س", "مدرج 2"]}, {"level": "الثالث", "kind": "موازى", "day": "الخميس", "slot": "9-12", "lines": ["تحليل نصوص أدبيه", "خ.ق-3س", "أ.د/ثناء هاشم", "م.م/ايهاب أمين", "قاعة 506"]}, {"level": "الرابع", "kind": "معتمد", "day": "الأحد", "slot": "9-12", "lines": ["تصميم شريط صوت2", "ج.ق-3س", "أ.د/أية فتحي", "م/فيروز طارق", "قاعة 504/استديو"]}, {"level": "الرابع", "kind": "معتمد", "day": "الأحد", "slot": "12-3", "lines": ["الكترونيات2", "خ.ق-3س", "م.د/إسلام فهمى", "قاعة 506"]}, {"level": "الرابع", "kind": "معتمد", "day": "الاثنين", "slot": "9-12", "lines": ["هندسة كهربية2", "خ.ق-3س", "م.د/إسلام فهمى", "م.م/سلمى البارونى", "قاعة 503"]}, {"level": "الرابع", "kind": "معتمد", "day": "الاثنين", "slot": "12-3", "lines": ["نظم تسجيل2", "خ.ق-3س", "أ.د/حسين الجندى", "م.م/ايهاب أمين", "قاعة 503"]}, {"level": "الرابع", "kind": "معتمد", "day": "الثلاثاء", "slot": "9-12", "lines": ["مقرر عام", "دواعى تخرج", "مدرج 6"]}, {"level": "الرابع", "kind": "معتمد", "day": "الأربعاء", "slot": "9-12", "lines": ["تكنولوجيا الفيلم", "خ.ق-3س", "أ.د/أشرف أحمد", "قاعة 504"]}, {"level": "الرابع", "kind": "معتمد", "day": "الأربعاء", "slot": "12-3", "lines": ["تسجيل ضوئى2", "خ.ق-3س", "م.د/عاصم السيسى", "قاعة 507"]}, {"level": "الرابع", "kind": "معتمد", "day": "الخميس", "slot": "9-12", "lines": ["مشروع", "ج.ق-3س", "أ.د/هشام عنين - أ.د/أشرف أحمد", "أ.م.د/عاصم السيسى - م.م/ايهاب أمين", "م.م/دارين حسام - م/سلمى البارونى", "م/فيروز طارق"]}, {"level": "الرابع", "kind": "معتمد", "day": "الخميس", "slot": "12-3", "lines": ["صوتيات2", "ج.ق-3س", "أ.د/ابراهيم عبدالجيد", "م/فيروز طارق", "قاعة 504"]}, {"level": "الرابع", "kind": "موازى", "day": "الأحد", "slot": "9-12", "lines": ["الكترونيات2", "خ.ق-3س", "م.د/إسلام فهمى", "قاعة 506"]}, {"level": "الرابع", "kind": "موازى", "day": "الأحد", "slot": "12-3", "lines": ["تصميم شريط صوت2", "ج.ق-3س", "م.د/أية فتحي", "م/فيروز طارق", "قاعة 504/استديو"]}, {"level": "الرابع", "kind": "موازى", "day": "الاثنين", "slot": "9-12", "lines": ["نظم تسجيل2", "خ.ق-3س", "أ.د/حسين الجندى", "م.م/ايهاب امين", "قاعة 503"]}, {"level": "الرابع", "kind": "موازى", "day": "الاثنين", "slot": "12-3", "lines": ["هندسة كهربية2", "خ.ق-3س", "م.د/إسلام فهمى", "م.م/سلمى البارونى", "قاعة 503"]}, {"level": "الرابع", "kind": "موازى", "day": "الثلاثاء", "slot": "12-3", "lines": ["مقرر عام", "دواعى تخرج", "مدرج 6"]}, {"level": "الرابع", "kind": "موازى", "day": "الأربعاء", "slot": "9-12", "lines": ["تسجيل ضوئى2", "خ.ق-3س", "م.د/عاصم السيسى", "قاعة 507"]}, {"level": "الرابع", "kind": "موازى", "day": "الأربعاء", "slot": "12-3", "lines": ["تكنولوجيا الفيلم", "خ.ق-3س", "أ.د/أشرف أحمد", "قاعة 504"]}, {"level": "الرابع", "kind": "موازى", "day": "الخميس", "slot": "9-12", "lines": ["صوتيات2", "ج.ق-3س", "أ.د/ابراهيم عبدالجيد", "م/فيروز طارق", "قاعة 504"]}, {"level": "الرابع", "kind": "موازى", "day": "الخميس", "slot": "12-3", "lines": ["مشروع", "ج.ق-3س", "أ.د/هشام عنين - أ.د/أشرف أحمد", "أ.م.د/عاصم السيسى - م.م/ايهاب أمين", "م.م/دارين حسام - م/سلمى البارونى", "م/فيروز طارق"]}];
   const LEVELS = ["الأول", "الثاني", "الثالث", "الرابع"];
   const DAYS = ["السبت", "الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس"];
-  const SLOTS = ["9-12", "12-3"];
+  const SLOTS = [["9-12", "9 – 12"], ["12-3", "12 – 3"]];
+  const GROUPS = [["all", "كل المجموعات"], ["معتمد", "معتمد"], ["موازى", "موازى"]];
 
-  let level = LEVELS[0];
-  let day = "all";
+  const OFFICE = [
+    { day: "الأحد", people: ["أ.د/إبراهيم عبد الجيد", "أ.د/هشام عنين"] },
+    { day: "الاثنين", people: ["أ.د/أشرف أحمد"] },
+    { day: "الثلاثاء", people: ["أ.د/يسرى إسماعيل", "م.د/أيه فتحي"] },
+    { day: "الأربعاء", people: ["أ.م.د/إسلام فهمي", "أ.م.د/عاصم السيسي"] },
+    { day: "الخميس", people: ["أ.د/حسين الجندي", "أ.د/محمد كمال"] }
+  ];
+  const SUPERVISION = [
+    { day: "الأحد", people: [["أ.د/هشام عنين", "إشراف دكتوراه"]] },
+    { day: "الاثنين", people: [["أ.د/هشام عنين", "إشراف ماجستير"]] },
+    { day: "الثلاثاء", people: [["أ.د/إبراهيم عبد الجيد", "إشراف ماجستير"]] },
+    { day: "الأربعاء", people: [["أ.د/أشرف أحمد", "إشراف دكتوراه"]] },
+    { day: "الخميس", people: [["أ.د/إبراهيم عبد الجيد", "إشراف دكتوراه"]] }
+  ];
+
+  // getDay(): 0 Sunday ... 6 Saturday. Friday has no lectures.
+  const TODAY = ["الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", null, "السبت"][new Date().getDay()];
+
+  const ICON = {
+    clock: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+    pin: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>',
+    tag: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8L3 12Z"/><circle cx="7.5" cy="7.5" r="1.2"/></svg>'
+  };
+
+  function store(key, value) {
+    try {
+      if (value === undefined) return localStorage.getItem("sound-schedule:" + key);
+      localStorage.setItem("sound-schedule:" + key, value);
+    } catch (e) { return null; }
+  }
+
+  const state = {
+    level: LEVELS.includes(store("level")) ? store("level") : LEVELS[0],
+    group: GROUPS.some(g => g[0] === store("group")) ? store("group") : "all",
+    day: "all",
+    q: ""
+  };
 
   function el(tag, cls, text) {
     const n = document.createElement(tag);
@@ -158,10 +365,82 @@
     return n;
   }
 
-  function makeTabs(container, items, current, onPick) {
+  function norm(s) {
+    return s.replace(/[أإآ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه").replace(/[\u064B-\u0652]/g, "").toLowerCase();
+  }
+
+  // Wraps matches of the search query in <mark>, comparing on normalized text.
+  function highlight(node, text) {
+    const q = norm(state.q.trim());
+    if (!q) { node.textContent = text; return; }
+    const n = norm(text);
+    let i = 0, at;
+    while ((at = n.indexOf(q, i)) !== -1) {
+      node.append(text.slice(i, at));
+      node.appendChild(el("mark", null, text.slice(at, at + q.length)));
+      i = at + q.length;
+    }
+    node.append(text.slice(i));
+  }
+
+  function parse(entry) {
+    const [title, ...rest] = entry.lines;
+    const out = { title, time: null, room: null, code: null, people: [], other: [] };
+    rest.forEach(line => {
+      if (/^\d{1,2}\s*-\s*\d{1,2}$/.test(line)) out.time = line;
+      else if (/قاعة|مدرج|استديو/.test(line)) out.room = line;
+      else if (/^(ج|خ)\./.test(line) || /\d+\s*س$/.test(line)) out.code = line;
+      else if (line.includes("/")) line.split(/\s+-\s+/).forEach(p => out.people.push(p.trim()));
+      else out.other.push(line);
+    });
+    return out;
+  }
+
+  function matches(entry) {
+    const q = norm(state.q.trim());
+    return !q || norm(entry.lines.join(" ")).includes(q);
+  }
+
+  function lectureCard(entry) {
+    const isPar = entry.kind === "موازى";
+    const p = parse(entry);
+    const card = el("article", "lecture" + (isPar ? " par" : ""));
+    const top = el("div", "top");
+    const name = el("div", "name");
+    highlight(name, p.title);
+    top.append(name, el("span", "badge", entry.kind));
+    card.appendChild(top);
+
+    const meta = el("div", "meta");
+    const addMeta = (icon, text) => {
+      if (!text) return;
+      const s = el("span");
+      s.innerHTML = icon;
+      const t = el(/^[\d\s-]+$/.test(text) ? "bdi" : "span");
+      highlight(t, text);
+      s.appendChild(t);
+      meta.appendChild(s);
+    };
+    addMeta(ICON.clock, p.time);
+    addMeta(ICON.pin, p.room);
+    addMeta(ICON.tag, p.code);
+    p.other.forEach(o => addMeta(ICON.tag, o));
+    if (meta.children.length) card.appendChild(meta);
+
+    if (p.people.length) {
+      const people = el("div", "people");
+      p.people.forEach(name => { const s = el("span"); highlight(s, name); people.appendChild(s); });
+      card.appendChild(people);
+    }
+    return card;
+  }
+
+  function makeSeg(container, items, current, onPick) {
     container.replaceChildren();
-    items.forEach(([value, label]) => {
-      const b = el("button", null, label);
+    items.forEach(([value, label, extraClass, prefix]) => {
+      const b = el("button", extraClass || null);
+      if (prefix) b.appendChild(el("span", "lv", prefix));
+      b.append(label);
       b.type = "button";
       b.setAttribute("aria-pressed", String(current === value));
       b.addEventListener("click", () => onPick(value));
@@ -169,60 +448,98 @@
     });
   }
 
-  function card(entry) {
-    const isPar = entry.kind === "موازى";
-    const c = el("div", "card" + (isPar ? " par" : ""));
-    const [title, ...rest] = entry.lines;
-    const name = el("div", "name", title);
-    c.appendChild(name);
-    rest.forEach(line => {
-      const isTime = /^\d{1,2}\s*-\s*\d{1,2}$/.test(line);
-      const isRoom = /قاعة|مدرج|استديو/.test(line);
-      const isCode = /^(ج|خ)\./.test(line) || /-\s*\d+\s*س$/.test(line);
-      const row = el("div", "meta", line);
-      if (isTime) row.textContent = "⏰ " + line;
-      else if (isRoom) row.textContent = "📍 " + line;
-      c.appendChild(row);
-    });
-    const tag = el("span", "tag", isPar ? "موازى" : "معتمد");
-    name.appendChild(tag);
-    return c;
+  function renderControls() {
+    makeSeg(document.getElementById("levelSeg"), LEVELS.map(l => [l, l, null, "المستوى "]), state.level,
+      v => { state.level = v; store("level", v); render(); });
+    makeSeg(document.getElementById("groupSeg"), GROUPS, state.group,
+      v => { state.group = v; store("group", v); render(); });
+    makeSeg(document.getElementById("dayChips"),
+      [["all", "كل الأيام"], ...DAYS.map(d => [d, d, d === TODAY ? "is-today" : ""])], state.day,
+      v => { state.day = v; render(); });
   }
 
-  function slotBox(title, entries) {
-    const box = el("div", "slot");
-    box.appendChild(el("h3", null, title));
-    if (!entries.length) {
-      box.appendChild(el("div", "empty", "لا توجد محاضرة"));
-    } else {
-      entries.forEach(e => box.appendChild(card(e)));
+  function renderSchedule() {
+    document.getElementById("scheduleTitle").textContent = "المستوى " + state.level;
+    const root = document.getElementById("schedule");
+    root.replaceChildren();
+    const searching = state.q.trim() !== "";
+    let shown = 0;
+
+    (state.day === "all" ? DAYS : [state.day]).forEach(day => {
+      const row = el("section", "day" + (day === TODAY ? " today" : ""));
+      row.setAttribute("aria-label", day);
+      const head = el("div", "day-name");
+      head.appendChild(el("strong", null, day));
+      if (day === TODAY) head.appendChild(el("small", null, "اليوم"));
+      row.appendChild(head);
+
+      let dayCount = 0;
+      SLOTS.forEach(([slot, label]) => {
+        const box = el("div", "slot");
+        const time = el("div", "slot-time");
+        time.appendChild(el("bdi", null, label));
+        box.appendChild(time);
+        const entries = DATA.filter(e =>
+          e.level === state.level && e.day === day && e.slot === slot &&
+          (state.group === "all" || e.kind === state.group) && matches(e));
+        if (entries.length) entries.forEach(e => box.appendChild(lectureCard(e)));
+        else box.appendChild(el("div", "empty", searching ? "لا نتائج" : "لا توجد محاضرة"));
+        dayCount += entries.length;
+        row.appendChild(box);
+      });
+
+      if (searching && !dayCount) return;
+      shown += dayCount;
+      root.appendChild(row);
+    });
+
+    if (searching && !shown) {
+      root.appendChild(el("div", "no-results", "لا توجد نتائج لهذا البحث في المستوى " + state.level + ". جرّب مستوى آخر أو كلمة أخرى."));
     }
-    return box;
   }
 
-  function renderDay(dayName) {
-    const wrap = el("div", "day");
-    wrap.appendChild(el("h2", null, dayName));
-    const slots = el("div", "slots");
-    SLOTS.forEach(slot => {
-      const entries = DATA.filter(e => e.level === level && e.day === dayName && e.slot === slot);
-      slots.appendChild(slotBox(slot, entries));
+  function renderPeople(gridId, rows, withNotes) {
+    const grid = document.getElementById(gridId);
+    grid.replaceChildren();
+    rows.forEach(r => {
+      const card = el("article", "person-card" + (r.day === TODAY ? " today" : ""));
+      const h = el("h3", null, r.day);
+      if (r.day === TODAY) h.appendChild(el("small", null, "اليوم"));
+      card.appendChild(h);
+      const ul = el("ul");
+      r.people.forEach(p => {
+        const li = el("li");
+        if (withNotes) { li.append(p[0]); li.appendChild(el("span", "note", p[1])); }
+        else li.textContent = p;
+        ul.appendChild(li);
+      });
+      card.appendChild(ul);
+      card.appendChild(el("div", "place", "قسم هندسة الصوت"));
+      grid.appendChild(card);
     });
-    wrap.appendChild(slots);
-    return wrap;
   }
 
   function render() {
-    makeTabs(document.getElementById("levelTabs"),
-      LEVELS.map(l => [l, "المستوى " + l]), level, v => { level = v; render(); });
-    makeTabs(document.getElementById("dayTabs"),
-      [["all", "كل الأيام"], ...DAYS.map(d => [d, d])], day, v => { day = v; render(); });
-    const main = document.getElementById("schedule");
-    main.replaceChildren();
-    (day === "all" ? DAYS : [day]).forEach(d => main.appendChild(renderDay(d)));
+    renderControls();
+    renderSchedule();
   }
 
+  // Decorative equalizer behind the header.
+  (function () {
+    const eq = document.getElementById("eq");
+    for (let i = 0; i < 28; i++) {
+      const bar = document.createElement("i");
+      bar.style.setProperty("--h", (20 + Math.round(70 * Math.abs(Math.sin(i * 0.55)))) + "%");
+      bar.style.setProperty("--d", (-(i * 0.13)).toFixed(2) + "s");
+      eq.appendChild(bar);
+    }
+  })();
+
+  document.getElementById("q").addEventListener("input", e => { state.q = e.target.value; renderSchedule(); });
+
   render();
+  renderPeople("officeGrid", OFFICE, false);
+  renderPeople("superGrid", SUPERVISION, true);
 </script>
 </body>
 </html>
