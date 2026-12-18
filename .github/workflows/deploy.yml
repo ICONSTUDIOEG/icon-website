@@ -41,6 +41,9 @@ jobs:
       - name: Check that the search engine pages are up to date
         run: python3 .github/scripts/build-seo.py --check
 
+      - name: Check that no one is booked twice on the sound timetable
+        run: python3 .github/scripts/check-schedule.py
+
       - name: Check deploy secrets
         env:
           VPS_HOST: ${{ secrets.VPS_HOST }}
