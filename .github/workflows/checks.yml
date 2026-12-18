@@ -1,0 +1,22 @@
+# Runs the site checks on every pull request, so a problem shows on the PR
+# before it can block a deploy. The deploy workflow runs the same checks again.
+name: Site checks
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check that every asset will be served
+        run: bash .github/scripts/check-assets.sh
+      - name: Check that the search engine pages are up to date
+        run: python3 .github/scripts/build-seo.py --check
+      - name: Check that no one is booked twice on the sound timetable
+        run: python3 .github/scripts/check-schedule.py

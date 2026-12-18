@@ -247,10 +247,50 @@
     .person-card li .note { display: block; font-size: 0.78rem; color: var(--muted); font-weight: 500; }
     .place { margin-top: 8px; font-size: 0.78rem; color: var(--muted); }
 
+    /* ---------- Change-request mode ---------- */
+    button.pill { font: inherit; font-size: 0.85rem; font-weight: 700; cursor: pointer; }
+    button.pill.edit { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+    .edit-panel {
+      margin: 16px 0 4px; padding: 14px 16px; border-radius: 16px;
+      background: var(--panel); border: 2px dashed var(--gold); box-shadow: var(--shadow);
+    }
+    .edit-panel h2 { margin: 0 0 4px; font-size: 1.15rem; font-weight: 800; }
+    .edit-panel p { margin: 0 0 10px; color: var(--muted); font-size: 0.9rem; }
+    .edit-panel .grid { display: grid; gap: 10px; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    @media (max-width: 760px) { .edit-panel .grid { grid-template-columns: minmax(0, 1fr); } }
+    .edit-panel label { font-size: 0.85rem; font-weight: 700; display: grid; gap: 4px; }
+    .edit-panel select, .edit-panel textarea {
+      font: inherit; font-size: 0.95rem; color: var(--ink); background: var(--panel-2);
+      border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; width: 100%;
+    }
+    .edit-panel textarea { min-height: 70px; resize: vertical; }
+    .edit-panel ul { margin: 6px 0 0; padding-inline-start: 18px; font-size: 0.9rem; }
+    .edit-panel .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; align-items: center; }
+    .btn {
+      font: inherit; font-size: 0.9rem; font-weight: 700; cursor: pointer; min-height: 40px;
+      padding: 8px 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel-2); color: var(--ink);
+    }
+    .btn.primary { background: var(--gold); border-color: var(--gold); color: #1c1a17; }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .status { font-size: 0.88rem; font-weight: 600; }
+    .status.bad { color: var(--red); }
+    .status.good { color: #2f7d32; }
+    .editing .lecture { opacity: 0.45; }
+    .editing .lecture.mine { opacity: 1; cursor: grab; outline: 2px solid var(--gold); outline-offset: 1px; }
+    .editing .lecture.mine.selected { outline: 3px solid var(--ink); }
+    .editing .lecture.moved::after {
+      content: "مقترح"; display: inline-block; margin-top: 6px; font-size: 0.7rem; font-weight: 800;
+      padding: 1px 8px; border-radius: 999px; background: var(--ink); color: var(--bg);
+    }
+    .editing .lecture.clash { box-shadow: 0 0 0 2px var(--red); }
+    .editing .slot.target { outline: 2px dashed var(--gold); outline-offset: 3px; border-radius: 11px; cursor: copy; }
+    .editing .slot.over { background: var(--gold-soft); }
+    .edit-note { font-size: 0.8rem; color: var(--muted); margin-top: 6px; }
+
     footer { margin: 40px 0 0; padding: 18px 0 36px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.85rem; }
 
     @media print {
-      .controls, .eq, .pills { display: none !important; }
+      .controls, .eq, .pills, .edit-panel { display: none !important; }
       body { background: #fff; color: #000; }
       .day, .person-card { box-shadow: none; break-inside: avoid; }
     }
@@ -268,6 +308,7 @@
       <a class="pill" href="#schedule-head">الجدول الأسبوعي</a>
       <a class="pill" href="#office-hours">الساعات المكتبية</a>
       <a class="pill" href="#supervision">الإشراف على الرسائل</a>
+      <button class="pill" id="editToggle" type="button" aria-pressed="false">لأعضاء هيئة التدريس: طلب تعديل موعد</button>
     </nav>
   </div>
 </header>
@@ -289,6 +330,28 @@
 </div>
 
 <main class="wrap">
+  <!-- Change requests go to the head of department. Set data-endpoint to a webhook (n8n) or
+       data-mailto to an address; with neither, the request is copied for WhatsApp or email.
+       Nothing here changes the published timetable: only an approved and merged change does. -->
+  <section class="edit-panel" id="editPanel" hidden data-endpoint="" data-mailto="">
+    <h2>طلب تعديل موعد محاضرة</h2>
+    <p>اختر اسمك، ثم اسحب محاضرتك إلى موعد فارغ، أو اضغط عليها ثم اضغط على الموعد الجديد. التعديل هنا مجرد اقتراح: لا يراه الطلبة ولا يُنشر إلا بعد موافقة رئيس القسم.</p>
+    <div class="grid">
+      <label>عضو هيئة التدريس
+        <select id="editWho"><option value="">اختر اسمك</option></select>
+      </label>
+      <label>سبب التعديل (اختياري)
+        <textarea id="editNote" placeholder="مثال: عندي محاضرة في المستوى الرابع في نفس الوقت"></textarea>
+      </label>
+    </div>
+    <div id="editChanges"></div>
+    <div class="actions">
+      <button class="btn primary" id="editSend" type="button" disabled>إرسال الطلب لرئيس القسم</button>
+      <button class="btn" id="editReset" type="button">إلغاء التعديلات</button>
+      <span class="status" id="editStatus" role="status"></span>
+    </div>
+  </section>
+
   <div class="section-head" id="schedule-head">
     <h2 id="scheduleTitle">المستوى الأول</h2>
     <div class="legend">
@@ -314,7 +377,7 @@
 </main>
 
 <script>
-  const DATA = [{"level": "الأول", "kind": "معتمد", "day": "الأحد", "slot": "9-12", "lines": ["أنشطة طلابية"]}, {"level": "الأول", "kind": "معتمد", "day": "الاثنين", "slot": "9-12", "lines": ["تاريخ سينما عربية", "10-12", "أ.د/ثناء هاشم"]}, {"level": "الأول", "kind": "معتمد", "day": "الاثنين", "slot": "12-3", "lines": ["أخلاقيات المهنة", "12-2", "أ.د/محمد كمال"]}, {"level": "الأول", "kind": "معتمد", "day": "الثلاثاء", "slot": "9-12", "lines": ["الملكية الفكرية", "10-12", "م.د/اسلام فهمي"]}, {"level": "الأول", "kind": "معتمد", "day": "الثلاثاء", "slot": "12-3", "lines": ["تذوق سينمائي1", "12-2", "د/دينا فؤاد"]}, {"level": "الأول", "kind": "معتمد", "day": "الأربعاء", "slot": "9-12", "lines": ["فيزياء صوت", "ج.ق-3س", "أ.د/أشرف أحمد", "م.م/ايهاب أمين", "قاعة 506"]}, {"level": "الأول", "kind": "معتمد", "day": "الأربعاء", "slot": "12-3", "lines": ["مبادئ مونتاج", "ج.ق-3س", "أ.د/إيمان عاطف", "د/رباب عبد اللطيف"]}, {"level": "الأول", "kind": "معتمد", "day": "الخميس", "slot": "9-12", "lines": ["مبادئ سيناريو", "ج.ق-3س", "أ.م.د/أشرف محمد"]}, {"level": "الأول", "kind": "معتمد", "day": "الخميس", "slot": "12-3", "lines": ["مبادئ إخراج", "ج.ق-3س", "أ.د/مها المشرى"]}, {"level": "الأول", "kind": "موازى", "day": "الأحد", "slot": "12-3", "lines": ["أنشطة طلابية"]}, {"level": "الأول", "kind": "موازى", "day": "الاثنين", "slot": "9-12", "lines": ["أخلاقيات المهنة", "12-2", "أ.د/محمد كمال"]}, {"level": "الأول", "kind": "موازى", "day": "الاثنين", "slot": "12-3", "lines": ["تاريخ سينما عربية", "10-12", "أ.د/ثناء هاشم"]}, {"level": "الأول", "kind": "موازى", "day": "الثلاثاء", "slot": "9-12", "lines": ["تذوق سينمائي1", "12-2", "د/دينا فؤاد"]}, {"level": "الأول", "kind": "موازى", "day": "الثلاثاء", "slot": "12-3", "lines": ["الملكية الفكرية", "10-12", "م.د/اسلام فهمي"]}, {"level": "الأول", "kind": "موازى", "day": "الأربعاء", "slot": "9-12", "lines": ["مبادئ مونتاج", "ج.ق-3س", "أ.د/إيمان عاطف", "د/رباب عبد اللطيف"]}, {"level": "الأول", "kind": "موازى", "day": "الأربعاء", "slot": "12-3", "lines": ["فيزياء صوت", "ج.ق-3س", "أ.د/أشرف أحمد", "م.م/ايهاب أمين", "قاعة 506"]}, {"level": "الأول", "kind": "موازى", "day": "الخميس", "slot": "9-12", "lines": ["مبادئ إخراج", "ج.ق-3س", "أ.د/مها المشرى"]}, {"level": "الأول", "kind": "موازى", "day": "الخميس", "slot": "12-3", "lines": ["مبادئ سيناريو", "ج.ق-3س", "أ.م.د/أشرف محمد"]}, {"level": "الثاني", "kind": "معتمد", "day": "السبت", "slot": "9-12", "lines": ["هندسة فيديو", "ج.ق-3س", "أ.د/هشام عنين"]}, {"level": "الثاني", "kind": "معتمد", "day": "الأحد", "slot": "9-12", "lines": ["تسجيل مغناطيسى2", "خ.ق-3س", "أ.د/هشام عنين", "قاعة 507", "م.م/سلمى البارونى"]}, {"level": "الثاني", "kind": "معتمد", "day": "الأحد", "slot": "12-3", "lines": ["هندسة كهربية1", "ج.ق-3س", "أ.د/حسين الجندى", "قاعة 504"]}, {"level": "الثاني", "kind": "معتمد", "day": "الاثنين", "slot": "9-12", "lines": ["علم نفس", "أ.م.د/شيماء السنهورى", "ج.م – 2س", "مدرج 3"]}, {"level": "الثاني", "kind": "معتمد", "day": "الاثنين", "slot": "12-3", "lines": ["تحليل أفلام2", "أ.م.د/سعاد شوقى", "خ.م – 2س", "مدرج 4"]}, {"level": "الثاني", "kind": "معتمد", "day": "الثلاثاء", "slot": "9-12", "lines": ["إلقاء لفظى", "ج.ق-3س", "د/محمود زكى", "م/فيروز طارق", "قاعة 504"]}, {"level": "الثاني", "kind": "معتمد", "day": "الأربعاء", "slot": "9-12", "lines": ["مؤثرات صوتيه", "ج.ق-3س", "أ.د/هشام عنين", "م/سلمى البارونى", "قاعة 507/استديو"]}, {"level": "الثاني", "kind": "معتمد", "day": "الخميس", "slot": "9-12", "lines": ["دراسات في السينما المصرية", "أ.د/عادل يحيى", "خ.م – 3س", "مدرج 5"]}, {"level": "الثاني", "kind": "معتمد", "day": "الخميس", "slot": "12-3", "lines": ["حرفية ممثل", "أ.د/علاء قوقا", "خ.م – 3س", "مدرج 6"]}, {"level": "الثاني", "kind": "موازى", "day": "السبت", "slot": "12-3", "lines": ["هندسة فيديو", "ج.ق-3س", "أ.د/هشام عنين"]}, {"level": "الثاني", "kind": "موازى", "day": "الأحد", "slot": "9-12", "lines": ["هندسة كهربية1", "ج.ق-3س", "أ.د/حسين الجندى", "قاعة 504"]}, {"level": "الثاني", "kind": "موازى", "day": "الأحد", "slot": "12-3", "lines": ["تسجيل مغناطيسى2", "خ.ق-3س", "أ.د/هشام عنين", "قاعة 507", "م.م/سلمى البارونى"]}, {"level": "الثاني", "kind": "موازى", "day": "الاثنين", "slot": "9-12", "lines": ["تحليل أفلام2", "أ.م.د/سعاد شوقى", "خ.م – 2س", "مدرج 4"]}, {"level": "الثاني", "kind": "موازى", "day": "الاثنين", "slot": "12-3", "lines": ["علم نفس", "أ.م.د/شيماء السنهورى", "ج.م – 2س", "مدرج 3"]}, {"level": "الثاني", "kind": "موازى", "day": "الثلاثاء", "slot": "12-3", "lines": ["إلقاء لفظى", "ج.ق-3س", "د/محمود زكى", "م/فيروز طارق", "قاعة 504"]}, {"level": "الثاني", "kind": "موازى", "day": "الأربعاء", "slot": "12-3", "lines": ["مؤثرات صوتيه", "ج.ق-3س", "أ.د/هشام عنين", "م/سلمى البارونى", "قاعة 507/استديو"]}, {"level": "الثاني", "kind": "موازى", "day": "الخميس", "slot": "9-12", "lines": ["حرفية ممثل", "أ.د/علاء قوقا", "خ.م – 3س", "مدرج 6"]}, {"level": "الثاني", "kind": "موازى", "day": "الخميس", "slot": "12-3", "lines": ["دراسات في السينما المصرية", "أ.د/عادل يحيى", "خ.م – 3س", "مدرج 5"]}, {"level": "الثالث", "kind": "معتمد", "day": "الأحد", "slot": "9-12", "lines": ["فنيات استديو2", "ج.ق-3س", "أ.د/يسرى المناديلى", "م.م/إيهاب أمين", "قاعة 505/استديو"]}, {"level": "الثالث", "kind": "معتمد", "day": "الأحد", "slot": "12-3", "lines": ["تاريخ وتذوق موسيقى2", "خ.ق-3س", "م.د/ايه فتحى", "م.م/دارين حسام", "قاعة 505"]}, {"level": "الثالث", "kind": "معتمد", "day": "الاثنين", "slot": "9-12", "lines": ["موسيقى أفلام", "خ.ق-3س", "أ.د/يسرى المناديلى", "م.م/دارين حسام", "قاعة 505"]}, {"level": "الثالث", "kind": "معتمد", "day": "الاثنين", "slot": "12-3", "lines": ["تقنيات ومهارات موسيقية2", "ج.ق-3س", "أ.د/محمد عبد العزيز", "م/فيروز طارق", "قاعة 506"]}, {"level": "الثالث", "kind": "معتمد", "day": "الثلاثاء", "slot": "9-12", "lines": ["أنشطة طلابية"]}, {"level": "الثالث", "kind": "معتمد", "day": "الأربعاء", "slot": "9-12", "lines": ["نظرية الفيلم", "أ.د/عادل يحيى", "ج.م – 2س", "مدرج 2"]}, {"level": "الثالث", "kind": "معتمد", "day": "الأربعاء", "slot": "12-3", "lines": ["تسجيل حفلات", "ج.ق-3س", "م.د/عاصم السيسى", "م.م/دارين حسام", "قاعة 504/استديو"]}, {"level": "الثالث", "kind": "معتمد", "day": "الخميس", "slot": "12-3", "lines": ["تحليل نصوص أدبيه", "خ.ق-3س", "أ.د/ثناء هاشم", "م.م/ايهاب أمين", "قاعة 506"]}, {"level": "الثالث", "kind": "موازى", "day": "الأحد", "slot": "9-12", "lines": ["تاريخ وتذوق موسيقى2", "خ.ق-3س", "م.د/ايه فتحى", "م.م/دارين حسام", "قاعة 505"]}, {"level": "الثالث", "kind": "موازى", "day": "الأحد", "slot": "12-3", "lines": ["فنيات استديو2", "ج.ق-3س", "أ.د/يسرى المناديلى", "م.م/إيهاب أمين", "قاعة 505/استديو"]}, {"level": "الثالث", "kind": "موازى", "day": "الاثنين", "slot": "9-12", "lines": ["تقنيات ومهارات موسيقية2", "ج.ق-3س", "أ.د/محمد عبد العزيز", "م/فيروز طارق", "قاعة 506"]}, {"level": "الثالث", "kind": "موازى", "day": "الاثنين", "slot": "12-3", "lines": ["موسيقى أفلام", "خ.ق-3س", "أ.د/يسرى المناديلى", "م.م/دارين حسام", "قاعة 505"]}, {"level": "الثالث", "kind": "موازى", "day": "الثلاثاء", "slot": "12-3", "lines": ["أنشطة طلابية"]}, {"level": "الثالث", "kind": "موازى", "day": "الأربعاء", "slot": "9-12", "lines": ["تسجيل حفلات", "ج.ق-3س", "م.د/عاصم السيسى", "م.م/دارين حسام", "قاعة 504/استديو"]}, {"level": "الثالث", "kind": "موازى", "day": "الأربعاء", "slot": "12-3", "lines": ["نظرية الفيلم", "أ.د/عادل يحيى", "ج.م – 2س", "مدرج 2"]}, {"level": "الثالث", "kind": "موازى", "day": "الخميس", "slot": "9-12", "lines": ["تحليل نصوص أدبيه", "خ.ق-3س", "أ.د/ثناء هاشم", "م.م/ايهاب أمين", "قاعة 506"]}, {"level": "الرابع", "kind": "معتمد", "day": "الأحد", "slot": "9-12", "lines": ["تصميم شريط صوت2", "ج.ق-3س", "أ.د/أية فتحي", "م/فيروز طارق", "قاعة 504/استديو"]}, {"level": "الرابع", "kind": "معتمد", "day": "الأحد", "slot": "12-3", "lines": ["الكترونيات2", "خ.ق-3س", "م.د/إسلام فهمى", "قاعة 506"]}, {"level": "الرابع", "kind": "معتمد", "day": "الاثنين", "slot": "9-12", "lines": ["هندسة كهربية2", "خ.ق-3س", "م.د/إسلام فهمى", "م.م/سلمى البارونى", "قاعة 503"]}, {"level": "الرابع", "kind": "معتمد", "day": "الاثنين", "slot": "12-3", "lines": ["نظم تسجيل2", "خ.ق-3س", "أ.د/حسين الجندى", "م.م/ايهاب أمين", "قاعة 503"]}, {"level": "الرابع", "kind": "معتمد", "day": "الثلاثاء", "slot": "9-12", "lines": ["مقرر عام", "دواعى تخرج", "مدرج 6"]}, {"level": "الرابع", "kind": "معتمد", "day": "الأربعاء", "slot": "9-12", "lines": ["تكنولوجيا الفيلم", "خ.ق-3س", "أ.د/أشرف أحمد", "قاعة 504"]}, {"level": "الرابع", "kind": "معتمد", "day": "الأربعاء", "slot": "12-3", "lines": ["تسجيل ضوئى2", "خ.ق-3س", "م.د/عاصم السيسى", "قاعة 507"]}, {"level": "الرابع", "kind": "معتمد", "day": "الخميس", "slot": "9-12", "lines": ["مشروع", "ج.ق-3س", "أ.د/هشام عنين - أ.د/أشرف أحمد", "أ.م.د/عاصم السيسى - م.م/ايهاب أمين", "م.م/دارين حسام - م/سلمى البارونى", "م/فيروز طارق"]}, {"level": "الرابع", "kind": "معتمد", "day": "الخميس", "slot": "12-3", "lines": ["صوتيات2", "ج.ق-3س", "أ.د/ابراهيم عبدالجيد", "م/فيروز طارق", "قاعة 504"]}, {"level": "الرابع", "kind": "موازى", "day": "الأحد", "slot": "9-12", "lines": ["الكترونيات2", "خ.ق-3س", "م.د/إسلام فهمى", "قاعة 506"]}, {"level": "الرابع", "kind": "موازى", "day": "الأحد", "slot": "12-3", "lines": ["تصميم شريط صوت2", "ج.ق-3س", "م.د/أية فتحي", "م/فيروز طارق", "قاعة 504/استديو"]}, {"level": "الرابع", "kind": "موازى", "day": "الاثنين", "slot": "9-12", "lines": ["نظم تسجيل2", "خ.ق-3س", "أ.د/حسين الجندى", "م.م/ايهاب امين", "قاعة 503"]}, {"level": "الرابع", "kind": "موازى", "day": "الاثنين", "slot": "12-3", "lines": ["هندسة كهربية2", "خ.ق-3س", "م.د/إسلام فهمى", "م.م/سلمى البارونى", "قاعة 503"]}, {"level": "الرابع", "kind": "موازى", "day": "الثلاثاء", "slot": "12-3", "lines": ["مقرر عام", "دواعى تخرج", "مدرج 6"]}, {"level": "الرابع", "kind": "موازى", "day": "الأربعاء", "slot": "9-12", "lines": ["تسجيل ضوئى2", "خ.ق-3س", "م.د/عاصم السيسى", "قاعة 507"]}, {"level": "الرابع", "kind": "موازى", "day": "الأربعاء", "slot": "12-3", "lines": ["تكنولوجيا الفيلم", "خ.ق-3س", "أ.د/أشرف أحمد", "قاعة 504"]}, {"level": "الرابع", "kind": "موازى", "day": "الخميس", "slot": "9-12", "lines": ["صوتيات2", "ج.ق-3س", "أ.د/ابراهيم عبدالجيد", "م/فيروز طارق", "قاعة 504"]}, {"level": "الرابع", "kind": "موازى", "day": "الخميس", "slot": "12-3", "lines": ["مشروع", "ج.ق-3س", "أ.د/هشام عنين - أ.د/أشرف أحمد", "أ.م.د/عاصم السيسى - م.م/ايهاب أمين", "م.م/دارين حسام - م/سلمى البارونى", "م/فيروز طارق"]}];
+  const DATA = [{"level": "الأول", "kind": "معتمد", "day": "الأحد", "slot": "9-12", "lines": ["أنشطة طلابية"]}, {"level": "الأول", "kind": "معتمد", "day": "الاثنين", "slot": "9-12", "lines": ["تاريخ سينما عربية", "10-12", "أ.د/ثناء هاشم"]}, {"level": "الأول", "kind": "معتمد", "day": "الاثنين", "slot": "12-3", "lines": ["أخلاقيات المهنة", "12-2", "أ.د/محمد كمال"]}, {"level": "الأول", "kind": "معتمد", "day": "الثلاثاء", "slot": "9-12", "lines": ["الملكية الفكرية", "10-12", "أ.م.د/اسلام فهمي"]}, {"level": "الأول", "kind": "معتمد", "day": "الثلاثاء", "slot": "12-3", "lines": ["تذوق سينمائي1", "12-2", "د/دينا فؤاد"]}, {"level": "الأول", "kind": "معتمد", "day": "الأربعاء", "slot": "9-12", "lines": ["فيزياء صوت", "ج.ق-3س", "أ.د/أشرف أحمد", "م.م/ايهاب أمين", "قاعة 506"]}, {"level": "الأول", "kind": "معتمد", "day": "الأربعاء", "slot": "12-3", "lines": ["مبادئ مونتاج", "ج.ق-3س", "أ.د/إيمان عاطف", "د/رباب عبد اللطيف"]}, {"level": "الأول", "kind": "معتمد", "day": "الخميس", "slot": "9-12", "lines": ["مبادئ سيناريو", "ج.ق-3س", "أ.م.د/أشرف محمد"]}, {"level": "الأول", "kind": "معتمد", "day": "الخميس", "slot": "12-3", "lines": ["مبادئ إخراج", "ج.ق-3س", "أ.د/مها المشرى"]}, {"level": "الأول", "kind": "موازى", "day": "الأحد", "slot": "12-3", "lines": ["أنشطة طلابية"]}, {"level": "الأول", "kind": "موازى", "day": "الاثنين", "slot": "9-12", "lines": ["أخلاقيات المهنة", "12-2", "أ.د/محمد كمال"]}, {"level": "الأول", "kind": "موازى", "day": "الاثنين", "slot": "12-3", "lines": ["تاريخ سينما عربية", "10-12", "أ.د/ثناء هاشم"]}, {"level": "الأول", "kind": "موازى", "day": "الثلاثاء", "slot": "9-12", "lines": ["تذوق سينمائي1", "12-2", "د/دينا فؤاد"]}, {"level": "الأول", "kind": "موازى", "day": "الثلاثاء", "slot": "12-3", "lines": ["الملكية الفكرية", "10-12", "أ.م.د/اسلام فهمي"]}, {"level": "الأول", "kind": "موازى", "day": "الأربعاء", "slot": "9-12", "lines": ["مبادئ مونتاج", "ج.ق-3س", "أ.د/إيمان عاطف", "د/رباب عبد اللطيف"]}, {"level": "الأول", "kind": "موازى", "day": "الأربعاء", "slot": "12-3", "lines": ["فيزياء صوت", "ج.ق-3س", "أ.د/أشرف أحمد", "م.م/ايهاب أمين", "قاعة 506"]}, {"level": "الأول", "kind": "موازى", "day": "الخميس", "slot": "9-12", "lines": ["مبادئ إخراج", "ج.ق-3س", "أ.د/مها المشرى"]}, {"level": "الأول", "kind": "موازى", "day": "الخميس", "slot": "12-3", "lines": ["مبادئ سيناريو", "ج.ق-3س", "أ.م.د/أشرف محمد"]}, {"level": "الثاني", "kind": "معتمد", "day": "السبت", "slot": "9-12", "lines": ["هندسة فيديو", "ج.ق-3س", "أ.د/هشام عنين"]}, {"level": "الثاني", "kind": "معتمد", "day": "الأحد", "slot": "9-12", "lines": ["تسجيل مغناطيسى2", "خ.ق-3س", "أ.د/هشام عنين", "قاعة 507", "م.م/سلمى البارونى"]}, {"level": "الثاني", "kind": "معتمد", "day": "الأحد", "slot": "12-3", "lines": ["هندسة كهربية1", "ج.ق-3س", "أ.د/حسين الجندى", "قاعة 504"]}, {"level": "الثاني", "kind": "معتمد", "day": "الاثنين", "slot": "9-12", "lines": ["علم نفس", "أ.م.د/شيماء السنهورى", "ج.م – 2س", "مدرج 3"]}, {"level": "الثاني", "kind": "معتمد", "day": "الاثنين", "slot": "12-3", "lines": ["تحليل أفلام2", "أ.م.د/سعاد شوقى", "خ.م – 2س", "مدرج 4"]}, {"level": "الثاني", "kind": "معتمد", "day": "الثلاثاء", "slot": "9-12", "lines": ["إلقاء لفظى", "ج.ق-3س", "د/محمود زكى", "م/فيروز طارق", "قاعة 504"]}, {"level": "الثاني", "kind": "معتمد", "day": "الأربعاء", "slot": "9-12", "lines": ["مؤثرات صوتيه", "ج.ق-3س", "أ.د/هشام عنين", "م/سلمى البارونى", "قاعة 507/استديو"]}, {"level": "الثاني", "kind": "معتمد", "day": "الخميس", "slot": "9-12", "lines": ["دراسات في السينما المصرية", "أ.د/عادل يحيى", "خ.م – 3س", "مدرج 5"]}, {"level": "الثاني", "kind": "معتمد", "day": "الخميس", "slot": "12-3", "lines": ["حرفية ممثل", "أ.د/علاء قوقا", "خ.م – 3س", "مدرج 6"]}, {"level": "الثاني", "kind": "موازى", "day": "السبت", "slot": "12-3", "lines": ["هندسة فيديو", "ج.ق-3س", "أ.د/هشام عنين"]}, {"level": "الثاني", "kind": "موازى", "day": "الأحد", "slot": "9-12", "lines": ["هندسة كهربية1", "ج.ق-3س", "أ.د/حسين الجندى", "قاعة 504"]}, {"level": "الثاني", "kind": "موازى", "day": "الأحد", "slot": "12-3", "lines": ["تسجيل مغناطيسى2", "خ.ق-3س", "أ.د/هشام عنين", "قاعة 507", "م.م/سلمى البارونى"]}, {"level": "الثاني", "kind": "موازى", "day": "الاثنين", "slot": "9-12", "lines": ["تحليل أفلام2", "أ.م.د/سعاد شوقى", "خ.م – 2س", "مدرج 4"]}, {"level": "الثاني", "kind": "موازى", "day": "الاثنين", "slot": "12-3", "lines": ["علم نفس", "أ.م.د/شيماء السنهورى", "ج.م – 2س", "مدرج 3"]}, {"level": "الثاني", "kind": "موازى", "day": "الثلاثاء", "slot": "12-3", "lines": ["إلقاء لفظى", "ج.ق-3س", "د/محمود زكى", "م/فيروز طارق", "قاعة 504"]}, {"level": "الثاني", "kind": "موازى", "day": "الأربعاء", "slot": "12-3", "lines": ["مؤثرات صوتيه", "ج.ق-3س", "أ.د/هشام عنين", "م/سلمى البارونى", "قاعة 507/استديو"]}, {"level": "الثاني", "kind": "موازى", "day": "الخميس", "slot": "9-12", "lines": ["حرفية ممثل", "أ.د/علاء قوقا", "خ.م – 3س", "مدرج 6"]}, {"level": "الثاني", "kind": "موازى", "day": "الخميس", "slot": "12-3", "lines": ["دراسات في السينما المصرية", "أ.د/عادل يحيى", "خ.م – 3س", "مدرج 5"]}, {"level": "الثالث", "kind": "معتمد", "day": "الأحد", "slot": "9-12", "lines": ["فنيات استديو2", "ج.ق-3س", "أ.د/يسرى المناديلى", "م.م/إيهاب أمين", "قاعة 505/استديو"]}, {"level": "الثالث", "kind": "معتمد", "day": "الأحد", "slot": "12-3", "lines": ["تاريخ وتذوق موسيقى2", "خ.ق-3س", "م.د/ايه فتحى", "م.م/دارين حسام", "قاعة 505"]}, {"level": "الثالث", "kind": "معتمد", "day": "الأربعاء", "slot": "12-3", "lines": ["موسيقى أفلام", "خ.ق-3س", "أ.د/يسرى المناديلى", "م.م/دارين حسام", "قاعة 505"]}, {"level": "الثالث", "kind": "معتمد", "day": "الاثنين", "slot": "12-3", "lines": ["تقنيات ومهارات موسيقية2", "ج.ق-3س", "أ.د/محمد عبد العزيز", "م/فيروز طارق", "قاعة 506"]}, {"level": "الثالث", "kind": "معتمد", "day": "الثلاثاء", "slot": "9-12", "lines": ["أنشطة طلابية"]}, {"level": "الثالث", "kind": "معتمد", "day": "الأربعاء", "slot": "9-12", "lines": ["نظرية الفيلم", "أ.د/عادل يحيى", "ج.م – 2س", "مدرج 2"]}, {"level": "الثالث", "kind": "معتمد", "day": "الاثنين", "slot": "9-12", "lines": ["تسجيل حفلات", "ج.ق-3س", "أ.م.د/عاصم السيسى", "م.م/دارين حسام", "قاعة 504/استديو"]}, {"level": "الثالث", "kind": "معتمد", "day": "الثلاثاء", "slot": "12-3", "lines": ["تحليل نصوص أدبيه", "خ.ق-3س", "أ.د/ثناء هاشم", "م.م/ايهاب أمين", "قاعة 506"]}, {"level": "الثالث", "kind": "موازى", "day": "الأحد", "slot": "9-12", "lines": ["تاريخ وتذوق موسيقى2", "خ.ق-3س", "م.د/ايه فتحى", "م.م/دارين حسام", "قاعة 505"]}, {"level": "الثالث", "kind": "موازى", "day": "الأحد", "slot": "12-3", "lines": ["فنيات استديو2", "ج.ق-3س", "أ.د/يسرى المناديلى", "م.م/إيهاب أمين", "قاعة 505/استديو"]}, {"level": "الثالث", "kind": "موازى", "day": "الاثنين", "slot": "9-12", "lines": ["تقنيات ومهارات موسيقية2", "ج.ق-3س", "أ.د/محمد عبد العزيز", "م/فيروز طارق", "قاعة 506"]}, {"level": "الثالث", "kind": "موازى", "day": "الأربعاء", "slot": "9-12", "lines": ["موسيقى أفلام", "خ.ق-3س", "أ.د/يسرى المناديلى", "م.م/دارين حسام", "قاعة 505"]}, {"level": "الثالث", "kind": "موازى", "day": "الثلاثاء", "slot": "12-3", "lines": ["أنشطة طلابية"]}, {"level": "الثالث", "kind": "موازى", "day": "الاثنين", "slot": "12-3", "lines": ["تسجيل حفلات", "ج.ق-3س", "أ.م.د/عاصم السيسى", "م.م/دارين حسام", "قاعة 504/استديو"]}, {"level": "الثالث", "kind": "موازى", "day": "الأربعاء", "slot": "12-3", "lines": ["نظرية الفيلم", "أ.د/عادل يحيى", "ج.م – 2س", "مدرج 2"]}, {"level": "الثالث", "kind": "موازى", "day": "الثلاثاء", "slot": "9-12", "lines": ["تحليل نصوص أدبيه", "خ.ق-3س", "أ.د/ثناء هاشم", "م.م/ايهاب أمين", "قاعة 506"]}, {"level": "الرابع", "kind": "معتمد", "day": "الأربعاء", "slot": "9-12", "lines": ["تصميم شريط صوت2", "ج.ق-3س", "م.د/أية فتحي", "م/فيروز طارق", "قاعة 504/استديو"]}, {"level": "الرابع", "kind": "معتمد", "day": "الخميس", "slot": "12-3", "lines": ["الكترونيات2", "خ.ق-3س", "أ.م.د/إسلام فهمى", "قاعة 506"]}, {"level": "الرابع", "kind": "معتمد", "day": "الاثنين", "slot": "9-12", "lines": ["هندسة كهربية2", "خ.ق-3س", "أ.م.د/إسلام فهمى", "م.م/سلمى البارونى", "قاعة 503"]}, {"level": "الرابع", "kind": "معتمد", "day": "الاثنين", "slot": "12-3", "lines": ["نظم تسجيل2", "خ.ق-3س", "أ.د/حسين الجندى", "م.م/ايهاب أمين", "قاعة 503"]}, {"level": "الرابع", "kind": "معتمد", "day": "الثلاثاء", "slot": "9-12", "lines": ["مقرر عام", "دواعى تخرج", "مدرج 6"]}, {"level": "الرابع", "kind": "معتمد", "day": "الأحد", "slot": "9-12", "lines": ["تكنولوجيا الفيلم", "خ.ق-3س", "أ.د/أشرف أحمد", "قاعة 504"]}, {"level": "الرابع", "kind": "معتمد", "day": "الأربعاء", "slot": "12-3", "lines": ["تسجيل ضوئى2", "خ.ق-3س", "أ.م.د/عاصم السيسى", "قاعة 507"]}, {"level": "الرابع", "kind": "معتمد", "day": "الخميس", "slot": "9-12", "lines": ["مشروع", "ج.ق-3س", "أ.د/هشام عنين - أ.د/أشرف أحمد", "أ.م.د/عاصم السيسى - م.م/ايهاب أمين", "م.م/دارين حسام - م/سلمى البارونى", "م/فيروز طارق"]}, {"level": "الرابع", "kind": "معتمد", "day": "الأحد", "slot": "12-3", "lines": ["صوتيات2", "ج.ق-3س", "أ.د/ابراهيم عبدالجيد", "م/فيروز طارق", "قاعة 504"]}, {"level": "الرابع", "kind": "موازى", "day": "الخميس", "slot": "9-12", "lines": ["الكترونيات2", "خ.ق-3س", "أ.م.د/إسلام فهمى", "قاعة 506"]}, {"level": "الرابع", "kind": "موازى", "day": "الأربعاء", "slot": "12-3", "lines": ["تصميم شريط صوت2", "ج.ق-3س", "م.د/أية فتحي", "م/فيروز طارق", "قاعة 504/استديو"]}, {"level": "الرابع", "kind": "موازى", "day": "الاثنين", "slot": "9-12", "lines": ["نظم تسجيل2", "خ.ق-3س", "أ.د/حسين الجندى", "م.م/ايهاب امين", "قاعة 503"]}, {"level": "الرابع", "kind": "موازى", "day": "الاثنين", "slot": "12-3", "lines": ["هندسة كهربية2", "خ.ق-3س", "أ.م.د/إسلام فهمى", "م.م/سلمى البارونى", "قاعة 503"]}, {"level": "الرابع", "kind": "موازى", "day": "الثلاثاء", "slot": "12-3", "lines": ["مقرر عام", "دواعى تخرج", "مدرج 6"]}, {"level": "الرابع", "kind": "موازى", "day": "الأربعاء", "slot": "9-12", "lines": ["تسجيل ضوئى2", "خ.ق-3س", "أ.م.د/عاصم السيسى", "قاعة 507"]}, {"level": "الرابع", "kind": "موازى", "day": "الأحد", "slot": "12-3", "lines": ["تكنولوجيا الفيلم", "خ.ق-3س", "أ.د/أشرف أحمد", "قاعة 504"]}, {"level": "الرابع", "kind": "موازى", "day": "الأحد", "slot": "9-12", "lines": ["صوتيات2", "ج.ق-3س", "أ.د/ابراهيم عبدالجيد", "م/فيروز طارق", "قاعة 504"]}, {"level": "الرابع", "kind": "موازى", "day": "الخميس", "slot": "12-3", "lines": ["مشروع", "ج.ق-3س", "أ.د/هشام عنين - أ.د/أشرف أحمد", "أ.م.د/عاصم السيسى - م.م/ايهاب أمين", "م.م/دارين حسام - م/سلمى البارونى", "م/فيروز طارق"]}];
   const LEVELS = ["الأول", "الثاني", "الثالث", "الرابع"];
   const DAYS = ["السبت", "الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس"];
   const SLOTS = [["9-12", "9 – 12"], ["12-3", "12 – 3"]];
@@ -349,6 +412,56 @@
       if (value === undefined) return localStorage.getItem("sound-schedule:" + key);
       localStorage.setItem("sound-schedule:" + key, value);
     } catch (e) { return null; }
+  }
+
+  DATA.forEach((e, i) => { e.id = i; });
+
+  // ---------- Clash check (same rules as .github/scripts/check-schedule.py) ----------
+  const TITLE_RE = /^\s*(أ\.م\.د|ا\.م\.د|أ\.د|ا\.د|م\.د|م\.م|د|م)\s*\/\s*/;
+  function personKey(n) {
+    return n.trim().replace(TITLE_RE, "").replace(/[أإآ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه").replace(/\s+/g, "");
+  }
+  function hours(s) {
+    const [a, b] = s.trim().split(/\s*-\s*/).map(Number);
+    const fix = h => (h < 9 ? h + 12 : h);
+    return [fix(a), fix(b)];
+  }
+  function facts(e) {
+    const slot = hours(e.slot);
+    let span = slot;
+    const people = [], rooms = [];
+    e.lines.slice(1).forEach(raw => {
+      const line = raw.trim();
+      if (/^\d{1,2}\s*-\s*\d{1,2}$/.test(line)) {
+        const t = hours(line);
+        if (slot[0] <= t[0] && t[1] <= slot[1]) span = t;
+      } else if (/قاعة|مدرج|استديو/.test(line)) {
+        line.split("/").map(r => r.trim()).filter(Boolean).forEach(r => rooms.push(r.replace(/\s+/g, "")));
+      } else if (line.includes("/")) {
+        line.split(/\s+-\s+/).map(p => p.trim()).filter(Boolean).forEach(p => people.push(p));
+      }
+    });
+    return { people, rooms, span };
+  }
+  function findClashes(rows) {
+    const f = rows.map(facts), out = [];
+    for (let i = 0; i < rows.length; i++) for (let j = i + 1; j < rows.length; j++) {
+      const a = rows[i], b = rows[j];
+      if (a.day !== b.day || (a.level === b.level && a.kind === b.kind)) continue;
+      if (!(f[i].span[0] < f[j].span[1] && f[j].span[0] < f[i].span[1])) continue;
+      const kb = new Set(f[j].people.map(personKey));
+      f[i].people.forEach(p => { if (kb.has(personKey(p))) out.push({ type: "person", who: p, a, b }); });
+      const rb = new Set(f[j].rooms);
+      f[i].rooms.forEach(r => { if (rb.has(r)) out.push({ type: "room", who: r, a, b }); });
+    }
+    return out;
+  }
+
+  const edit = { on: false, who: "", draft: null, selected: null };
+  function rowsNow() { return edit.on ? edit.draft : DATA; }
+  function teaches(e, key) { return !!key && facts(e).people.some(p => personKey(p) === key); }
+  function changes() {
+    return edit.draft.filter(d => { const o = DATA[d.id]; return o.day !== d.day || o.slot !== d.slot; });
   }
 
   const state = {
@@ -405,6 +518,7 @@
     const isPar = entry.kind === "موازى";
     const p = parse(entry);
     const card = el("article", "lecture" + (isPar ? " par" : ""));
+    if (edit.on) decorateForEdit(card, entry);
     const top = el("div", "top");
     const name = el("div", "name");
     highlight(name, p.title);
@@ -479,7 +593,8 @@
         const time = el("div", "slot-time");
         time.appendChild(el("bdi", null, label));
         box.appendChild(time);
-        const entries = DATA.filter(e =>
+        if (edit.on) makeTarget(box, day, slot);
+        const entries = rowsNow().filter(e =>
           e.level === state.level && e.day === day && e.slot === slot &&
           (state.group === "all" || e.kind === state.group) && matches(e));
         if (entries.length) entries.forEach(e => box.appendChild(lectureCard(e)));
@@ -522,7 +637,168 @@
   function render() {
     renderControls();
     renderSchedule();
+    if (edit.on) renderEditPanel();
   }
+
+  // ---------- Change-request mode ----------
+  function decorateForEdit(card, entry) {
+    const key = personKey(edit.who || "");
+    const moved = DATA[entry.id].day !== entry.day || DATA[entry.id].slot !== entry.slot;
+    if (moved) card.classList.add("moved");
+    if (findClashes(edit.draft).some(c => c.type === "person" && (c.a.id === entry.id || c.b.id === entry.id))) card.classList.add("clash");
+    if (!teaches(entry, key)) return;
+    card.classList.add("mine");
+    if (edit.selected === entry.id) card.classList.add("selected");
+    card.tabIndex = 0;
+    card.draggable = true;
+    card.setAttribute("aria-label", "محاضرتك: " + entry.lines[0] + ". اضغط لاختيارها ثم اختر الموعد الجديد.");
+    card.addEventListener("dragstart", ev => {
+      edit.selected = entry.id;
+      ev.dataTransfer.setData("text/plain", String(entry.id));
+      ev.dataTransfer.effectAllowed = "move";
+      markTargets(entry);
+    });
+    card.addEventListener("dragend", () => { if (edit.selected === entry.id) { edit.selected = null; markTargets(null); } });
+    const pick = ev => { ev.stopPropagation(); edit.selected = edit.selected === entry.id ? null : entry.id; render(); };
+    card.addEventListener("click", pick);
+    card.addEventListener("keydown", ev => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); pick(ev); } });
+  }
+
+  // A slot can take a lecture when that lecture's group has nothing else there.
+  function canTake(sel, day, slot) {
+    if (!sel || sel.level !== state.level || (sel.day === day && sel.slot === slot)) return false;
+    return !edit.draft.some(x => x.id !== sel.id && x.level === sel.level && x.kind === sel.kind && x.day === day && x.slot === slot);
+  }
+
+  function markTargets(sel) {
+    document.querySelectorAll("#schedule .slot").forEach(b => b.classList.toggle("target", canTake(sel, b.dataset.day, b.dataset.slot)));
+  }
+
+  function makeTarget(box, day, slot) {
+    box.dataset.day = day; box.dataset.slot = slot;
+    box.addEventListener("dragover", ev => { if (box.classList.contains("target")) { ev.preventDefault(); box.classList.add("over"); } });
+    box.addEventListener("dragleave", () => box.classList.remove("over"));
+    box.addEventListener("drop", ev => { ev.preventDefault(); moveTo(Number(ev.dataTransfer.getData("text/plain")), day, slot); });
+    box.addEventListener("click", () => { if (edit.selected !== null && box.classList.contains("target")) moveTo(edit.selected, day, slot); });
+    const sel = edit.selected === null ? null : edit.draft.find(e => e.id === edit.selected);
+    if (canTake(sel, day, slot)) box.classList.add("target");
+  }
+
+  function moveTo(id, day, slot) {
+    const e = edit.draft.find(x => x.id === id);
+    if (!e) return;
+    const taken = edit.draft.find(x => x.id !== id && x.level === e.level && x.kind === e.kind && x.day === day && x.slot === slot);
+    if (taken) { setStatus("الموعد " + day + " " + slot + " مشغول بمحاضرة «" + taken.lines[0] + "» لنفس المجموعة. اختر موعداً فارغاً.", "bad"); return; }
+    e.day = day; e.slot = slot; edit.selected = null;
+    setStatus("", "");
+    render();
+  }
+
+  function setStatus(text, kind) {
+    const s = document.getElementById("editStatus");
+    s.textContent = text; s.className = "status" + (kind ? " " + kind : "");
+  }
+
+  function describeMove(d) {
+    const o = DATA[d.id];
+    return "«" + d.lines[0] + "» (المستوى " + d.level + "، " + d.kind + "): من " + o.day + " " + o.slot + " إلى " + d.day + " " + d.slot;
+  }
+
+  function renderEditPanel() {
+    const box = document.getElementById("editChanges");
+    box.replaceChildren();
+    const list = changes();
+    const clashes = findClashes(edit.draft).filter(c => c.type === "person");
+    if (list.length) {
+      box.appendChild(el("strong", null, "التعديلات المقترحة:"));
+      const ul = el("ul");
+      list.forEach(d => ul.appendChild(el("li", null, describeMove(d))));
+      box.appendChild(ul);
+    } else if (edit.who) {
+      box.appendChild(el("div", "edit-note", "محاضراتك محددة بإطار ذهبي. اسحب محاضرة أو اضغط عليها لاختيار موعد جديد، وغيّر المستوى من الأعلى لترى محاضراتك في المستويات الأخرى."));
+    }
+    if (clashes.length) {
+      box.appendChild(el("strong", null, "تعارضات في الجدول بعد التعديل (" + clashes.length + "):"));
+      const ul = el("ul");
+      clashes.slice(0, 8).forEach(c => ul.appendChild(el("li", null, c.who + " · " + c.a.day + ": «" + c.a.lines[0] + "» المستوى " + c.a.level + " و«" + c.b.lines[0] + "» المستوى " + c.b.level)));
+      box.appendChild(ul);
+    }
+    document.getElementById("editSend").disabled = !edit.who || !list.length;
+  }
+
+  function requestText() {
+    const list = changes();
+    const clashes = findClashes(edit.draft).filter(c => c.type === "person").length;
+    const lines = [
+      "طلب تعديل موعد محاضرة - قسم هندسة الصوت",
+      "مقدم الطلب: " + edit.who,
+      ...list.map(d => "- " + describeMove(d)),
+      clashes ? "تنبيه: يبقى في الجدول " + clashes + " تعارض بعد هذا التعديل." : "لا توجد تعارضات لأعضاء هيئة التدريس بعد هذا التعديل.",
+    ];
+    const note = document.getElementById("editNote").value.trim();
+    if (note) lines.push("السبب: " + note);
+    lines.push("", "رمز الطلب (لتطبيقه بعد الموافقة):", JSON.stringify({
+      v: 1, who: edit.who,
+      moves: list.map(d => ({ id: d.id, course: d.lines[0], level: d.level, kind: d.kind, from: [DATA[d.id].day, DATA[d.id].slot], to: [d.day, d.slot] }))
+    }));
+    return lines.join("\n");
+  }
+
+  async function sendRequest() {
+    const panel = document.getElementById("editPanel");
+    const text = requestText();
+    const endpoint = panel.dataset.endpoint, to = panel.dataset.mailto;
+    if (endpoint) {
+      try {
+        const res = await fetch(endpoint, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ who: edit.who, text }) });
+        if (!res.ok) throw new Error(res.status);
+        setStatus("تم إرسال الطلب لرئيس القسم. لن يتغير الجدول إلا بعد موافقته.", "good");
+        return;
+      } catch (e) { /* fall back below */ }
+    }
+    if (to) {
+      window.location.href = "mailto:" + to + "?subject=" + encodeURIComponent("طلب تعديل موعد محاضرة - " + edit.who) + "&body=" + encodeURIComponent(text);
+      setStatus("فُتح البريد بالطلب جاهزاً. اضغط إرسال من بريدك.", "good");
+      return;
+    }
+    let copied = false;
+    try { await navigator.clipboard.writeText(text); copied = true; } catch (e) { /* clipboard blocked */ }
+    window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank", "noopener");
+    setStatus(copied ? "نُسخ الطلب. أرسله لرئيس القسم على واتساب أو البريد." : "أرسل الطلب لرئيس القسم من نافذة واتساب.", "good");
+  }
+
+  function setEdit(on) {
+    edit.on = on;
+    edit.selected = null;
+    if (on && !edit.draft) edit.draft = DATA.map(e => ({ ...e }));
+    document.getElementById("editPanel").hidden = !on;
+    document.getElementById("schedule").classList.toggle("editing", on);
+    const t = document.getElementById("editToggle");
+    t.setAttribute("aria-pressed", String(on));
+    t.classList.toggle("edit", on);
+    t.textContent = on ? "إغلاق وضع طلب التعديل" : "لأعضاء هيئة التدريس: طلب تعديل موعد";
+    if (on) { state.group = "all"; document.getElementById("editPanel").scrollIntoView({ block: "start" }); }
+    render();
+  }
+
+  (function initEdit() {
+    const names = new Map();
+    DATA.forEach(e => facts(e).people.forEach(p => { const k = personKey(p); if (!names.has(k)) names.set(k, p); }));
+    const sel = document.getElementById("editWho");
+    [...names.values()].sort((a, b) => personKey(a).localeCompare(personKey(b), "ar")).forEach(n => {
+      const o = document.createElement("option"); o.value = n; o.textContent = n; sel.appendChild(o);
+    });
+    sel.addEventListener("change", () => {
+      edit.who = sel.value; edit.selected = null;
+      const key = personKey(edit.who);
+      const first = DATA.find(e => teaches(e, key));
+      if (first) state.level = first.level;
+      render();
+    });
+    document.getElementById("editToggle").addEventListener("click", () => setEdit(!edit.on));
+    document.getElementById("editReset").addEventListener("click", () => { edit.draft = DATA.map(e => ({ ...e })); edit.selected = null; setStatus("", ""); render(); });
+    document.getElementById("editSend").addEventListener("click", sendRequest);
+  })();
 
   // Decorative equalizer behind the header.
   (function () {
