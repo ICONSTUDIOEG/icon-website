@@ -16,6 +16,7 @@ import re
 import sys
 from pathlib import Path
 
+PROJECT = "مشروع"
 PAGE = Path(__file__).resolve().parents[2] / "sound" / "index.html"
 TITLE = re.compile(r"^\s*(أ\.م\.د|ا\.م\.د|أ\.د|ا\.د|م\.د|م\.م|د|م)\s*/\s*")
 ROOM = re.compile(r"قاعة|مدرج|استديو")
@@ -74,7 +75,10 @@ def clashes(data):
             continue
         if not (a["span"][0] < b["span"][1] and b["span"][0] < a["span"][1]):
             continue
-        pa = {person_key(p): p for p in a["people"]}
+        # Graduation-project supervision runs alongside teaching, so it never
+        # makes a person clash; its time still counts for rooms and studio.
+        project = PROJECT in (ea["lines"][0], eb["lines"][0])
+        pa = {person_key(p): p for p in a["people"]} if not project else {}
         pb = {person_key(p) for p in b["people"]}
         for key in sorted(pa.keys() & pb):
             found.append({"type": "person", "who": pa[key], "a": ea, "b": eb})
