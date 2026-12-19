@@ -292,7 +292,31 @@
 
     footer { margin: 40px 0 0; padding: 18px 0 36px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.85rem; }
 
+    .week-panel { scroll-margin-top: 160px; background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 16px; margin: 16px 0; box-shadow: var(--shadow); }
+    .week-head { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: end; justify-content: space-between; }
+    .week-head h2 { margin: 0; font-size: 1.15rem; font-weight: 800; }
+    .week-head label { font-size: 0.85rem; font-weight: 700; display: grid; gap: 4px; min-width: min(100%, 280px); }
+    .week-head select { font: inherit; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); }
+    .week-sum { margin: 10px 0 4px; color: var(--muted); font-size: 0.92rem; }
+    .week-day { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 10px; padding: 10px 0; border-top: 1px solid var(--line); }
+    .week-day > * { min-width: 0; }
+    .week-day h3 { margin: 4px 0 0; font-size: 1rem; font-weight: 800; }
+    .week-day.today h3 { color: var(--today); }
+    .week-day.off h3, .week-day.off .week-empty { color: var(--muted); font-weight: 600; }
+    .week-items { display: grid; gap: 8px; }
+    .week-item { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 12px; align-items: baseline; padding: 8px 12px; border-radius: 12px; background: var(--gold-soft); border-inline-start: 4px solid var(--gold); }
+    .week-item.par { background: var(--red-soft); border-inline-start-color: var(--red); }
+    .week-item.note { background: var(--panel-2); border-inline-start-color: var(--line); }
+    .week-item .t { font-weight: 800; font-variant-numeric: tabular-nums; direction: ltr; unicode-bidi: isolate; }
+    .week-item .c { font-weight: 800; }
+    .week-item .m { grid-column: 2; color: var(--muted); font-size: 0.86rem; }
+    .week-item .k { font-size: 0.78rem; font-weight: 800; color: var(--gold-ink); margin-inline-start: 6px; }
+    .week-item.par .k { color: var(--red); }
+    .week-empty { font-size: 0.9rem; padding-top: 4px; }
+    @media (max-width: 560px) { .week-day { grid-template-columns: minmax(0, 1fr); gap: 6px; } }
     @media print {
+      body.print-week .controls, body.print-week main > :not(#weekPanel), body.print-week .hero .pills, body.print-week #weekActions { display: none !important; }
+      body.print-week .week-panel { box-shadow: none; border: 0; padding: 0; }
       .controls, .eq, .pills, .edit-panel { display: none !important; }
       body { background: #fff; color: #000; }
       .day, .person-card { box-shadow: none; break-inside: avoid; }
@@ -311,6 +335,7 @@
       <a class="pill" href="#schedule-head">الجدول الأسبوعي</a>
       <a class="pill" href="#office-hours">الساعات المكتبية</a>
       <a class="pill" href="#supervision">الإشراف على الرسائل</a>
+      <button class="pill" id="weekToggle" type="button" aria-pressed="false" aria-controls="weekPanel">جدولي الأسبوعي</button>
       <button class="pill" id="editToggle" type="button" aria-pressed="false">لأعضاء هيئة التدريس: طلب تعديل موعد</button>
     </nav>
   </div>
@@ -333,6 +358,22 @@
 </div>
 
 <main class="wrap">
+  <section class="week-panel" id="weekPanel" hidden aria-labelledby="weekTitle">
+    <div class="week-head">
+      <h2 id="weekTitle">جدولي الأسبوعي</h2>
+      <label>عضو هيئة التدريس
+        <select id="weekWho"><option value="">اختر اسمك</option></select>
+      </label>
+    </div>
+    <p class="week-sum" id="weekSum">اختر اسمك لعرض كل محاضراتك في الأسبوع، في كل المستويات والمجموعات.</p>
+    <div id="weekList"></div>
+    <div class="actions" id="weekActions" hidden>
+      <button class="btn" id="weekLink" type="button">نسخ رابط جدولي</button>
+      <button class="btn" id="weekPrint" type="button">طباعة</button>
+      <span class="status" id="weekStatus" role="status"></span>
+    </div>
+  </section>
+
   <!-- Change requests go to the head of department. Set data-endpoint to a webhook (n8n) or
        data-whatsapp to a number in international digits only (e.g. 2010...), or data-mailto to an address; with neither, the request is copied for WhatsApp or email.
        Nothing here changes the published timetable: only an approved and merged change does. -->
@@ -832,6 +873,84 @@
     document.getElementById("editToggle").addEventListener("click", () => setEdit(!edit.on));
     document.getElementById("editReset").addEventListener("click", () => { edit.draft = DATA.map(e => ({ ...e })); edit.selected = null; setStatus("", ""); render(); });
     document.getElementById("editSend").addEventListener("click", sendRequest);
+  })();
+
+  // "My week": every lecture of one person across all levels and groups, by day.
+  (function initWeek() {
+    const panel = document.getElementById("weekPanel"), sel = document.getElementById("weekWho");
+    const toggle = document.getElementById("weekToggle");
+    const names = new Map();
+    DATA.forEach(e => facts(e).people.forEach(p => { const k = personKey(p); if (!names.has(k)) names.set(k, p); }));
+    [...names.values()].sort((a, b) => personKey(a).localeCompare(personKey(b), "ar")).forEach(n => {
+      const o = document.createElement("option"); o.value = personKey(n); o.textContent = n; sel.appendChild(o);
+    });
+    const slotStart = e => hours(e.slot)[0];
+    function others(e, key) { return facts(e).people.filter(p => personKey(p) !== key); }
+    function item(cls, time, title, kind, meta) {
+      const row = el("div", "week-item" + (cls ? " " + cls : ""));
+      const t = el("span", "t", time), c = el("span", "c", title);
+      if (kind) c.appendChild(el("span", "k", kind));
+      row.append(t, c);
+      if (meta) row.appendChild(el("span", "m", meta));
+      return row;
+    }
+    function show(key) {
+      const list = document.getElementById("weekList"), sum = document.getElementById("weekSum");
+      list.replaceChildren();
+      document.getElementById("weekActions").hidden = !key;
+      if (!key) { sum.textContent = "اختر اسمك لعرض كل محاضراتك في الأسبوع، في كل المستويات والمجموعات."; return; }
+      const mine = DATA.filter(e => facts(e).people.some(p => personKey(p) === key));
+      const courses = new Set(mine.filter(e => !e.lines[0].includes("مشروع")).map(e => e.level + "|" + e.lines[0]));
+      const days = DAYS.filter(d => mine.some(e => e.day === d));
+      sum.textContent = mine.length
+        ? "عدد المقررات: " + courses.size + " · عدد المحاضرات في الأسبوع: " + mine.length + " · أيام الحضور: " + days.join("، ")
+        : "لا توجد محاضرات مسجلة بهذا الاسم في الجدول.";
+      DAYS.forEach(d => {
+        const lect = mine.filter(e => e.day === d).sort((a, b) => slotStart(a) - slotStart(b));
+        const office = OFFICE.filter(o => o.day === d && o.people.some(p => personKey(p) === key));
+        const sup = SUPERVISION.filter(o => o.day === d && o.people.some(([p]) => personKey(p) === key));
+        const box = el("div", "week-day" + (d === TODAY ? " today" : "") + (lect.length || office.length || sup.length ? "" : " off"));
+        box.appendChild(el("h3", null, d));
+        const items = el("div", "week-items");
+        lect.forEach(e => {
+          const f = facts(e), sub = e.lines.slice(1).find(l => /^\d{1,2}\s*-\s*\d{1,2}$/.test(l.trim()));
+          const time = (f.span[0] !== hours(e.slot)[0] || f.span[1] !== hours(e.slot)[1]) && sub ? sub.trim() : e.slot;
+          const room = e.lines.slice(1).filter(l => /قاعة|مدرج|استديو/.test(l)).join(" · ");
+          const team = others(e, key);
+          const meta = ["المستوى " + e.level, room, team.length ? "مع " + team.join("، ") : ""].filter(Boolean).join(" · ");
+          items.appendChild(item(e.kind === "موازى" ? "par" : "", time, e.lines[0], e.kind, meta));
+        });
+        office.forEach(() => items.appendChild(item("note", "", "ساعات مكتبية")));
+        sup.forEach(o => o.people.filter(([p]) => personKey(p) === key).forEach(([, what]) => items.appendChild(item("note", "", what))));
+        if (!items.children.length) items.appendChild(el("div", "week-empty", "لا محاضرات"));
+        box.appendChild(items);
+        list.appendChild(box);
+      });
+    }
+    function open(on) {
+      panel.hidden = !on;
+      toggle.setAttribute("aria-pressed", on ? "true" : "false");
+      if (on) panel.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+    function choose(key) {
+      sel.value = key; show(key); store("week", key);
+      const url = new URL(location.href);
+      if (key) url.searchParams.set("who", names.get(key)); else url.searchParams.delete("who");
+      history.replaceState(null, "", url);
+    }
+    toggle.addEventListener("click", () => open(panel.hidden));
+    sel.addEventListener("change", () => choose(sel.value));
+    document.getElementById("weekLink").addEventListener("click", async () => {
+      const st = document.getElementById("weekStatus");
+      try { await navigator.clipboard.writeText(location.href); st.textContent = "نُسخ الرابط. احفظه أو أرسله لنفسك لفتح جدولك مباشرة."; }
+      catch (e) { st.textContent = "انسخ الرابط من شريط العنوان: " + location.href; }
+    });
+    document.getElementById("weekPrint").addEventListener("click", () => {
+      document.body.classList.add("print-week"); window.print(); document.body.classList.remove("print-week");
+    });
+    const asked = new URL(location.href).searchParams.get("who");
+    const start = asked ? personKey(asked) : store("week");
+    if (start && names.has(start)) { choose(start); if (asked) open(true); }
   })();
 
   // Decorative equalizer behind the header.
