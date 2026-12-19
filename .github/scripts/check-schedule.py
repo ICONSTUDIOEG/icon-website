@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
-"""Fails if the sound timetable books one person, or one room, in two places at once.
+"""Fails if the sound timetable double-books a person, a room or the studio.
 
 Reads the DATA array in sound/index.html. Two lectures clash when they fall on
 the same day, their times overlap, and they are for a different level or group.
-A person clash is an error and stops the deploy. A room clash is printed as a
-warning, because a studio can be shared on purpose.
+A person or room clash is an error and stops the deploy. The studio also takes
+one practical course a day: two different courses booked into it on the same
+day are an error even when their times do not overlap, because each needs the
+studio set up for it.
 
 Run with --json to print the clashes as JSON (used by the schedule editor tests).
 """
@@ -80,6 +82,12 @@ def clashes(data):
         rb = {re.sub(r"\s+", "", r) for r in b["rooms"]}
         for room in sorted(ra & rb):
             found.append({"type": "room", "who": room, "a": ea, "b": eb})
+    studio = [r for r in rows if any("استديو" in x for x in r["rooms"])]
+    for a, b in itertools.combinations(studio, 2):
+        ea, eb = a["entry"], b["entry"]
+        same_course = ea["level"] == eb["level"] and ea["lines"][0] == eb["lines"][0]
+        if ea["day"] == eb["day"] and not same_course and ea["slot"] != eb["slot"]:
+            found.append({"type": "studio", "who": "studio", "a": ea, "b": eb})
     return found
 
 
@@ -94,16 +102,21 @@ def main():
         return
     people = [c for c in found if c["type"] == "person"]
     rooms = [c for c in found if c["type"] == "room"]
+    studio = [c for c in found if c["type"] == "studio"]
     for c in found:
         if c["type"] == "time":
             print(f"::warning::Time {c['who']} is outside its slot, {c['a']['day']}: {describe(c['a'])}")
     for c in rooms:
-        print(f"::warning::Room clash, {c['who']}, {c['a']['day']}: {describe(c['a'])} | {describe(c['b'])}")
+        print(f"::error::Room {c['who']} is booked twice on {c['a']['day']}: {describe(c['a'])} | {describe(c['b'])}")
+    for c in studio:
+        print(f"::error::Two practical courses share the studio on {c['a']['day']}: {describe(c['a'])} | {describe(c['b'])}")
     for c in people:
         print(f"::error::{c['who']} is booked twice on {c['a']['day']}: {describe(c['a'])} | {describe(c['b'])}")
-    if people:
-        sys.exit(f"{len(people)} person clash(es) in sound/index.html. Fix them before publishing.")
-    print(f"Schedule OK: no person clashes ({len(rooms)} room warning(s)).")
+    errors = len(people) + len(rooms) + len(studio)
+    if errors:
+        sys.exit(f"{errors} clash(es) in sound/index.html "
+                 f"({len(people)} person, {len(rooms)} room, {len(studio)} studio). Fix them before publishing.")
+    print("Schedule OK: no person, room or studio clashes.")
 
 
 if __name__ == "__main__":
