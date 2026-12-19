@@ -334,9 +334,9 @@
 
 <main class="wrap">
   <!-- Change requests go to the head of department. Set data-endpoint to a webhook (n8n) or
-       data-mailto to an address; with neither, the request is copied for WhatsApp or email.
+       data-whatsapp to a number in international digits only (e.g. 2010...), or data-mailto to an address; with neither, the request is copied for WhatsApp or email.
        Nothing here changes the published timetable: only an approved and merged change does. -->
-  <section class="edit-panel" id="editPanel" hidden data-endpoint="" data-mailto="">
+  <section class="edit-panel" id="editPanel" hidden data-endpoint="" data-whatsapp="" data-mailto="">
     <h2>طلب تعديل موعد محاضرة</h2>
     <p>التعديل هنا مجرد اقتراح: لا يراه الطلبة ولا يُنشر إلا بعد موافقة رئيس القسم. حتى يصلك التأكيد، الموعد القديم هو الساري.</p>
     <details class="howto" open>
@@ -346,13 +346,13 @@
         <li>انقل المحاضرة إلى الموعد الجديد: <b>على الكمبيوتر</b> اسحبها وأفلتها في الخانة، و<b>على الموبايل</b> المسها مرة ثم المس الخانة الجديدة. الخانات المتاحة تُضاء أثناء النقل.</li>
         <li>راجع قائمة التعارضات التي تظهر تحت النموذج، واختر موعداً لا يتعارض معك أو مع زملائك كلما أمكن.</li>
         <li>اكتب سبب التعديل في خانة الملاحظات.</li>
-        <li>اضغط «إرسال الطلب لرئيس القسم»، فيُفتح بريدك والطلب مكتوب جاهزاً، ثم اضغط إرسال.</li>
+        <li>اضغط «إرسال الطلب لرئيس القسم»، فيُفتح واتساب على محادثة رئيس القسم والطلب مكتوب جاهزاً، ثم اضغط إرسال.</li>
       </ol>
       <ul>
         <li>اطلب تعديل محاضرتك أنت فقط. إذا كانت المحاضرة مشتركة مع زميل، اتفق معه أولاً.</li>
         <li>لا تحذف «رمز الطلب» من آخر الرسالة، فهو يُستخدم لتطبيق التعديل بدقة.</li>
         <li>للبدء من جديد اضغط «إلغاء التعديلات».</li>
-        <li id="howtoMail" hidden>إذا لم يفتح البريد، يُنسخ الطلب تلقائياً: الصقه في رسالة إلى <bdi dir="ltr" id="howtoMailTo"></bdi></li>
+        <li>إذا لم يفتح واتساب، يُنسخ الطلب تلقائياً: الصقه في رسالة لرئيس القسم.</li>
       </ul>
     </details>
     <div class="grid">
@@ -767,6 +767,7 @@
     const panel = document.getElementById("editPanel");
     const text = requestText();
     const endpoint = panel.dataset.endpoint, to = panel.dataset.mailto;
+    const wa = (panel.dataset.whatsapp || "").replace(/\D/g, "");
     if (endpoint) {
       try {
         const res = await fetch(endpoint, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ who: edit.who, text }) });
@@ -774,6 +775,12 @@
         setStatus("تم إرسال الطلب لرئيس القسم. لن يتغير الجدول إلا بعد موافقته.", "good");
         return;
       } catch (e) { /* fall back below */ }
+    }
+    if (wa) {
+      try { await navigator.clipboard.writeText(text); } catch (e) { /* clipboard blocked */ }
+      window.open("https://wa.me/" + wa + "?text=" + encodeURIComponent(text), "_blank", "noopener");
+      setStatus("فُتح واتساب على محادثة رئيس القسم والطلب جاهز، اضغط إرسال. إذا لم يفتح، الطلب منسوخ: الصقه في رسالة له.", "good");
+      return;
     }
     if (to) {
       try { await navigator.clipboard.writeText(text); } catch (e) { /* clipboard blocked */ }
@@ -786,13 +793,6 @@
     window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank", "noopener");
     setStatus(copied ? "نُسخ الطلب. أرسله لرئيس القسم على واتساب أو البريد." : "أرسل الطلب لرئيس القسم من نافذة واتساب.", "good");
   }
-
-  (function showMailTo() {
-    const to = document.getElementById("editPanel").dataset.mailto;
-    if (!to) return;
-    document.getElementById("howtoMailTo").textContent = to;
-    document.getElementById("howtoMail").hidden = false;
-  })();
 
   function setEdit(on) {
     edit.on = on;
