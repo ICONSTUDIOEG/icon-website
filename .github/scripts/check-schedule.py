@@ -6,7 +6,8 @@ the same day, their times overlap, and they are for a different level or group.
 A person or room clash is an error and stops the deploy. The studio also takes
 one practical course a day: two different courses booked into it on the same
 day are an error even when their times do not overlap, because each needs the
-studio set up for it.
+studio set up for it. Office hours must fall on a day the person does not
+teach (supervising the graduation project does not count as teaching).
 
 Run with --json to print the clashes as JSON (used by the schedule editor tests).
 """
@@ -95,12 +96,43 @@ def clashes(data):
     return found
 
 
+def load_office(page=PAGE):
+    """(day, person) pairs from the OFFICE array: { day: "...", people: [...] }."""
+    text = page.read_text(encoding="utf-8")
+    m = re.search(r"const OFFICE = \[(.*?)\];", text, re.S)
+    if not m:
+        return []
+    pairs = []
+    for day, people in re.findall(r'day:\s*"([^"]+)",\s*people:\s*\[([^\]]*)\]', m.group(1)):
+        pairs += [(day, p) for p in re.findall(r'"([^"]+)"', people)]
+    return pairs
+
+
+def office_clashes(data, office):
+    """Office hours on a day the person teaches, or for a name no lecture uses."""
+    teaching = {}
+    for e in data:
+        if e["lines"][0] == PROJECT:
+            continue
+        for p in parse(e)["people"]:
+            teaching.setdefault(person_key(p), set()).add(e["day"])
+    found = []
+    for day, who in office:
+        days = teaching.get(person_key(who))
+        if days is None:
+            found.append({"type": "office-name", "who": who, "day": day})
+        elif day in days:
+            found.append({"type": "office", "who": who, "day": day})
+    return found
+
+
 def describe(e):
     return f"المستوى {e['level']} ({e['kind']}) {e['lines'][0]} {e['slot']}"
 
 
 def main():
-    found = clashes(load())
+    data = load()
+    found = clashes(data)
     if "--json" in sys.argv:
         print(json.dumps(found, ensure_ascii=False, indent=2))
         return
@@ -116,11 +148,19 @@ def main():
         print(f"::error::Two practical courses share the studio on {c['a']['day']}: {describe(c['a'])} | {describe(c['b'])}")
     for c in people:
         print(f"::error::{c['who']} is booked twice on {c['a']['day']}: {describe(c['a'])} | {describe(c['b'])}")
-    errors = len(people) + len(rooms) + len(studio)
+    office = office_clashes(data, load_office())
+    for c in office:
+        if c["type"] == "office":
+            print(f"::error::{c['who']} has office hours on {c['day']}, a day they teach. Move them to a free day.")
+        else:
+            print(f"::warning::{c['who']} has office hours on {c['day']} but teaches no lecture under that name.")
+    busy = [c for c in office if c["type"] == "office"]
+    errors = len(people) + len(rooms) + len(studio) + len(busy)
     if errors:
         sys.exit(f"{errors} clash(es) in sound/index.html "
-                 f"({len(people)} person, {len(rooms)} room, {len(studio)} studio). Fix them before publishing.")
-    print("Schedule OK: no person, room or studio clashes.")
+                 f"({len(people)} person, {len(rooms)} room, {len(studio)} studio, {len(busy)} office hours). "
+                 "Fix them before publishing.")
+    print("Schedule OK: no person, room, studio or office-hours clashes.")
 
 
 if __name__ == "__main__":
