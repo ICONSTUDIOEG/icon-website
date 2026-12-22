@@ -285,7 +285,16 @@
       content: "مقترح"; display: inline-block; margin-top: 6px; font-size: 0.7rem; font-weight: 800;
       padding: 1px 8px; border-radius: 999px; background: var(--ink); color: var(--bg);
     }
-    .editing .lecture.clash { box-shadow: 0 0 0 2px var(--red); }
+    .lecture.clash { box-shadow: 0 0 0 2px var(--red); }
+    .lecture .clash-tag { display: inline-block; margin-top: 6px; font-size: 0.75rem; font-weight: 800; color: var(--red); }
+    .clash-alert { margin: 16px 0; padding: 12px 16px; border-radius: 14px; border: 1px solid var(--line); background: var(--panel); font-size: 0.9rem; }
+    .clash-alert.ok { color: var(--muted); padding-block: 8px; }
+    .clash-alert.bad { border: 2px solid var(--red); background: var(--red-soft); }
+    .clash-alert strong { display: block; color: var(--red); font-size: 1rem; }
+    .clash-alert ul { list-style: none; margin: 6px 0 0; padding: 0; }
+    .clash-alert li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; padding: 8px 0; border-top: 1px solid var(--line); }
+    .clash-alert li > span { flex: 1 1 260px; min-width: 0; }
+    .clash-alert button { font: inherit; font-size: 0.8rem; font-weight: 700; min-height: 36px; padding: 4px 12px; border-radius: 999px; border: 1px solid var(--red); background: var(--panel); color: var(--ink); cursor: pointer; }
     .editing .slot.target { outline: 2px dashed var(--gold); outline-offset: 3px; border-radius: 11px; cursor: copy; }
     .editing .slot.over { background: var(--gold-soft); }
     .edit-note { font-size: 0.8rem; color: var(--muted); margin-top: 6px; }
@@ -411,6 +420,8 @@
       <span class="status" id="editStatus" role="status"></span>
     </div>
   </section>
+
+  <div class="clash-alert" id="clashAlert" role="status" hidden></div>
 
   <div class="section-head" id="schedule-head">
     <h2 id="scheduleTitle">المستوى الأول</h2>
@@ -587,7 +598,10 @@
     const isPar = entry.kind === "موازى";
     const p = parse(entry);
     const card = el("article", "lecture" + (isPar ? " par" : ""));
+    card.dataset.id = entry.id;
     if (edit.on) decorateForEdit(card, entry);
+    const hits = [...new Set(clashesNow.filter(c => c.a.id === entry.id || c.b.id === entry.id).map(c => c.who.replace(/^(قاعة|مدرج)(?=\d)/, "$1 ")))];
+    if (hits.length) card.classList.add("clash");
     const top = el("div", "top");
     const name = el("div", "name");
     highlight(name, p.title);
@@ -615,6 +629,7 @@
       p.people.forEach(name => { const s = el("span"); highlight(s, name); people.appendChild(s); });
       card.appendChild(people);
     }
+    if (hits.length) card.appendChild(el("div", "clash-tag", "⚠ تعارض: " + hits.join("، ")));
     return card;
   }
 
@@ -703,8 +718,52 @@
     });
   }
 
+  // ---------- Clash alert above the timetable ----------
+  // Recomputed on every render, so it follows the published data and, in
+  // change-request mode, the proposed moves.
+  let clashesNow = [];
+  function renderClashAlert() {
+    clashesNow = findClashes(rowsNow());
+    const box = document.getElementById("clashAlert");
+    const mine = clashesNow.filter(c => c.type === "person"), other = clashesNow.length - mine.length;
+    box.replaceChildren();
+    box.hidden = false;
+    box.className = "clash-alert " + (clashesNow.length ? "bad" : "ok");
+    const scope = edit.on ? "بعد التعديل المقترح" : "في الجدول الحالي";
+    if (!clashesNow.length) {
+      box.textContent = "✓ لا توجد تعارضات بين محاضرات الأساتذة أو القاعات " + scope + ".";
+      return;
+    }
+    const title = [];
+    if (mine.length) title.push("محاضرات الأساتذة: " + mine.length);
+    if (other) title.push("القاعات والاستديو: " + other);
+    box.appendChild(el("strong", null, "⚠ تنبيه: تعارض " + scope + " (" + title.join("، ") + ")"));
+    const ul = el("ul");
+    mine.concat(clashesNow.filter(c => c.type !== "person")).forEach(c => {
+      const li = el("li"), text = el("span");
+      const at = e => "«" + e.lines[0] + "» المستوى " + e.level + " " + e.kind + " ";
+      text.append(el("b", null, c.who.replace(/^(قاعة|مدرج)(?=\d)/, "$1 ")), " · " + c.a.day + ": " + at(c.a), el("bdi", null, c.a.slot), " مع " + at(c.b), el("bdi", null, c.b.slot));
+      li.appendChild(text);
+      [c.a, c.b].filter((e, i) => !i || e.level !== c.a.level).forEach(e => {
+        const b = el("button", null, "عرض المستوى " + e.level);
+        b.type = "button";
+        b.addEventListener("click", () => {
+          state.level = e.level; state.group = "all"; state.day = "all"; state.q = "";
+          document.getElementById("q").value = "";
+          render();
+          const card = document.querySelector('#schedule [data-id="' + e.id + '"]');
+          if (card) card.scrollIntoView({ block: "center" });
+        });
+        li.appendChild(b);
+      });
+      ul.appendChild(li);
+    });
+    box.appendChild(ul);
+  }
+
   function render() {
     renderControls();
+    renderClashAlert();
     renderSchedule();
     if (edit.on) renderEditPanel();
   }
@@ -714,7 +773,6 @@
     const key = personKey(edit.who || "");
     const moved = DATA[entry.id].day !== entry.day || DATA[entry.id].slot !== entry.slot;
     if (moved) card.classList.add("moved");
-    if (findClashes(edit.draft).some(c => (c.a.id === entry.id || c.b.id === entry.id))) card.classList.add("clash");
     if (!teaches(entry, key)) return;
     card.classList.add("mine");
     if (edit.selected === entry.id) card.classList.add("selected");
