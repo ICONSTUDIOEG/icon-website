@@ -73,13 +73,49 @@ jobs:
           PORT="${VPS_PORT:-22}"
           mkdir -p ~/.ssh && chmod 700 ~/.ssh
           printf '%s\n' "$VPS_SSH_KEY" > ~/.ssh/deploy_key && chmod 600 ~/.ssh/deploy_key
-          if [ -n "$VPS_KNOWN_HOSTS" ]; then
-            printf '%s\n' "$VPS_KNOWN_HOSTS" > ~/.ssh/known_hosts
-          else
-            ssh-keyscan -p "$PORT" -H "$VPS_HOST" > ~/.ssh/known_hosts 2>/dev/null
-          fi
-          ssh -i ~/.ssh/deploy_key -p "$PORT" -o BatchMode=yes -o StrictHostKeyChecking=yes \
-            "$VPS_USER@$VPS_HOST" \
+          SSH=(ssh -i ~/.ssh/deploy_key -p "$PORT" -o BatchMode=yes -o StrictHostKeyChecking=yes
+               -o ConnectTimeout=20 -o ServerAliveInterval=15 -o ServerAliveCountMax=4)
+
+          # The server sometimes ignores new connections for a while, so connecting is
+          # retried. The deploy itself runs once, and only after a login has worked.
+          # This stays inline: a rollback checks out an older commit, without newer scripts.
+          connect() {
+            if [ -n "$VPS_KNOWN_HOSTS" ]; then
+              printf '%s\n' "$VPS_KNOWN_HOSTS" > ~/.ssh/known_hosts
+            else
+              ssh-keyscan -T 15 -p "$PORT" -H "$VPS_HOST" > ~/.ssh/known_hosts 2>/dev/null || true
+              if [ ! -s ~/.ssh/known_hosts ]; then
+                WHY="no answer from the server on the SSH port"
+                return 1
+              fi
+            fi
+            if WHY=$("${SSH[@]}" -n "$VPS_USER@$VPS_HOST" true 2>&1); then return 0; fi
+            return 1
+          }
+
+          TRIES=6
+          for i in $(seq 1 "$TRIES"); do
+            if connect; then
+              echo "Connected on attempt $i."
+              break
+            fi
+            echo "Attempt $i of $TRIES failed: $WHY"
+            case "$WHY" in
+              *"Permission denied"*)
+                echo "::error::The server refused the deploy key. Check VPS_SSH_KEY and VPS_USER. The live site was not changed."
+                exit 1 ;;
+              *"Host key verification failed"*)
+                echo "::error::The server's host key does not match VPS_KNOWN_HOSTS. The live site was not changed."
+                exit 1 ;;
+            esac
+            if [ "$i" = "$TRIES" ]; then
+              echo "::error::Could not connect to the server after $TRIES attempts. The live site was not changed and still serves the previous version. Re-run this job in a few minutes."
+              exit 1
+            fi
+            sleep "${RETRY_WAIT:-20}"
+          done
+
+          "${SSH[@]}" "$VPS_USER@$VPS_HOST" \
             "REV='$REV' DIR='$VPS_PROJECT_DIR' bash -s" < .github/scripts/remote-deploy.sh
 
       - name: Verify the live site serves this commit
