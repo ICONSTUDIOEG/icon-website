@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>جدول امتحانات الفصل الدراسي الأول 2026/2027 - المعهد العالي للسينما</title>
+  <meta name="description" content="جدول امتحانات الفصل الدراسي الأول 2026/2027، المعهد العالي للسينما، أكاديمية الفنون: المستويات الأربعة ودبلوم الدراسات العليا، حسب القسم والمستوى، مع مواد كل أستاذ بقسم هندسة الصوت." />
+  <meta name="theme-color" content="#faf7f1" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121110" media="(prefers-color-scheme: dark)" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #faf7f1;
+      --panel: #ffffff;
+      --panel-2: #f3efe6;
+      --ink: #1c1a17;
+      --muted: #6d665b;
+      --line: #e5dfd2;
+      --gold: #c98f0b;
+      --gold-ink: #8a6100;
+      --gold-soft: #fbf1d9;
+      --red: #c8161d;
+      --red-soft: #fbe6e5;
+      --today: #c8161d;
+      --shadow: 0 1px 2px rgb(40 30 10 / 0.05), 0 6px 18px rgb(40 30 10 / 0.06);
+      --logo-plate: transparent;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #121110;
+        --panel: #1c1a18;
+        --panel-2: #252220;
+        --ink: #f2ede4;
+        --muted: #aaa194;
+        --line: #35312c;
+        --gold: #f0b938;
+        --gold-ink: #f0b938;
+        --gold-soft: #2e2615;
+        --red: #ff5a5f;
+        --red-soft: #33191a;
+        --today: #ff5a5f;
+        --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 22px rgb(0 0 0 / 0.25);
+        --logo-plate: #f7f4ee;
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #121110;
+      --panel: #1c1a18;
+      --panel-2: #252220;
+      --ink: #f2ede4;
+      --muted: #aaa194;
+      --line: #35312c;
+      --gold: #f0b938;
+      --gold-ink: #f0b938;
+      --gold-soft: #2e2615;
+      --red: #ff5a5f;
+      --red-soft: #33191a;
+      --today: #ff5a5f;
+      --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 22px rgb(0 0 0 / 0.25);
+      --logo-plate: #f7f4ee;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Cairo", "Segoe UI", Tahoma, Arial, sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+    a { color: inherit; }
+    :focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; border-radius: 6px; }
+
+    /* ---------- Header ---------- */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      border-bottom: 1px solid var(--line);
+      background:
+        radial-gradient(900px 280px at 85% -40%, var(--gold-soft), transparent 70%),
+        var(--panel);
+    }
+    .hero .wrap { padding-top: 28px; padding-bottom: 26px; position: relative; z-index: 1; }
+    .logo-plate {
+      display: inline-block;
+      background: var(--logo-plate);
+      border-radius: 14px;
+      padding: 6px 10px;
+    }
+    .logo-plate img { display: block; width: min(440px, 78vw); height: auto; }
+    .hero h1 {
+      font-size: clamp(1.6rem, 1.1rem + 2vw, 2.4rem);
+      font-weight: 800;
+      margin: 18px 0 2px;
+      letter-spacing: -0.01em;
+    }
+    .hero .sub { margin: 0; color: var(--muted); font-size: 1rem; }
+    .pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 0.85rem; font-weight: 600;
+      padding: 4px 12px; border-radius: 999px;
+      background: var(--panel-2); border: 1px solid var(--line); color: var(--ink);
+      text-decoration: none;
+    }
+    a.pill:hover { border-color: var(--gold); }
+    .eq {
+      position: absolute; inset-inline-end: 0; bottom: 0;
+      display: flex; align-items: flex-end; gap: 5px;
+      height: 70%; padding-inline-end: 24px; opacity: 0.28; pointer-events: none;
+    }
+    .eq i {
+      display: block; width: 4px; border-radius: 2px; background: var(--gold);
+      height: var(--h); transform-origin: bottom;
+      animation: eq 2.4s ease-in-out infinite; animation-delay: var(--d);
+    }
+    @keyframes eq { 0%, 100% { transform: scaleY(0.45); } 50% { transform: scaleY(1); } }
+    @media (prefers-reduced-motion: reduce) { .eq i { animation: none; } }
+    @media (max-width: 720px) { .eq { display: none; } }
+
+
+    [hidden] { display: none !important; }
+    .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 16px; margin: 20px 0; box-shadow: var(--shadow); }
+    .panel h2, .list-head h2 { margin: 0; font-size: 1.25rem; font-weight: 800; }
+    .fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 10px; }
+    label { font-size: 0.85rem; font-weight: 700; display: grid; gap: 4px; min-width: 0; }
+    select, input {
+      font: inherit; font-size: 1rem; color: var(--ink); background: var(--panel-2);
+      border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; width: 100%; min-height: 44px;
+    }
+    .mine-head { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: end; justify-content: space-between; }
+    .mine-head label { flex: 0 1 280px; }
+    .hint { margin: 8px 0 0; color: var(--muted); font-size: 0.92rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; align-items: center; font-size: 0.88rem; }
+    .btn { font: inherit; font-size: 0.9rem; font-weight: 700; cursor: pointer; min-height: 44px; padding: 8px 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel-2); color: var(--ink); }
+    .list-head { margin: 28px 0 10px; }
+    .list-head p { margin: 2px 0 0; color: var(--muted); font-size: 0.92rem; }
+    .date { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 12px; padding: 14px 0; border-top: 1px solid var(--line); }
+    .date > * { min-width: 0; }
+    .date h3 { margin: 0; font-size: 1.05rem; font-weight: 800; line-height: 1.4; }
+    .date h3 span { display: block; font-size: 0.9rem; font-weight: 600; color: var(--muted); }
+    .left { font-size: 0.8rem; font-weight: 700; color: var(--gold-ink); }
+    .date.today h3, .date.today .left { color: var(--today); }
+    .date.past { opacity: 0.55; }
+    #list, #mineList { margin-top: 14px; }
+    .items { display: grid; gap: 8px; }
+    .exam { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 14px; }
+    .panel .exam { background: var(--gold-soft); }
+    .exam b { font-weight: 800; }
+    .exam .time { font-weight: 800; white-space: nowrap; }
+    .exam .time.early { color: var(--red); }
+    .exam .time.open { font-weight: 600; color: var(--muted); font-size: 0.85rem; }
+    .exam .m { grid-column: 1 / -1; color: var(--muted); font-size: 0.86rem; }
+    .none { color: var(--muted); padding: 24px 0; }
+    .notes ul { margin: 8px 0 0; padding-inline-start: 20px; display: grid; gap: 6px; font-size: 0.93rem; }
+    footer { margin: 30px 0 0; padding: 18px 0 36px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.85rem; }
+    @media (max-width: 560px) { .date { grid-template-columns: minmax(0, 1fr); gap: 8px; } .date h3 span { display: inline; } }
+    @media print {
+      :root, :root:not([data-theme="light"]) { --bg: #fff; --panel: #fff; --panel-2: #fff; --ink: #000; --muted: #444; --line: #bbb; --gold-soft: #fff; --logo-plate: #fff; }
+      .pills, .eq, .filters, .actions, .left { display: none !important; }
+      .panel { box-shadow: none; } .date { break-inside: avoid; } .date.past { opacity: 1; }
+      body.print-mine #all { display: none; }
+      body:not(.print-mine) #mine { display: none; }
+    }
+  </style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <span class="logo-plate"><img src="../sound-dept-logo.webp" width="1200" height="203" alt="قسم هندسة الصوت - Sound Engineering Department" /></span>
+    <h1>جدول الامتحانات</h1>
+    <p class="sub">المعهد العالي للسينما · أكاديمية الفنون · الفصل الدراسي الأول 2026 / 2027</p>
+    <nav class="pills" aria-label="أقسام الصفحة">
+      <a class="pill" href="#mine">موادي (لأعضاء هيئة التدريس)</a>
+      <a class="pill" href="#all">كل الامتحانات</a>
+      <a class="pill" href="#notes">مواعيد البدء</a>
+      <a class="pill" href="../">جدول المحاضرات</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="panel" id="mine" aria-labelledby="mineTitle">
+    <div class="mine-head">
+      <h2 id="mineTitle">موادي</h2>
+      <label>عضو هيئة التدريس بقسم هندسة الصوت
+        <select id="who"><option value="">اختر اسمك</option></select>
+      </label>
+    </div>
+    <p class="hint" id="mineSum" role="status"></p>
+    <div id="mineList"></div>
+    <div class="actions" id="mineActions" hidden>
+      <button class="btn" id="copy" type="button">نسخ رابط موادي</button>
+      <button class="btn" id="printMine" type="button">طباعة موادي</button>
+      <span id="copied" role="status"></span>
+    </div>
+  </section>
+
+  <section id="all" aria-labelledby="allTitle">
+    <div class="list-head"><h2 id="allTitle">كل الامتحانات</h2><p id="allSum" role="status"></p></div>
+    <div class="fields filters">
+      <label>القسم <select id="dept"></select></label>
+      <label>المستوى <select id="level"></select></label>
+      <label>بحث <input id="q" type="search" placeholder="اسم المقرر أو الأستاذ" autocomplete="off" /></label>
+    </div>
+    <div class="actions filters"><button class="btn" id="printAll" type="button">طباعة هذا الجدول</button></div>
+    <div id="list"></div>
+  </section>
+
+  <section class="panel notes" id="notes">
+    <h2>مواعيد البدء</h2>
+    <ul>
+      <li>المستوى الأول: الساعة العاشرة صباحاً.</li>
+      <li>المستوى الثاني والمستوى الرابع ودبلوم الدراسات العليا: الساعة الواحدة ظهراً، ما عدا الاختبارات المشار إليها بعلامة (*) في الجدول المعلن فتبدأ العاشرة صباحاً.</li>
+      <li>المستوى الثالث: يراجع وقت البدء في الجدول المعلن بالمعهد.</li>
+    </ul>
+  </section>
+
+  <footer>المصدر: جداول الاختبارات المعلنة بالمعهد العالي للسينما. إذا اختلف شيء هنا عن الجدول المعلن، فالجدول المعلن بالمعهد هو المعتمد.</footer>
+</main>
+
+<script>
+  const DEPTS = ["سيناريو", "إخراج", "مونتاج", "إنتاج", "هندسة الصوت", "هندسة المناظر", "رسوم متحركة", "تصوير"];
+  const LEVELS = ["المستوى الأول", "المستوى الثاني", "المستوى الثالث", "المستوى الرابع", "دبلوم: الأول والثاني", "دبلوم: الثالث والرابع"];
+  // [level, date, departments, course, professors]. Departments are DEPTS indexes, "*" for all.
+  // A trailing * on a course is the mark on the announced sheet: that exam starts at 10.
+  const EXAMS = [
+    [0, "2026-12-26", "*", "لغة عربية"],
+    [1, "2026-12-26", "*", "لغة أجنبية"],
+    [3, "2026-12-26", "7", "حيل سينمائية"],
+    [0, "2026-12-27", "*", "مدخل الدراما (1)"],
+    [0, "2026-12-27", "*", "تاريخ الدراما (1)"],
+    [1, "2026-12-27", "*", "تاريخ وتذوق موسيقي (1)"],
+    [0, "2026-12-28", "*", "تاريخ سينما عالمية"],
+    [1, "2026-12-28", "*", "تاريخ وتذوق فنون تشكيلية (1)"],
+    [1, "2026-12-29", "*", "تحليل أفلام (1)*"],
+    [0, "2026-12-30", "0123", "مبادئ مونتاج"],
+    [0, "2026-12-30", "4567", "مبادئ تصوير"],
+    [1, "2026-12-30", "*", "تشكيل حكاية خرافية"],
+    [1, "2026-12-30", "*", "دراسات في السينما المصرية"],
+    [0, "2026-12-31", "*", "حقوق الإنسان"],
+    [1, "2026-12-31", "*", "فن كتابة"],
+    [0, "2027-01-02", "2467", "مبادئ هندسة مناظر"],
+    [1, "2027-01-02", "0", "الأدب العربي"],
+    [1, "2027-01-02", "1", "مونتاج أفلام عملي"],
+    [1, "2027-01-02", "4", "تقنيات ومهارات موسيقية (1)", ["أ.د/محمد عبد العزيز"]],
+    [1, "2027-01-02", "5", "تصميم داخلي (1)"],
+    [2, "2027-01-02", "0", "الكتابة النوعية (1)"],
+    [2, "2027-01-02", "1", "إخراج سينمائي (5)"],
+    [2, "2027-01-02", "4", "إلكترونيات (1)", ["أ.م.د/إسلام فهمي"]],
+    [3, "2027-01-02", "0", "دراما (5)"],
+    [3, "2027-01-02", "23", "أعلام السينما المصرية"],
+    [3, "2027-01-02", "4", "تذوق سينمائي (3)", ["أ.م.د/إسلام فهمي"]],
+    [3, "2027-01-02", "5", "مقايسات السينما والمواصفات"],
+    [3, "2027-01-02", "7", "معمل رقمي (2)"],
+    [4, "2027-01-02", "0123457", "اتجاهات الدراما المعاصرة"],
+    [4, "2027-01-02", "6", "علم تشكيل الحكاية الخرافية"],
+    [5, "2027-01-02", "0123457", "علم جمال السينما"],
+    [0, "2027-01-03", "1345", "مبادئ إنتاج"],
+    [1, "2027-01-03", "0", "دراما (1)"],
+    [1, "2027-01-03", "3", "تكاليف إنتاج وتوزيع"],
+    [2, "2027-01-03", "0", "تكوين فيلمي"],
+    [2, "2027-01-03", "1", "تكوين الفيلم"],
+    [2, "2027-01-03", "2", "حرفية استوديو TV"],
+    [2, "2027-01-03", "4", "تصميم شريط الصوت (1)", ["أ.د/يسرى المناديلي"]],
+    [2, "2027-01-03", "5", "طرز تأثيث"],
+    [3, "2027-01-03", "0", "الاتجاهات المعاصرة في الكتابة السينمائية (2)*"],
+    [3, "2027-01-03", "1", "تحليل سيناريو"],
+    [3, "2027-01-03", "2", "تحليل أفلام وبرامج (2)"],
+    [3, "2027-01-03", "3", "تحليل ميزانيات أفلام*"],
+    [3, "2027-01-03", "4", "نظم تسجيل (1)", ["أ.د/محمد كمال"]],
+    [3, "2027-01-03", "5", "كمبيوتر جرافيك (3)"],
+    [3, "2027-01-03", "6", "إخراج رسوم (2)"],
+    [3, "2027-01-03", "7", "التكنولوجيا الرقمية"],
+    [4, "2027-01-03", "*", "اتجاهات السينما المعاصرة"],
+    [5, "2027-01-03", "*", "اتجاهات السينما المصرية"],
+    [0, "2027-01-04", "01237", "مبادئ سيناريو"],
+    [0, "2027-01-04", "6", "مبادئ رسوم"],
+    [1, "2027-01-04", "0", "ورشة إبداعية (1)"],
+    [1, "2027-01-04", "1", "مساعد مخرج"],
+    [1, "2027-01-04", "2", "حرفية إخراج تليفزيوني"],
+    [1, "2027-01-04", "3", "نقود وبنوك"],
+    [1, "2027-01-04", "7", "إضاءة (1)"],
+    [2, "2027-01-04", "1", "حرفية إخراج TV (2)"],
+    [2, "2027-01-04", "3", "تكاليف خدمات استوديو"],
+    [2, "2027-01-04", "4", "تسجيل ضوئي (1)", ["أ.د/حسين الجندي"]],
+    [2, "2027-01-04", "5", "كمبيوتر جرافيك (1)"],
+    [2, "2027-01-04", "6", "خدع ومؤثرات"],
+    [3, "2027-01-04", "2", "بحث"],
+    [3, "2027-01-04", "3", "نظم تمويل"],
+    [3, "2027-01-04", "4", "تحليل أفلام (2)", ["أ.د/يسرى المناديلي"]],
+    [3, "2027-01-04", "5", "تاريخ أزياء (1)"],
+    [3, "2027-01-04", "7", "إضاءة (3)"],
+    [4, "2027-01-04", "*", "فنون الأداء والثقافة"],
+    [5, "2027-01-04", "*", "قمم المبدعين السينمائيين"],
+    [0, "2027-01-05", "04567", "مبادئ صوت", ["أ.د/أشرف أحمد", "أ.د/محمد كمال"]],
+    [1, "2027-01-05", "1", "إخراج سينمائي (3)"],
+    [1, "2027-01-05", "2", "إخراج سينمائي (1)"],
+    [1, "2027-01-05", "3", "إنتاج تليفزيوني"],
+    [1, "2027-01-05", "4", "فنيات استوديو (1)", ["أ.د/هشام عنين"]],
+    [1, "2027-01-05", "5", "أساسيات تليفزيون"],
+    [1, "2027-01-05", "6", "كاميرا رسوم (1)"],
+    [1, "2027-01-05", "7", "تصوير فيديو (1)"],
+    [2, "2027-01-05", "0", "مساعد مخرج"],
+    [2, "2027-01-05", "1", "تكنولوجيا صناعة السينما (1)"],
+    [2, "2027-01-05", "2", "مونتاج النيجاتيف والوسائط الرقمية (2)"],
+    [2, "2027-01-05", "3", "علاقات عامة"],
+    [2, "2027-01-05", "4", "تسجيل خارجي", ["أ.م.د/عاصم السيسي"]],
+    [2, "2027-01-05", "6", "كمبيوتر تخصص (1)"],
+    [2, "2027-01-05", "7", "نظريات إضاءة (1)"],
+    [3, "2027-01-05", "03", "مدارس نقد أدبي معاصر"],
+    [3, "2027-01-05", "5", "تصميم داخلي (2)"],
+    [3, "2027-01-05", "7", "تقنيات التصوير الحديث"],
+    [4, "2027-01-05", "*", "سوسيولوجيا الفولكلور المصري"],
+    [5, "2027-01-05", "0127", "مناهج النقد السينمائي المعاصر"],
+    [5, "2027-01-05", "3", "تكنولوجيا صناعة السينما"],
+    [5, "2027-01-05", "4", "قضايا في درامية الصوت"],
+    [5, "2027-01-05", "6", "تحليل رسوم"],
+    [0, "2027-01-09", "0123", "مبادئ إخراج"],
+    [1, "2027-01-09", "1", "سينما تسجيلية"],
+    [1, "2027-01-09", "2", "نظريات المونتاج"],
+    [1, "2027-01-09", "3", "مبادئ تنظيم وإدارة"],
+    [1, "2027-01-09", "4", "درامية صوت", ["م.د/أية فتحي"]],
+    [1, "2027-01-09", "5", "تاريخ عمارة (1)"],
+    [1, "2027-01-09", "7", "أسس التصوير السينمائي مقرر (2)"],
+    [3, "2027-01-09", "0", "تحليل نصوص أدبية"],
+    [3, "2027-01-09", "3456", "حاسب آلي", ["أ.د/أشرف أحمد"]],
+    [4, "2027-01-09", "*", "الفنون المعاصرة"],
+    [5, "2027-01-09", "012", "فلسفة معاصرة"],
+    [5, "2027-01-09", "3", "قضايا الاقتصاد السينمائي"],
+    [5, "2027-01-09", "4", "دراسات في نظم التسجيل"],
+    [5, "2027-01-09", "5", "مشكلات الحيل والمؤثرات"],
+    [5, "2027-01-09", "6", "تصميمات وأساليب فنية"],
+    [5, "2027-01-09", "7", "دراسات في الإضاءة والتعبير البصري"],
+    [2, "2027-01-10", "0", "حرفية سيناريو (4)"],
+    [2, "2027-01-10", "3", "أسس إعلان"],
+    [3, "2027-01-10", "2", "مونتاج الإعلان"],
+    [4, "2027-01-10", "0", "قضايا السيناريو المعاصر"],
+    [4, "2027-01-10", "1", "قضايا الإخراج المعاصر"],
+    [4, "2027-01-10", "2", "قضايا المونتاج المعاصر"],
+    [4, "2027-01-10", "3", "قضايا الاقتصاد السينمائي"],
+    [4, "2027-01-10", "4", "دراسات في الصوتيات"],
+    [4, "2027-01-10", "5", "قضايا اللون والشخصية"],
+    [4, "2027-01-10", "6", "قضايا التصميم والتحوير الكاريكاتوري*"],
+    [4, "2027-01-10", "7", "دراسات في الإضاءة والتكوين"],
+    [5, "2027-01-10", "*", "مناهج بحث"],
+    [1, "2027-01-11", "0", "سيناريو (2)"],
+    [1, "2027-01-11", "2", "حرفية مونتاج"],
+    [2, "2027-01-11", "0", "دراما (3)"],
+    [2, "2027-01-11", "1", "حرفية استوديو TV"],
+    [2, "2027-01-11", "2", "دراما (2)"],
+    [2, "2027-01-11", "4", "صوتيات (1)", ["أ.د/إبراهيم عبد الجيد"]],
+    [2, "2027-01-11", "5", "أساسيات التصميم في السينما"],
+    [3, "2027-01-11", "1", "إضاءة وتصوير عملي"],
+    [3, "2027-01-11", "2", "تدريبات وتطبيقات صوت (2)"],
+    [3, "2027-01-11", "3", "أساليب توزيع"],
+    [3, "2027-01-11", "4", "حرفية استوديو", ["أ.م.د/عاصم السيسي"]],
+    [4, "2027-01-11", "0", "اتجاهات الرواية المعاصرة"],
+    [4, "2027-01-11", "3", "علم الإدارة الحديث"],
+    [4, "2027-01-11", "4", "قضايا درامية الصوت"],
+    [4, "2027-01-11", "5", "مشكلات الحيل والمؤثرات"],
+    [4, "2027-01-11", "6", "تحليل موسيقي"],
+    [4, "2027-01-11", "7", "مشكلات الحيل والمؤثرات الخاصة"],
+    [5, "2027-01-11", "0", "قضايا السيناريو المعاصر"],
+    [5, "2027-01-11", "1", "قضايا الإخراج المعاصر"],
+    [5, "2027-01-11", "2", "قضايا المونتاج المعاصر"],
+    [5, "2027-01-11", "3", "مشكلات الإنتاج الفني الحديث"],
+    [5, "2027-01-11", "4", "دراسات في الصوتيات"],
+    [5, "2027-01-11", "5", "دراسات في التكوين"],
+    [5, "2027-01-11", "6", "قضايا التحريك الحديث"],
+    [5, "2027-01-11", "7", "التكنولوجيا الحديثة في التصوير"],
+    [2, "2027-01-12", "2", "مونتاج موسيقى الفيلم"],
+    [2, "2027-01-12", "3", "تأمين"],
+    [2, "2027-01-12", "5", "إعداد مشروع الأتيليه"],
+    [3, "2027-01-12", "*", "نظرية الفيلم"],
+    [4, "2027-01-12", "*", "لغة أجنبية"],
+    [5, "2027-01-12", "*", "نظريات اتصال معاصرة"],
+    [2, "2027-01-13", "0", "الإعداد السينمائي (1)"],
+    [2, "2027-01-13", "1", "إخراج البرامج"],
+    [2, "2027-01-13", "2", "تدريبات وتطبيقات صوت (1)"],
+    [2, "2027-01-13", "3", "نظم عرض سينمائي"],
+    [2, "2027-01-13", "4", "مونتاج موسيقى الفيلم", ["أ.م.د/عاصم السيسي"]],
+    [2, "2027-01-13", "5", "تاريخ أزياء (2)"],
+    [2, "2027-01-13", "7", "معمل رقمي (1)"],
+    [3, "2027-01-13", "01", "إخراج سينمائي"],
+    [3, "2027-01-13", "3", "محاسبة حكومية"],
+    [3, "2027-01-13", "3", "دراما (1)"],
+    [3, "2027-01-13", "4", "تسجيل برامج تليفزيونية", ["أ.د/حسين الجندي"]],
+    [3, "2027-01-13", "5", "تطور فنون"],
+    [3, "2027-01-13", "6", "مونتاج عملي"],
+    [3, "2027-01-13", "7", "مذاهب فنية"],
+    [4, "2027-01-13", "3", "مشكلات الإنتاج الفني الحديث"],
+    [4, "2027-01-13", "4", "دراسات في نظم التسجيل"],
+    [4, "2027-01-13", "5", "دراسات في التكوين"],
+    [4, "2027-01-13", "6", "مؤثرات وحيل سينمائية"],
+    [5, "2027-01-13", "0", "اتجاهات الرواية المعاصرة"],
+    [5, "2027-01-13", "1", "أساليب التمثيل المعاصر"],
+    [2, "2027-01-14", "*", "مناهج بحث"],
+    [3, "2027-01-14", "0", "تاريخ وتطور فن الأدب العالمي (1)"],
+    [3, "2027-01-14", "1", "اسم المقرر يراجع في الجدول المعلن"],
+    [3, "2027-01-14", "2", "هندسة فيديو (2)"],
+    [3, "2027-01-14", "3", "إحصاء"],
+    [3, "2027-01-14", "3", "اقتصاد سينما"],
+    [3, "2027-01-14", "4", "صورة صوتية", ["أ.د/أشرف أحمد"]],
+    [3, "2027-01-14", "5", "تاريخ حضارة (1)"],
+    [3, "2027-01-14", "6", "كمبيوتر تخصص (3)*"],
+    [3, "2027-01-14", "7", "معمل سينمائي"],
+    [3, "2027-01-14", "7", "معمل سينمائي (2)"],
+    [4, "2027-01-14", "*", "مناهج بحث"],
+    [5, "2027-01-14", "012", "سوسيولوجيا السينما"],
+    [5, "2027-01-14", "6", "مؤثرات فيديو"],
+    [5, "2027-01-14", "7", "دراسات علم قياس الحساسية"],
+    [2, "2027-01-16", "2", "أدب عالمي"],
+    [3, "2027-01-16", "0", "الكتابة التليفزيونية"],
+    [3, "2027-01-16", "1", "إخراج الفيلم التسجيلي"],
+    [3, "2027-01-16", "1", "إخراج الإعلان التجاري"],
+    [3, "2027-01-16", "2357", "تطور فكر فلسفي"],
+    [3, "2027-01-16", "4", "تكنولوجيا الفيلم", ["أ.د/أشرف أحمد"]],
+    [3, "2027-01-16", "4", "كيمياء فوتو", ["م.د/أية فتحي"]],
+    [3, "2027-01-16", "7", "حيل تليفزيونية"],
+    [3, "2027-01-17", "0", "حرفية سيناريو (3)"],
+    [3, "2027-01-17", "13", "أدب عالمي"],
+    [3, "2027-01-17", "1", "ورشة إعداد الفيلم"],
+    [3, "2027-01-17", "2", "حرفية إخراج سينمائي (2)"],
+    [3, "2027-01-17", "3", "بحوث عمليات"],
+    [3, "2027-01-17", "4", "فنيات استوديو (2)", ["أ.د/يسرى المناديلي"]],
+    [3, "2027-01-17", "56", "علم نفس"],
+    [3, "2027-01-17", "7", "إضاءة (2)"],
+    [3, "2027-01-17", "7", "فنيات الإضاءة السينمائية"],
+    [3, "2027-01-18", "0", "الكتابة الإذاعية"],
+    [3, "2027-01-18", "1357", "علم اتصال"],
+    [3, "2027-01-18", "3", "ميزانيات"],
+    [3, "2027-01-18", "4", "مؤثرات صوتية", ["أ.د/هشام عنين"]],
+    [3, "2027-01-18", "5", "تذوق سينمائي (1)"],
+    [3, "2027-01-18", "67", "تاريخ سينما عربية"]
+  ];
+  const DAY = ["الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"];
+  const MONTH = { 11: "ديسمبر", 0: "يناير" };
+  const $ = id => document.getElementById(id);
+  const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; };
+  const norm = s => s.replace(/[أإآ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه").toLowerCase();
+  const rows = EXAMS.map(([level, date, d, course, by]) => {
+    const [y, m, dd] = date.split("-").map(Number), star = course.endsWith("*");
+    return { level, date, when: new Date(y, m - 1, dd), depts: d === "*" ? DEPTS.map((_, i) => i) : [...d].map(Number),
+      course: course.replace("*", ""), by: by || [], time: level === 0 || star ? "10 صباحاً" : level === 2 ? "" : "1 ظهراً" };
+  });
+  const now = new Date(), today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const left = d => Math.round((d - today) / 864e5);
+  const leftText = n => n < 0 ? "انتهى" : n === 0 ? "اليوم" : n === 1 ? "غداً" : n === 2 ? "بعد يومين" : "بعد " + n + (n < 11 ? " أيام" : " يوماً");
+  const count = n => n === 1 ? "امتحان واحد" : n === 2 ? "امتحانان" : n + (n < 11 ? " امتحانات" : " امتحاناً");
+
+  function draw(box, list, showDepts) {
+    box.replaceChildren();
+    [...new Set(list.map(r => r.date))].sort().forEach(date => {
+      const same = list.filter(r => r.date === date), w = same[0].when, n = left(w);
+      const g = el("div", "date" + (n < 0 ? " past" : n === 0 ? " today" : "")), h = el("div"), t = el("h3", "", DAY[w.getDay()] + " ");
+      t.append(el("span", "", w.getDate() + " " + MONTH[w.getMonth()] + " " + w.getFullYear()));
+      h.append(t, el("div", "left", leftText(n)));
+      const items = el("div", "items");
+      same.forEach(r => {
+        const e = el("div", "exam");
+        e.append(el("b", "", r.course), el("span", "time" + (r.time ? r.time[1] === "0" ? " early" : "" : " open"), r.time || "الوقت في الجدول المعلن"));
+        const meta = [LEVELS[r.level]];
+        if (showDepts) meta.push(r.depts.length === 8 ? "كل الأقسام" : r.depts.map(i => DEPTS[i]).join("، "));
+        if (r.by.length) meta.push(r.by.join("، "));
+        e.append(el("div", "m", meta.join(" · ")));
+        items.append(e);
+      });
+      g.append(h, items); box.append(g);
+    });
+    if (!list.length) box.append(el("p", "none", "لا توجد امتحانات بهذا الاختيار."));
+  }
+
+  function renderAll() {
+    const d = $("dept").value, l = $("level").value, q = norm($("q").value.trim());
+    const list = rows.filter(r => (d === "" || r.depts.includes(+d)) && (l === "" || r.level === +l) && (!q || norm(r.course + " " + r.by.join(" ")).includes(q)));
+    $("allSum").textContent = [d === "" ? "كل الأقسام" : "قسم " + DEPTS[d], l === "" ? "كل المستويات" : LEVELS[l], list.length ? count(list.length) : ""].filter(Boolean).join(" · ");
+    draw($("list"), list, d === "");
+  }
+  function renderMine() {
+    const who = $("who").value, list = rows.filter(r => r.by.includes(who)), next = list.filter(r => left(r.when) >= 0).sort((a, b) => a.when - b.when)[0];
+    $("mineActions").hidden = !who;
+    $("copied").textContent = "";
+    if (!who) { $("mineList").replaceChildren(); $("mineSum").textContent = "اختر اسمك لعرض المواد المطلوب منك وضع امتحاناتها ومواعيدها، في المستويات الأربعة."; return; }
+    $("mineSum").textContent = count(list.length) + (next ? " · أقربها: " + next.course + "، " + leftText(left(next.when)) : "");
+    draw($("mineList"), list, true);
+  }
+
+  const add = (sel, v, t) => sel.append(new Option(t, v));
+  add($("dept"), "", "كل الأقسام"); DEPTS.forEach((t, i) => add($("dept"), i, t)); $("dept").value = "4";
+  add($("level"), "", "كل المستويات"); LEVELS.forEach((t, i) => add($("level"), i, t));
+  [...new Set(rows.flatMap(r => r.by))].sort((a, b) => a.split("/")[1].localeCompare(b.split("/")[1], "ar")).forEach(n => add($("who"), n, n));
+  const asked = new URL(location.href).searchParams.get("who");
+  if (asked && [...$("who").options].some(o => o.value === asked)) $("who").value = asked;
+  $("who").addEventListener("change", () => {
+    const u = new URL(location.href);
+    if ($("who").value) u.searchParams.set("who", $("who").value); else u.searchParams.delete("who");
+    history.replaceState(null, "", u); renderMine();
+  });
+  ["dept", "level", "q"].forEach(id => $(id).addEventListener("input", renderAll));
+  $("copy").addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(location.href); $("copied").textContent = "نُسخ الرابط."; }
+    catch (e) { $("copied").textContent = "انسخ الرابط من شريط العنوان."; }
+  });
+  $("printMine").addEventListener("click", () => { document.body.classList.add("print-mine"); window.print(); document.body.classList.remove("print-mine"); });
+  $("printAll").addEventListener("click", () => window.print());
+  renderMine(); renderAll();
+</script>
+</body>
+</html>
