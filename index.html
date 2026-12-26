@@ -138,7 +138,7 @@
   --ease:cubic-bezier(.2,.7,.1,1);
 }
 *,*::before,*::after{box-sizing:border-box}
-html{background:var(--bg);color:var(--text);-webkit-text-size-adjust:100%;scroll-behavior:auto}
+html{background:var(--bg);color:var(--text);-webkit-text-size-adjust:100%;scroll-behavior:auto;scroll-padding-top:100px}
 body{margin:0;background:var(--bg);color:var(--text);font-family:var(--f-body);font-size:16px;line-height:1.6;font-weight:400;overflow-x:hidden;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 body.is-loading{overflow:hidden}
 img,svg,canvas,video{display:block;max-width:100%}
@@ -323,6 +323,8 @@ section{position:relative;padding:clamp(96px,14vh,160px) var(--pad)}
 .lab-hint{position:absolute;left:28px;bottom:28px;font-family:var(--f-mono);font-size:11px;letter-spacing:.18em;color:var(--muted);text-transform:uppercase;pointer-events:none;max-width:40%}
 .lab-fallback{display:none;position:absolute;inset:0;place-items:center;text-align:center;padding:24px;color:var(--muted)}
 .no-webgl .lab-fallback{display:grid}
+/* Without the simulation its readouts and controls do nothing, so they leave the page and the tab order. */
+.no-webgl :is(.lab-stats,.lab-hint,.lab-actions,.hud){display:none}
 .btn-nova{border:1px solid rgba(227,182,107,.5);background:linear-gradient(120deg,rgba(227,182,107,.18),rgba(196,122,74,.12));color:#FFE7BF}
 .btn-nova:hover{border-color:var(--gold);box-shadow:0 0 40px -6px rgba(227,182,107,.6)}
 
@@ -469,8 +471,9 @@ footer{position:relative;z-index:var(--z-content);padding:48px var(--pad) 40px;b
 .hud-toggle .fps{color:var(--ion)}
 .hud-toggle .chev{transition:transform .35s var(--ease)}
 .hud.is-open .chev{transform:rotate(180deg)}
-.hud-body{display:grid;gap:12px;padding:0 14px;max-height:0;overflow:hidden;transition:max-height .5s var(--ease),padding .5s var(--ease)}
-.hud.is-open .hud-body{max-height:560px;padding:2px 14px 14px}
+/* visibility keeps the collapsed controls out of the tab order; it switches only after the panel has closed. */
+.hud-body{display:grid;gap:12px;padding:0 14px;max-height:0;overflow:hidden;visibility:hidden;transition:max-height .5s var(--ease),padding .5s var(--ease),visibility 0s .5s}
+.hud.is-open .hud-body{max-height:560px;padding:2px 14px 14px;visibility:visible;transition-delay:0s}
 .ctl{display:grid;gap:6px}
 .ctl-top{display:flex;justify-content:space-between;letter-spacing:.06em}
 .ctl-top output{color:var(--text)}
@@ -876,8 +879,8 @@ footer{position:relative;z-index:var(--z-content);padding:48px var(--pad) 40px;b
       </div>
       <form class="form glass" id="contact-form" data-endpoint="https://icon98.app.n8n.cloud/webhook/icon-brief" data-mailto="info@icon-studios.com" novalidate data-reveal>
         <div class="row2">
-          <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required maxlength="120"><span class="err" aria-live="polite"></span></div>
-          <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required maxlength="160"><span class="err" aria-live="polite"></span></div>
+          <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required maxlength="120" aria-describedby="f-name-err"><span class="err" id="f-name-err" aria-live="polite"></span></div>
+          <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required maxlength="160" aria-describedby="f-email-err"><span class="err" id="f-email-err" aria-live="polite"></span></div>
         </div>
         <fieldset class="field" style="border:0;padding:0;margin:0">
           <legend style="font-family:var(--f-mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:7px;padding:0">Project type</legend>
@@ -889,7 +892,7 @@ footer{position:relative;z-index:var(--z-content);padding:48px var(--pad) 40px;b
             <label class="chip"><input type="radio" name="type" value="AI Pipeline"><span>AI Pipeline</span></label>
           </div>
         </fieldset>
-        <div class="field"><label for="f-msg">Brief</label><textarea id="f-msg" name="message" required maxlength="4000" placeholder="Story, format, timeline, budget range..."></textarea><span class="err" aria-live="polite"></span></div>
+        <div class="field"><label for="f-msg">Brief</label><textarea id="f-msg" name="message" required maxlength="4000" placeholder="Story, format, timeline, budget range..." aria-describedby="f-msg-err"></textarea><span class="err" id="f-msg-err" aria-live="polite"></span></div>
         <input class="hp" type="text" name="company_site" tabindex="-1" autocomplete="off" aria-hidden="true">
         <div class="form-foot">
           <p class="form-status" role="status"></p>
@@ -1113,6 +1116,7 @@ CONTROLS.forEach(c => {
   ctlInputs[c.key] = { input, sync };
 });
 function setHud(open) {
+  if (!open && $('.hud-body', hud).contains(document.activeElement)) hudToggle.focus();
   hud.classList.toggle('is-open', open);
   hudToggle.setAttribute('aria-expanded', String(open));
 }
@@ -1147,6 +1151,7 @@ document.addEventListener('click', e => {
 addEventListener('keydown', e => {
   if (S.introActive) { if (e.key === 'Escape') skipIntroNow(); return; }
   if (e.target.closest('input,textarea,select,[contenteditable]') || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (document.documentElement.classList.contains('no-webgl')) return;
   const k = e.key.toLowerCase();
   if (k === 's') supernova();
   else if (k === 'f') toggleField();
@@ -1374,22 +1379,42 @@ function drawReel(now) {
    7. Contact form: validation, optional JSON endpoint (n8n / Make webhook), mailto fallback
    ========================================================================== */
 const form = $('#contact-form');
+const FORM_RULES = {
+  name: { valid: v => v.length >= 2, msg: 'Please add your name.' },
+  email: { valid: v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v), msg: 'Please add a valid email.' },
+  message: { valid: v => v.length >= 10, msg: 'A sentence or two about the project helps.' }
+};
+function checkField(name) {
+  const input = form.elements[name], f = input.closest('.field');
+  const valid = FORM_RULES[name].valid(input.value.trim());
+  f.classList.toggle('is-invalid', !valid);
+  input.setAttribute('aria-invalid', String(!valid));
+  $('.err', f).textContent = valid ? '' : FORM_RULES[name].msg;
+  return valid;
+}
+// The browser counts a field under the fixed navigation as visible, so place it ourselves.
+function focusField(input) {
+  input.focus({ preventScroll: true });
+  const r = input.closest('.field').getBoundingClientRect(), top = $('#nav').getBoundingClientRect().bottom + 24;
+  if (r.top < top || r.bottom > innerHeight - 24) window.scrollTo({ top: r.top + scrollY - top, behavior: S.reduced ? 'auto' : 'smooth' });
+}
+// After a failed submit, each error goes away as soon as its field is right.
+form.addEventListener('input', e => {
+  if (!FORM_RULES[e.target.name] || !e.target.closest('.is-invalid')) return;
+  checkField(e.target.name);
+  if (!$('.is-invalid', form)) { const status = $('.form-status', form); status.className = 'form-status'; status.textContent = ''; }
+});
 form.addEventListener('submit', async e => {
   e.preventDefault();
   const status = $('.form-status', form);
   const data = Object.fromEntries(new FormData(form).entries());
   if (data.company_site) return;
-  let ok = true;
-  const check = (name, valid, msg) => {
-    const f = form.elements[name].closest('.field');
-    f.classList.toggle('is-invalid', !valid);
-    $('.err', f).textContent = valid ? '' : msg;
-    if (!valid && ok) { form.elements[name].focus(); ok = false; }
-  };
-  check('name', (data.name || '').trim().length >= 2, 'Please add your name.');
-  check('email', /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test((data.email || '').trim()), 'Please add a valid email.');
-  check('message', (data.message || '').trim().length >= 10, 'A sentence or two about the project helps.');
-  if (!ok) { status.className = 'form-status bad'; status.textContent = 'Check the highlighted fields.'; return; }
+  const wrong = Object.keys(FORM_RULES).filter(name => !checkField(name));
+  if (wrong.length) {
+    status.className = 'form-status bad'; status.textContent = 'Check the highlighted fields.';
+    focusField(form.elements[wrong[0]]);
+    return;
+  }
   delete data.company_site;
   data.source = location.hostname || 'www.iconstudio.tech'; data.sentAt = new Date().toISOString();
   const endpoint = (form.dataset.endpoint || '').trim();
@@ -2214,7 +2239,8 @@ function createEngine(THREE) {
     adapt(dt);
   }
 
-  canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); document.documentElement.classList.add('no-webgl'); S.engine = null; });
+  // A canvas that lost its context paints the whole page white, so a clean copy takes its place and shows the fallback background.
+  canvas.addEventListener('webglcontextlost', () => { document.documentElement.classList.add('no-webgl'); S.engine = null; canvas.replaceWith(canvas.cloneNode()); });
   return { frame, resize, ignite };
 }
 })();
