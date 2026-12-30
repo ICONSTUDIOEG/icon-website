@@ -190,7 +190,7 @@ function startSound(){
 const glide = (p, v, t) => { const n = snd.ctx.currentTime; p.cancelScheduledValues(n); p.setTargetAtTime(v, n, t/3); };
 function mixSound(){
   if (!snd.ctx) return; const run = state === 2;
-  glide(snd.gate.gain, run ? .34 : 0, run ? 3 : 1.6); glide(snd.motor.playbackRate, run ? 1 : .25, run ? 3.2 : 2); // the motor spins up, and winds down
+  glide(snd.gate.gain, run ? .19 : 0, run ? 3 : 1.6); glide(snd.motor.playbackRate, run ? 1 : .25, run ? 3.2 : 2); // the motor spins up, and winds down
 }
 /* covering a lamp: a soft wooden tap, then silence */
 function tap(down){
