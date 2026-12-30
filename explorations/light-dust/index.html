@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>غبار الضوء Light Dust</title>
+<meta name="description" content="An interactive light piece by ICON Studio: one hydrogen atom becomes Ibn al-Haytham's dark room, then a cinema. عمل ضوئي تفاعلي من ICON Studio.">
+<meta name="theme-color" content="#050507">
+<link rel="canonical" href="https://www.iconstudio.tech/explorations/light-dust/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.iconstudio.tech/explorations/light-dust/">
+<meta property="og:title" content="غبار الضوء · Light Dust | ICON Studio">
+<meta property="og:description" content="One hydrogen atom becomes Ibn al-Haytham's dark room, then a cinema. Cover a lamp and watch its light go out.">
+<meta property="og:image" content="https://www.iconstudio.tech/explorations/covers/light-dust.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="claude:search" content="Interactive WebGL particle artwork in Arabic and English. One glowing hydrogen atom bursts into Ibn al-Haytham's dark room, where three lamps shine through a single opening, then turns into a cinema projector and screen. Press the button to transform it, cover a lamp to make its light vanish, drag to look around. Dark, cyan and gold, with live sound.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@300;400;600&display=swap">
+<style>
+:root{--bg:#050507;--ink:#EEF1F6;--muted:#A9B0BF;--ion:#00F0FF;--gold:#E3B66B;--line:rgba(255,255,255,.2);
+  --ar:'IBM Plex Sans Arabic','Segoe UI',Tahoma,sans-serif;--en:'Space Grotesk',system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--ar);overflow:hidden;color-scheme:dark;-webkit-tap-highlight-color:transparent}
+[lang=en]{font-family:var(--en);direction:ltr}
+button,a{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--ion);outline-offset:4px}
+#gl,#still{position:fixed;inset:0;width:100%;height:100%;display:block}
+#gl{touch-action:none;cursor:grab}
+#gl:active{cursor:grabbing}
+#still{object-fit:cover;display:none}
+.nogl #still{display:block}.nogl #gl,.nogl .controls{display:none}
+.ui{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:space-between;pointer-events:none;
+  padding:clamp(16px,3vw,40px)}
+.ui button,.ui a{pointer-events:auto}
+</style>
+</head>
+<body>
+<canvas id="gl" role="img" aria-label="عمل تفاعلي: ذرات من الضوء تتحول من ذرة إلى بيت مظلم إلى سينما"></canvas>
+<img id="still" alt="">
+
+<div class="ui">
+<style>
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:24px}
+.say{max-width:500px;text-shadow:0 0 18px var(--bg),0 0 6px var(--bg)}
+.say h1{margin:0;font-weight:600;font-size:clamp(32px,5vw,52px);line-height:1.2}
+.say h2{margin:0 0 10px;font-weight:500;font-size:clamp(17px,2vw,21px);line-height:1.3;color:var(--muted);text-align:right}
+.say p{margin:0 0 6px;text-wrap:balance}
+.say p[lang=en]{font-size:15px;line-height:1.5;color:var(--muted);text-align:right}
+.brand{font:600 15px/1 var(--en);letter-spacing:.04em;text-decoration:none;padding:14px 0;white-space:nowrap}
+#text{transition:opacity .5s}
+#text.off{opacity:0}
+</style>
+<header class="top">
+  <div class="say" id="text" aria-live="polite">
+    <h1 id="hAr">غبار الضوء</h1>
+    <h2 id="hEn" lang="en">Light Dust</h2>
+    <p id="pAr">ذرّة هيدروجين واحدة، وفيها كل ما يحتاجه الضوء ليحكي. أطلِقها.</p>
+    <p id="pEn" lang="en">One hydrogen atom, holding all the light a story needs. Release it.</p>
+  </div>
+  <a class="brand" lang="en" href="https://www.iconstudio.tech/">ICON Studio</a>
+</header>
+
+<style>
+.controls{display:grid;grid-template-columns:1fr auto 1fr;align-items:end;gap:16px}
+.lamps{display:flex;align-items:center;gap:6px;transition:opacity .5s;flex-wrap:wrap}
+.lamps span{font-size:14px;color:var(--muted);flex-basis:100%}
+.lamps[hidden],.cta[hidden]{display:none}
+.lamps button{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:rgba(5,5,7,.55);cursor:pointer;display:grid;place-items:center;padding:0}
+.lamps i{width:16px;height:22px;border-radius:50% 50% 50% 50%/68% 68% 32% 32%;background:var(--c);box-shadow:0 0 16px var(--c);transition:.3s}
+.lamps [aria-pressed=true] i{background:transparent;box-shadow:inset 0 0 0 1.5px var(--c);opacity:.6}
+#go{grid-column:2;min-height:64px;padding:10px 30px;border:0;border-radius:40px;cursor:pointer;color:#04191c;background:linear-gradient(90deg,var(--gold),var(--ion));
+  font-weight:600;font-size:18px;line-height:1.25;box-shadow:0 8px 40px rgba(0,240,255,.25);transition:transform .25s,opacity .3s}
+#go small{display:block;font:500 13px/1.3 var(--en)}
+#go:hover{transform:translateY(-2px)}
+#go[aria-disabled=true]{opacity:.45}
+.end{grid-column:3;justify-self:end;display:flex;gap:10px;align-items:center}
+.cta{min-height:46px;display:flex;align-items:center;padding:0 20px;border:1px solid var(--line);border-radius:30px;text-decoration:none;background:rgba(5,5,7,.55);font-size:15px;white-space:nowrap}
+#snd{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:rgba(5,5,7,.55);cursor:pointer;display:grid;place-items:center;padding:0;flex:none}
+#snd svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#snd[aria-pressed=false] .on{display:none}#snd[aria-pressed=true] .offx{display:none}
+@media(max-width:820px){
+  .controls{grid-template-columns:1fr auto;gap:12px}
+  .lamps{grid-column:1;grid-row:1}.lamps span{font-size:13px}
+  .end{grid-column:2;grid-row:1}.controls:has(.lamps[hidden]) .end{grid-column:1/-1}
+  #go{grid-column:1/-1;grid-row:2}
+}
+@media(max-height:480px){.say p{font-size:14px}.say p[lang=en]{display:none}#go{min-height:48px;padding:6px 24px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<div class="controls">
+  <div class="lamps" id="lamps" role="group" aria-label="غطِّ مصباحاً" hidden>
+    <span>غطِّ مصباحاً <bdi lang="en">Cover a lamp</bdi></span>
+    <button id="lamp0" aria-pressed="false" aria-label="المصباح الأول First lamp" style="--c:#FFB347"><i></i></button>
+    <button id="lamp1" aria-pressed="false" aria-label="المصباح الثاني Second lamp" style="--c:#FF6A3D"><i></i></button>
+    <button id="lamp2" aria-pressed="false" aria-label="المصباح الثالث Third lamp" style="--c:#2FE6F5"><i></i></button>
+  </div>
+  <button id="go"><span id="goAr">أطلِق الضوء</span><small id="goEn" lang="en">Release the light</small></button>
+  <div class="end">
+    <a class="cta" id="cta" href="https://www.iconstudio.tech/#contact" hidden>ابدأ مشروعك&nbsp;<bdi lang="en">Start a Project</bdi></a>
+    <button id="snd" aria-pressed="true" aria-label="الصوت Sound"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.500 9.500z"/><path class="on" d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/><path class="offx" d="M16 9.500l5 5M21 9.500l-5 5"/></svg></button>
+  </div>
+</div>
+</div>
+<script src="scene.js"></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9b225e05851343b7995ee6fb643c50df"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
