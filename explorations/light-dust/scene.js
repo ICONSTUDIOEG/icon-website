@@ -155,41 +155,56 @@ for (let i = 0; i < N; i++){
   S[i*2] = R(); S[i*2+1] = (a.s + b.s)/2*(.7 + R()*.6);
 }
 
-/* ---------- sound: synthesised, starts on the first press ---------- */
-const snd = {ctx:null, on:true, lamps:[]};
+/* ---------- sound: synthesised, starts on the first press ----------
+   No held tones anywhere: the projector's mechanism is the sound of the piece. */
+const LEVEL = .7;
+const snd = {ctx:null, on:true};
+/* two seconds of a projector gate at 24 frames a second: claw, shutter blade, sprocket teeth, belt */
+function gateBuffer(c){
+  const sr = c.sampleRate, b = c.createBuffer(1, sr*2, sr), d = b.getChannelData(0), n = d.length;
+  const knock = (at, amp, parts) => { for (const [f, a, tau] of parts){ const w = TAU*f*(.94 + R()*.12)/sr, ph = R()*TAU, m = Math.floor(tau*sr*6);
+    for (let i = 0; i < m; i++) d[(at + i)%n] += amp*a*Math.min(1, i/12)*Math.sin(w*i + ph)*Math.exp(-i/(tau*sr)); } };
+  const hiss = (at, amp, tau) => { const m = Math.floor(tau*sr*5); let y = 0; for (let i = 0; i < m; i++){ y += ((R()*2 - 1) - y)*.35; d[(at + i)%n] += amp*y*Math.exp(-i/(tau*sr)); } };
+  for (let f = 0; f < 48; f++){
+    const t = Math.floor((f + (R() - .5)*.035)*sr/24 + sr)%n, k = .8 + R()*.4;
+    knock(t, .42*k, [[210,.8,.010],[640,.6,.006],[1250,.35,.004],[2300,.16,.0025]]); hiss(t, .5*k, .006);
+    knock((t + Math.floor(sr/48))%n, .17*k, [[330,.7,.007],[900,.5,.004],[1900,.2,.002]]); hiss((t + Math.floor(sr/48))%n, .22*k, .005);
+    for (let q = 1; q < 4; q++) hiss((t + Math.floor(sr*q/96))%n, .09*k, .003);
+  }
+  let y = 0, z = 0; // belt and air, breathing with each frame
+  for (let i = 0; i < n; i++){ y += ((R()*2 - 1) - y)*.09; z += (y - z)*.02; d[i] += (y - z)*.16*(1 + .5*Math.cos(TAU*24*i/sr))*Math.min(1, i/2000, (n - i)/2000); }
+  return b;
+}
 function startSound(){
   if (snd.ctx) return;
   const AC = self.AudioContext || self.webkitAudioContext; if (!AC) return;
-  const c = snd.ctx = new AC(), out = snd.out = c.createGain(); out.gain.value = snd.on ? .8 : 0;
-  const comp = c.createDynamicsCompressor(); out.connect(comp).connect(c.destination);
-  // room: a decaying noise tail
-  const len = c.sampleRate*3.2, ir = c.createBuffer(2, len, c.sampleRate);
-  for (let ch = 0; ch < 2; ch++){ const d = ir.getChannelData(ch); for (let i = 0; i < len; i++) d[i] = (R()*2 - 1)*Math.pow(1 - i/len, 3); }
-  const verb = snd.verb = c.createConvolver(); verb.buffer = ir; const vg = c.createGain(); vg.gain.value = .5; verb.connect(vg).connect(out);
+  const c = snd.ctx = new AC(), out = snd.out = c.createGain(); out.gain.value = snd.on ? LEVEL : 0; out.connect(c.destination);
+  const len = Math.floor(c.sampleRate*.9), ir = c.createBuffer(2, len, c.sampleRate); // a small, dry room
+  for (let ch = 0; ch < 2; ch++){ const d = ir.getChannelData(ch); let y = 0; for (let i = 0; i < len; i++){ y += ((R()*2 - 1) - y)*.4; d[i] = y*Math.pow(1 - i/len, 4); } }
+  const verb = snd.verb = c.createConvolver(); verb.buffer = ir; const vg = c.createGain(); vg.gain.value = .3; verb.connect(vg).connect(out);
   const nb = snd.noise = c.createBuffer(1, c.sampleRate*2, c.sampleRate), nd = nb.getChannelData(0); for (let i = 0; i < nd.length; i++) nd[i] = R()*2 - 1;
-  const voice = (freqs, type) => { const g = c.createGain(); g.gain.value = 0; g.connect(out); g.connect(verb);
-    for (const [f, a] of freqs){ const o = c.createOscillator(), k = c.createGain(); o.type = type; o.frequency.value = f; o.detune.value = R()*8 - 4; k.gain.value = a; o.connect(k).connect(g); o.start(); } return g; };
-  snd.low = voice([[73.42,.5],[110,.2]], 'sine');
-  // each lamp is one note: cover it and its note goes with it
-  snd.lamps = [voice([[440,.3],[880,.07],[1322,.03]], 'sine'), voice([[311.13,.34],[622.25,.08]], 'sine'), voice([[220,.42],[440,.1]], 'sine')];
-  snd.pad = voice([[146.83,.14],[220,.12],[277.18,.1],[369.99,.07]], 'triangle');
-  // projector: 24 frames a second
-  const cb = c.createBuffer(1, c.sampleRate, c.sampleRate), cd = cb.getChannelData(0);
-  for (let f = 0; f < 24; f++) for (let i = 0; i < 900; i++){ const e = Math.exp(-i/(f%2 ? 70 : 130)); cd[(Math.floor(f*c.sampleRate/24) + i)%cd.length] += (R()*2 - 1)*e*(f%2 ? .5 : .9); }
-  const cs = c.createBufferSource(), cf = c.createBiquadFilter(), cg = snd.clack = c.createGain(); cs.buffer = cb; cs.loop = true; cf.type = 'bandpass'; cf.frequency.value = 1500; cf.Q.value = .8; cg.gain.value = 0; cs.connect(cf).connect(cg).connect(out); cs.start();
+  const g = snd.gate = c.createGain(), low = c.createBiquadFilter(), high = c.createBiquadFilter(), src = snd.motor = c.createBufferSource();
+  g.gain.value = 0; low.type = 'lowpass'; low.frequency.value = 3800; low.Q.value = .5; high.type = 'highpass'; high.frequency.value = 95;
+  src.buffer = gateBuffer(c); src.loop = true; src.playbackRate.value = .25; src.connect(high).connect(low).connect(g); g.connect(out); g.connect(verb); src.start();
 }
-const ramp = (g, v, t = 1.2) => { if (!g) return; const n = snd.ctx.currentTime; g.gain.cancelScheduledValues(n); g.gain.setTargetAtTime(v, n, t/3); };
+const glide = (p, v, t) => { const n = snd.ctx.currentTime; p.cancelScheduledValues(n); p.setTargetAtTime(v, n, t/3); };
 function mixSound(){
-  if (!snd.ctx) return;
-  ramp(snd.low, state === 2 ? .12 : .22, 2);
-  snd.lamps.forEach((g, i) => ramp(g, state === 1 && !cover[i] ? .13 : 0, state === 1 ? .5 : 1.6));
-  ramp(snd.pad, state === 2 ? .3 : 0, 3); ramp(snd.clack, state === 2 ? .11 : 0, 2);
+  if (!snd.ctx) return; const run = state === 2;
+  glide(snd.gate.gain, run ? .34 : 0, run ? 3 : 1.6); glide(snd.motor.playbackRate, run ? 1 : .25, run ? 3.2 : 2); // the motor spins up, and winds down
 }
+/* covering a lamp: a soft wooden tap, then silence */
+function tap(down){
+  if (!snd.ctx) return; const c = snd.ctx, n = c.currentTime, o = c.createOscillator(), g = c.createGain(), f = down ? 190 : 260;
+  o.frequency.setValueAtTime(f*1.5, n); o.frequency.exponentialRampToValueAtTime(f, n + .03);
+  g.gain.setValueAtTime(.0001, n); g.gain.exponentialRampToValueAtTime(.09, n + .006); g.gain.exponentialRampToValueAtTime(.0001, n + .16);
+  o.connect(g); g.connect(snd.out); g.connect(snd.verb); o.start(n); o.stop(n + .2);
+}
+/* the dust moving: a breath of sand */
 function sweep(){
   if (!snd.ctx) return; const c = snd.ctx, n = c.currentTime, s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain();
-  s.buffer = snd.noise; s.loop = true; f.type = 'bandpass'; f.Q.value = 1.4; f.frequency.setValueAtTime(180, n); f.frequency.exponentialRampToValueAtTime(3200, n + 1.5); f.frequency.exponentialRampToValueAtTime(240, n + 3.4);
-  g.gain.setValueAtTime(.0001, n); g.gain.exponentialRampToValueAtTime(.24, n + 1.3); g.gain.exponentialRampToValueAtTime(.0001, n + 3.5);
-  s.connect(f).connect(g); g.connect(snd.out); g.connect(snd.verb); s.start(n); s.stop(n + 3.6);
+  s.buffer = snd.noise; s.loop = true; f.type = 'bandpass'; f.Q.value = .5; f.frequency.setValueAtTime(260, n); f.frequency.exponentialRampToValueAtTime(1300, n + 1.6); f.frequency.exponentialRampToValueAtTime(240, n + 3.3);
+  g.gain.setValueAtTime(.0001, n); g.gain.exponentialRampToValueAtTime(.05, n + 1.4); g.gain.exponentialRampToValueAtTime(.0001, n + 3.4);
+  s.connect(f).connect(g); g.connect(snd.out); g.connect(snd.verb); s.start(n); s.stop(n + 3.5);
 }
 
 /* ---------- state ---------- */
@@ -206,9 +221,9 @@ function go(s, now = performance.now()){
   if (busy) return; busy = true; from = T; state = s; began = now; $('go').setAttribute('aria-disabled', 'true');
   words(); mixSound(); sweep(); snd.film?.(s === 2);
 }
-function toggleLamp(i){ cover[i] = cover[i] ? 0 : 1; $('lamp' + i).setAttribute('aria-pressed', !!cover[i]); mixSound(); }
+function toggleLamp(i){ cover[i] = cover[i] ? 0 : 1; $('lamp' + i).setAttribute('aria-pressed', !!cover[i]); tap(cover[i]); }
 $('go').onclick = () => { startSound(); snd.ctx?.resume(); go(state === 1 ? 2 : 1); };
-$('snd').onclick = () => { snd.on = !snd.on; $('snd').setAttribute('aria-pressed', snd.on); if (snd.ctx) ramp(snd.out, snd.on ? .8 : 0, .3); };
+$('snd').onclick = () => { snd.on = !snd.on; $('snd').setAttribute('aria-pressed', snd.on); if (snd.ctx) glide(snd.out.gain, snd.on ? LEVEL : 0, .3); };
 for (let i = 0; i < 3; i++) $('lamp' + i).onclick = () => toggleLamp(i);
 
 /* ---------- drawing ---------- */
