@@ -1,5 +1,16 @@
 [
   {
+    "slug": "light-dust",
+    "title": "غبار الضوء",
+    "category": "Interactive",
+    "date": "2026-12-30",
+    "author": "ICON Studio",
+    "lang": "ar",
+    "excerpt": "عمل ضوئي تفاعلي: ذرّة هيدروجين واحدة تصير بيت ابن الهيثم المظلم، ثم سينما. غطِّ مصباحاً وشاهد ضوءه ينطفئ.",
+    "cover": "covers/light-dust.jpg",
+    "minutes": 2
+  },
+  {
     "slug": "lights-prompts-action",
     "title": "Lights, Prompts, Action",
     "category": "Lectures",
